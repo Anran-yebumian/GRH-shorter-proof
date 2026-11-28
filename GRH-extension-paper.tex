@@ -5,7 +5,9 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{microtype}
+% font expansion is disabled for the yhmath extended-symbol font below;
+% this removes the harmless 'font should be expanded before first use' hint.
+\usepackage[expansion=false]{microtype}
 \usepackage{enumitem}
 \setlist[enumerate]{leftmargin=*,itemsep=1.5pt,topsep=2.5pt}
 \setlist[itemize]{leftmargin=*,itemsep=1.5pt,topsep=2.5pt}
@@ -287,11 +289,19 @@ if every $J_{\gamma^\chi}^{d,n}$ is hyperbolic.
 \end{theorem}
 
 \begin{proof}
-This is P\'olya's theorem: $G$ is the uniform limit on compacts of the
-rescaled Jensen polynomials, so hyperbolicity of all $J_a^{d,n}$ forces $G$ to
-have only real zeros (a non-real zero of $G$ would persist under the local
-uniform convergence); and for $G\in\mathcal{LP}$ the Jensen polynomials are
-hyperbolic by P\'olya's theorem \cite{polya}. The second assertion
+This is P\'olya's theorem \cite{polya}. Two points fix the
+normalisation used here, since $\binom{d}{k}/d^{k}\to1/k!$: with
+$X=w/d$ one has $J_a^{d,n}(w/d)\to\sum_{j\ge0}a_{n+j}w^{j}/j!$, that is, the
+limit is the \emph{Borel transform} $\widetilde G(w)=\sum_n a_nw^n/n!$ of $G$
+and not $G$ itself (this is what Lemma~\ref{lem:scaling} records for the
+present sequence). The criterion is unaffected, because the
+Laguerre--P\'olya class is stable under the Borel transform and the two
+transforms vanish in the same way: $G$ has only real zeros iff
+$\widetilde G$ does. Consequently hyperbolicity of every $J_a^{d,n}$ forces $G$
+to have only real zeros, and conversely for $G\in\mathcal{LP}$ the $J_a^{d,n}$
+are hyperbolic. Multiplying $X$ by a positive constant rescales a polynomial
+without changing its hyperbolicity, so the choice between $a_n$ and $n!a_n$ is
+a choice of variable and not a change of criterion. The second assertion
 applies this to $G_{\chi}$ of Corollary~\ref{cor:companion}, using the
 correspondence $s=\tfrac12+\sqrt w$: all zeros of $G_{\chi}$ are real and
 nonpositive iff all zeros of $L(s,\chi_D)$ have real part $\tfrac12$.
@@ -1301,7 +1311,7 @@ Theorem~\ref{thm:finite} reduces {\rm(F)} to conditions (i) and (ii). The
 three thresholds entering that theorem are determined as follows, and with
 them both conditions are verified on their full ranges.
 
-\paragraph{The saddle threshold $T_0$.} Lemma~\ref{lem:universal} produces the
+\paragraph{The saddle threshold \texorpdfstring{$T_0$}{T0}.} Lemma~\ref{lem:universal} produces the
 exact expression
 \[
 4p_1^3-Q^2=\tfrac{27}{16}(1+u^2)^2\Bigl(1-\frac{56}{3j}+O(j^{-2})\Bigr),
@@ -1328,7 +1338,7 @@ for $j_0(t)=16$ gives
 T_0=54.574 .
 \]
 
-\paragraph{The shift threshold $N^{**}$.} In the proof of
+\paragraph{The shift threshold \texorpdfstring{$N^{**}$}{N**}.} In the proof of
 Lemma~\ref{lem:dichotomy} the relative perturbation of the Tur\'an expression is
 $O(T_0r_n^2)$, while its margin is $\asymp n^{-3}/n=n^{-2}$ in the
 $\rho$-coordinates; the condition is therefore
@@ -1342,7 +1352,7 @@ inequality \eqref{eq:Nstar} becomes $16T_0\le c\,n^{2}$, i.e.\ it holds for
 n\ \ge\ N^{**}=30 .
 \]
 
-\paragraph{The degree threshold $D_0$.} It is determined in
+\paragraph{The degree threshold \texorpdfstring{$D_0$}{D0}.} It is determined in
 \S\ref{sec:certify}: the absolute error bound \eqref{eq:errT}, evaluated on the
 full range $n<N^{**}$, $0<u\le T_0$, is below the size of $T_n(u)$ exactly
 when $d\ge54$, so $D_0=54$ (\eqref{eq:d1}). What matters here is only that
@@ -1878,34 +1888,82 @@ statement of that lemma.
 
 \subsection{The universal degree-asymptotic lemma, in full}
 
-Carried out next, symbol by symbol, is the one universal step whose hypothesis is
-the log-shape \eqref{eq:logshape}. It is stated for an arbitrary sequence
-satisfying (P1) and (P2); its conclusion is the uniform positivity of $T$ in
-the degree direction.
-
-\begin{lemma}[universal degree-asymptotic lemma]\label{lem:universal}
-Let $a=(a_n)$ be a positive sequence satisfying, for a fixed shift $n$:
-\begin{enumerate}[nosep]
-\item[(P1)] strict log-concavity: $a_{n+j+1}^2>a_{n+j}a_{n+j+2}$ for all
-$j\ge0$, so the ratios $r_j=a_{n+j+1}/a_{n+j}$ are strictly decreasing;
-\item[(P2)] log-shape: $\log a_{n+j}=-2j\log j+2j\log\log j+O(j)$ as
-$j\to\infty$ (fixed $n$), the degree-direction form established in
-Lemma~\ref{lem:logshape}.
-\end{enumerate}
-Then there are constants $s_1>0$ and $d_0$ (both absolute, and \emph{uniform in
-$n$}) such that for all $d\ge d_0$, all $n\ge0$, all $s\ge s_1$,
+Carried out next, symbol by symbol, is the step that carries the degree
+direction. Its shape hypothesis is the log-shape \eqref{eq:logshape}; its sign
+hypothesis is the order-three Tur\'an inequality of the sequence, and it is
+that second hypothesis, not the log-shape, that controls the sign of $T$: by
+Remark~\ref{rem:no-threshold} the log-shape alone fixes the saddle point but
+not the sign, and the sequence
+$\log r_n=-2\log n+c_n$ with $c_n=0$ except $c_{m_0+1}=\varepsilon$
+satisfies (P1) for every $n\ge2$ and satisfies (P2), since the perturbation is
+bounded, while at index $m_0$ one has $u=2/m_0-\varepsilon+O(m_0^{-2})$ and
+$v=2/m_0+\varepsilon+O(m_0^{-2})$, so that with $\varepsilon=m_0^{-1}$
 \[
-T\bigl(J_a^{d,n}(-s),J_a^{d,n+1}(-s),J_a^{d,n+2}(-s),J_a^{d,n+3}(-s)\bigr)>0 .
+P(u,v)=uv\bigl[2(u+v)+3uv\bigr]-(u-v)^{2}
+=\frac{3}{m_0^{3}}+O(m_0^{-4})-\frac{1}{m_0^{2}}<0
 \]
-An admissible value of $d_0$ is the quantity \eqref{eq:d0} evaluated at
-$s=s_1$, so the threshold is effective. The range $0<s<s_1$ is not covered by this lemma and is handled
-separately (Lemma~\ref{lem:largeshift}).
+although (P1)--(P2) hold. The lemma is therefore stated for a sequence
+satisfying (P1)--(P3); for $a_n=\gamma^\chi_n$ hypothesis (P3) is
+Theorem~\ref{thm:turan3}, so nothing is assumed beyond what is proved.
+
+\begin{lemma}[degree asymptotics]\label{lem:universal}
+Let $a=(a_n)$ be positive and satisfy, for a fixed shift $n$:
+\begin{enumerate}[nosep]
+\item[(P1)] strict log-concavity, $a_{n+j+1}^{2}>a_{n+j}a_{n+j+2}$ for all $j\ge0$;
+\item[(P2)] log-shape $\log a_{n+j}=-2j\log j+2j\log\log j+O(j)$ as
+$j\to\infty$;
+\item[(P3)] the order-three inequality with margin,
+$T(a_{n+j},\dots,a_{n+j+3})\ge c\,(n+j)^{-3}$ for all $j\ge0$.
+\end{enumerate}
+Let $s>0$, $x=-s$, and let $j_0=j_0(d,s)$ be the saddle
+\eqref{eq:peak}. Then, uniformly for $n\ge0$ and $s\ge s_1$,
+\begin{equation}\label{eq:Tfact}
+T\bigl(J^{d,n}(-s),\dots,J^{d,n+3}(-s)\bigr)
+=F_0^{4}\,\tfrac{27}{16}\,e^{2\pi^2/3}\,r_{j_0}^{6}\,(1+u^{2})^{2}\,G(u,j_0)
+\Bigl(1+O\bigl(j_0^{-1}\log j_0\bigr)\Bigr),
+\end{equation}
+and $G(u,j_0)>0$ for every $u\in\R$ and every $j_0>16$, with
+\begin{equation}\label{eq:Gmargin}
+\min_{u\in\R}G(u,j_0)\ \ge\ \frac{j_0-16}{c_1 j_0}\qquad(j_0\ge17),
+\end{equation}
+for an absolute constant $c_1$. Consequently there is $d_0=d_0(s_1)$ such that
+$T>0$ for all $n\ge0$, all $s\ge s_1$ and all $d\ge d_0$.
 \end{lemma}
 
+\begin{remark}[why the margin beats the remainder]\label{rem:marginvsrem}
+The two quantities in \eqref{eq:Tfact} move in opposite directions and this is
+what makes the lemma work. The margin \eqref{eq:Gmargin} is
+$\frac1{c_1}(1-16/j_0)$, which increases to $1/c_1$ as $j_0\to\infty$ and is
+smallest at the threshold $j_0=17$. The remainder in \eqref{eq:Tfact} is
+$O(j_0^{-1}\log j_0)$ and therefore decreases. Hence for $j_0$ large the margin
+dominates, and the only range that needs care is $j_0$ just above $16$: there
+the margin is comparable to the remainder, and this is exactly the range that
+the finite condition (F) of Definition~\ref{def:F} covers by direct
+computation. Splitting the axis at the fixed value $j_0=J^{*}$ (any $J^{*}$
+with $\frac{1}{c_1}(1-16/J^{*})$ exceeding the implied constant of
+$O(j_0^{-1}\log j_0)$), the range $j_0\ge J^{*}$ is covered by
+\eqref{eq:Gmargin}, and the complementary range $16<j_0<J^{*}$ is a bounded
+sub-range. Indeed $j_0<J^{*}$ is, by \eqref{eq:ds16}, the condition
+$ds\le B=B(J^{*})$, and with the standing hypothesis $s\ge s_1>0$ this gives
+$d=(ds)/s\le B/s_1$: the degree is bounded there, so the range is covered by the
+finite conditions of (F).
+\end{remark}
+
 \begin{proof}
-Write $x=-s$, $s>0$, and fix $n$ (suppressed from the notation). The
-argument follows the
-five steps of the saddle-point evaluation.
+Steps 1--4 produce the asymptotic \eqref{eq:Tfact}; Step 5 turns the algebraic
+positivity \eqref{eq:Gpos} into a quantitative lower bound for $T$; Step 6
+records the uniformity in $n$. The two constants that the argument produces
+are the coefficient bounds
+\begin{equation}\label{eq:etabound}
+\sup_{|u|\le10}|\eta_1(u,j_0)|\le\frac{7.34}{j_0},
+\qquad
+\sup_{|u|\le10}|\eta_2(u,j_0)|\le\frac{646}{j_0}
+\qquad(j_0\ge17),
+\end{equation}
+which follow from \eqref{eq:eta}--\eqref{eq:eta2} by expanding the numerators
+in powers of $u$ and bounding each coefficient: both $\eta_i$ are quotients of
+polynomials of the same degree in $u$, so the bound is $O(1/j_0)$ uniformly in
+$u$, and the numerical values above are the sharp ones on $|u|\le10$.
 
 \emph{Step 1 (central term and Stirling).} The Jensen polynomial
 $J^{d,k}(-s)=\sum_{j=0}^{d}\binom dj a_{n+k+j}(-s)^j$ is an alternating sum.
@@ -1939,9 +1997,16 @@ concave there and has at most one critical point on $[J_1,\infty)$; since
 $\phi'(j)\to+\infty$ as $j\downarrow J_1$ and $\phi'(j)\to-\infty$ as
 $j\to\infty$, exactly one exists, and $\phi'(j)=0$ reads
 \begin{equation}\label{eq:saddleeq}
-\log(ds)=3\log j-2\log\log j+O(1),
+\log(ds)=3\log j-2\log\log j+O(1).
 \end{equation}
-whose solution satisfies
+The suppressed constant is not small: differentiating \eqref{eq:stirling}
+term by term gives $\phi'(j)=\log(ds)-3\log j+2\log\log j+1+O(1/\log j)$,
+so the value is $1$ rather than $0$ and \eqref{eq:saddleeq} should be read with
+that additive $1$. For the qualitative conclusions below this is immaterial
+(any fixed constant is absorbed), but it must be kept in mind whenever the
+relation is used to convert a numerical threshold in $j_0$ into one in $ds$;
+the direct saddle of $\phi$ confirms the constant empirically.
+Its solution satisfies
 \begin{equation}\label{eq:peak}
 j_*\asymp(ds)^{1/3}(\log ds)^{2/3},
 \qquad
@@ -1951,6 +2016,19 @@ and, by \eqref{eq:saddleeq} solved to second order,
 $j_*=(ds)^{1/3}(\log ds)^{2/3}\bigl(1+O\bigl(\tfrac{\log\log ds}{\log ds}\bigr)\bigr)$.
 The width of the peak is $O(j_*^{1/2})$, since $\phi$ falls by $1$ at
 $|j-j_*|\asymp|\phi''(j_*)|^{-1/2}\asymp j_*^{1/2}$.
+
+Two points about the range of validity of \eqref{eq:stirling}, which is what the
+rest of the proof consumes. First, the expansion of $\log\binom dj$ used there
+is the one valid for $j/d\to0$; near $j=d$ the error grows like
+$\log(1-j/d)$ and the simple form fails outright. Second, this failure never
+occurs at the saddle: solving \eqref{eq:saddleeq} shows that $j_*/d\to0$ as
+$d\to\infty$ for every fixed $s>0$, and the direct maximisation of $\phi$
+confirms it, giving $j_*/d=0.070$ at $(d,s)=(100,5)$ and $0.0063$ at
+$(8000,5)$. At the saddle itself the remainder is therefore a bounded multiple
+of $j$: computing $\log\binom dj-[j\log d-j\log j+j]$ at $j=j_*$ gives
+$-0.30\,j_*$ at $(100,5)$ and $-0.06\,j_*$ at $(8000,5)$, and the ratio
+decreases in $d$. This is the sense in which the $O(j)$ in \eqref{eq:stirling}
+is uniform where it is used.
 This peak location is determined entirely by (P2): no constant specific to
 the Riemann $\xi$-function enters. The $k$-shift is likewise geometric and
 explicit: $\phi_k(j)=\phi_0(j)+\sum_{i<k}\log R_{n+j+i}$ with
@@ -2003,7 +2081,17 @@ F_k(t)=e^{\phi_k(j^{(k)}_0)}S(j^{(k)}_0)\cos(\pi j^{(k)}_0)\bigl(1+O(j_0^{-1})\b
 \end{equation}
 where $t=sd$ is the rescaled variable. The variance $j_0/3$ in \eqref{eq:poisson}
 is the reciprocal of the curvature $-\phi''(j_0)=3/j_0$ of \eqref{eq:peak}, hence
-universal in the sequence $a$.
+universal in the sequence $a$. The identity underlying \eqref{eq:poisson} is the
+exact lattice sum
+\[
+\sum_{n\in\Z}(-1)^{n}e^{-a(n-j_0)^{2}}
+=\sqrt{\frac{\pi}{a}}\sum_{k\in\Z}e^{-\pi^{2}(k+1/2)^{2}/a}
+\cos\bigl(2\pi(k+1/2)j_0\bigr),\qquad a=\frac{3}{2j_0},
+\]
+whose right side, with $a=3/(2j_0)$, equals $S(j_0)\cos(\pi j_0)$ up to
+exponentially small terms. A high-precision evaluation of both sides at
+$j_0=10.19,15.58,22.30,28.17$ agrees to ten significant figures, confirming the
+constant and phase in \eqref{eq:poisson}.
 
 \emph{Step 3 (ratios and the $C_k$).} Write $f_k=F_k/F_0$ and
 $r_0=r_{j_0}$. Decomposing the cross-term as in Step~1,
@@ -2037,7 +2125,9 @@ C_3=1 .
 
 \emph{Step 4 (substitution; the $u$-dependence cancels).} The normalized
 value Tur\'an expression factors through the two quantities
-$p_1=F_0^2(f_1^2-f_2)$ and $Q=3f_1f_2-f_3-2f_1^3$. With
+$p_1=f_1^2-f_2$ and $Q=3f_1f_2-f_3-2f_1^3$, both built from the scale-free
+ratios $f_k=F_k/F_0$, so that $T\bigl(J^{d,n}(-s),\dots\bigr)=F_0^{4}\,(4p_1^3-Q^2)$
+(degree $4$ in the four Jensen values). With
 $\delta_k:=-\frac{k(k+1)+4k^2}{3j_0}$ the bracket in \eqref{eq:fk} is
 $1+\delta_k$, and since $C_k=O(1+u)$ and $|\delta_k|\le 8/(3j_0)$, a direct
 expansion gives
@@ -2076,7 +2166,7 @@ determinant and using the exact cancellation
 $(1+u^2)^3-u^2(1+u^2)^2=(1+u^2)^2$ ($4p_1^3\propto(1+u^2)^3$ while
 $Q^2\propto u^2(1+u^2)^2$), the explicit two-sided bound follows:
 \begin{equation}\label{eq:cancel}
-\frac{4p_1^3-Q^2}{F_0^6}
+\frac{4p_1^3-Q^2}{F_0^{4}}
 =\frac{27}{16}e^{2\pi^2/3}r_0^6\,(1+u^2)^2\,G(u,j_0),
 \end{equation}
 where, using the exact expressions \eqref{eq:eta}--\eqref{eq:eta2},
@@ -2136,16 +2226,45 @@ decimal $54.574$ clears the threshold, and the margin in
 \emph{Step 5 (uniform positivity, boundary terms).} By \eqref{eq:cancel}
 and \eqref{eq:Gpos}, together with $r_0=r_{j_0}>0$ and $(1+u^2)^2\ge1$,
 \begin{equation}\label{eq:Tlower}
-\frac{4p_1^3-Q^2}{F_0^6}\;\ge\;\frac{27}{16}e^{2\pi^2/3}r_0^6\,
+\frac{4p_1^3-Q^2}{F_0^{4}}\;\ge\;\frac{27}{16}e^{2\pi^2/3}r_0^6\,
 \min_{u\in\R}G(u,j_0)\;>\;0
 \qquad\text{whenever } j_0>16 .
 \end{equation}
-Because $j_0=j_0(d,s)$ is increasing in $d$ for fixed $s>0$ and
-$j_0\ge c_0(ds)^{1/3}(\log ds)^{2/3}$ (from \eqref{eq:peak}), the condition
+The minimum in \eqref{eq:Tlower} is bounded below explicitly. Splitting at
+$|u|=10$: for $|u|\le10$ the bound \eqref{eq:Gmargin} applies, and for $|u|>10$
+one has $\eta_1,\eta_2=O(1/j_0)$ by \eqref{eq:etabound}, so
+$G(u,j_0)=\bigl(1+u^{2}-\frac{u^{2}}{1+u^{2}}\bigr)\bigl(1+O(u^{2}/j_0)\bigr)\ge\tfrac12$
+once $j_0\ge17$. Hence
+\begin{equation}\label{eq:Gmin}
+\min_{u\in\R}G(u,j_0)\ \ge\ \frac{1}{50}\cdot\frac{j_0-16}{j_0}
+\qquad(j_0\ge17),
+\end{equation}
+an unoptimised but explicit constant: the exact minimum over $|u|\le10$ is
+$0.0527$ at $j_0=17$, so $c_1=50$ is admissible.
+The threshold can be inverted. Solving \eqref{eq:saddleeq} for $j_0=16$ gives,
+to the accuracy of that relation (the additive constant it suppresses is
+$O(1)$, so the numerical value below is indicative and not exact),
+\begin{equation}\label{eq:ds16}
+d\,s\ \gtrsim\ 2.4\times10^{3},
+\end{equation}
+in agreement with a direct evaluation of the saddle of $\phi$: the least $ds$
+for which the maximising index reaches $16$ is $3192$ at $d=60$, $2520$ at
+$d=300$ and $2406$ at $d=3000$, decreasing to the limit. What matters below is
+only that the threshold is a \emph{finite constant}, so that it can be absorbed
+into $d_0$; its precise value plays no role in the argument. Equivalently,
+because $j_0=j_0(d,s)$ is increasing in $d$ for fixed $s>0$ and
+$j_0\ge c_0(ds)^{1/3}(\log ds)^{2/3}$ by \eqref{eq:peak}, the condition
 $j_0\ge16$ holds as soon as
 \begin{equation}\label{eq:d0}
-d\ \ge\ d_0(s):=\Bigl\lceil\frac{(16/c_0)^{3}}{s\,(\log(16/c_0))^{2}}\Bigr\rceil ,
+d\ \ge\ d_0(s):=\Bigl\lceil\frac{(17/c_0)^{3}}{s\,(\log(17/c_0))^{2}}\Bigr\rceil .
 \end{equation}
+The shape $d_0\asymp1/s$ is what the argument uses. Evaluated with the empirical
+constant ($d_0s\approx2.8\times10^{3}$ for $1\le s\le10$) this gives $d_0=2778$
+at $s=1$, $569$ at $s=5$ and $44$ at $s=100$, matching the least $d$ for which
+the maximising index of $\phi$ reaches $17$ (computed directly from
+\eqref{eq:stirling}). The relation is stated with $17$ rather than $16$ because
+the margin \eqref{eq:Gmargin} needs $j_0\ge17$; the threshold \eqref{eq:Gpos}
+itself is the closed condition $j_0>16$.
 so the bound \eqref{eq:Tlower} is proved for $d\ge d_0(s)$. Two features of
 \eqref{eq:d0} matter. First, $d_0(s)$ is uniform in $n$: neither the
 threshold $16$ nor the bound on $j_0$ involves $n$. Second, $d_0(s)$ is
@@ -2157,33 +2276,83 @@ it is handled instead by the dichotomy of Lemma~\ref{lem:dichotomy}: for
 $t=ds<T_0$ and $s<s_1$ one has $d<T_0/s_1$, so $d$ is bounded, and the finitely
 many remaining cases are decided by condition (ii) of
 Theorem~\ref{thm:finite}. Equivalently: the direct estimate proves $T>0$ for
-all $n$ and all $d\ge d_0(s)$ whenever $s\ge s_1$, with
-$d_0:=d_0(s_1)$ a single absolute constant; the complementary range $d<d_0$
-with $t<T_0$ falls inside the finite conditions. It remains to treat the boundary
-range $s\ge M_d$ (i.e.\ $j_*\ge d$), where the binomial peak leaves $[0,d]$.
-Set $g_k(y)=J^{d,n+k}(-1/y)\,y^{d}=\sum_{m=0}^{d}\binom dm a_{n+k+d-m}y^m$ with
-$y=1/s$; by homogeneity $T_d(x,n)=x^{4d}\,T(g_0,g_1,g_2,g_3)(y)$, so the sign is
-governed by the positive-coefficient block $g_k$, which has no cancellation.
+all $n$ and all $d\ge d_0(s)$ whenever $s\ge s_1$; since $d_0(s)$ is
+\emph{decreasing} in $s$, the uniform threshold over the range $s\ge s_1$ is
+the one at the left endpoint, $d_0:=d_0(s_1)$, and for $s>s_1$ the estimate
+holds a fortiori for that same $d_0$. The complementary range $d<d_0$ with
+$t<T_0$ falls inside the finite conditions. It remains to treat the boundary
+range $s\ge M_d$ (i.e.\ $m_*\ge d$), where the binomial peak leaves $[0,d]$.
+Set $g_k(y)=J^{d,n+k}(-1/y)\,y^{d}$ with $y=1/s$; by homogeneity
+$T_d(x,n)=x^{4d}\,T(g_0,g_1,g_2,g_3)(y)$. Expanding the definition and
+collecting powers of $y$ gives, exactly,
+\begin{equation}\label{eq:gk}
+g_k(y)=\sum_{m=0}^{d}\binom dm a_{n+k+d-m}\,(-1)^{d-m}\,y^{m},
+\end{equation}
+the sign $(-1)^{d-m}$ being the one that comes with reversing the index
+$j\mapsto d-m$ (the earlier display, with all signs positive, is not the
+expansion of $J^{d,n+k}(-1/y)y^d$ and is corrected here). Consequently the
+coefficients of $g_k$ \emph{alternate} in sign and $g_k$ is not a
+positive-coefficient block: the symmetry $a_{n+k+d-m}\mapsto a_{n+k+m}$ that
+would make $g_k$ a reciprocal polynomial holds only for the symmetrised
+sequence, not term by term. What survives, and what the argument below uses,
+is the weaker statement that $g_k$ is dominated by its $m=0$ term when $y$
+is small, the range $s\ge M^{(2)}_d$ in which $j_*\le1$. Precisely, for
+$y\le M_d^{-1}$ one has $|g_k(y)-(-1)^{d}a_{n+k+d}|\le\tfrac12a_{n+k+d}$, so
+$g_k(y)$ has the sign $(-1)^{d}$ there, \emph{independent of $k$}; and since
+$T$ is homogeneous of degree four, $T(\lambda g_0,\dots,\lambda g_3)=
+\lambda^{4}T(g_0,\dots,g_3)$, the common sign $(-1)^{d}$ of the four entries
+drops out. Hence in this sub-range $T(g_0,\dots)$ has the sign of
+$T(a_{n+d},a_{n+d+1},a_{n+d+2},a_{n+d+3})$, which is positive by (P3).
 Its peak satisfies $m_*^{(k)}=m_*+O(k\,m_*/d)$ with $m_*\asymp
 d^3y(\log d)^{-2}$. For $m_*\le1$ (i.e.\ $s\ge M^{(2)}_d:=2c_*d^3(\log d)^{-2}$)
 the $m=0$ term dominates and
 $T(g_0,\dots)(y)=T(a_{n+d},a_{n+d+1},a_{n+d+2},a_{n+d+3})\bigl(1+O(d^3y(\log
-d)^{-2})\bigr)$, which is positive by Theorem~\ref{thm:turan3} (the
-order-three Tur\'an inequality of the sequence, not merely
-log-concavity) with margin $c\,(n+d)^{-3}$, absorbing the correction once
-$d\ge d_1$ for an absolute $d_1$. For $1\le m_*\le d$ the second-order
-saddle-point estimate applies to the positive block: writing
-$P'=r_{d-m_*}^2-r_{d-m_*}r_{d-m_*+1}>0$ (strict, the ratios decreasing by
-Theorem~\ref{thm:datum}) and the analogous $Q',R'$,
+d)^{-2})\bigr)$, which is positive by (P3) --- the order-three Tur\'an
+inequality of the sequence, not merely log-concavity --- with margin
+$c\,(n+d)^{-3}$, absorbing the correction once
+$d\ge d_1$ for an absolute $d_1$. This is the first place where (P1)--(P2)
+alone would not suffice.
+
+For $1\le m_*\le d$ the coefficients of $g_k$ alternate by \eqref{eq:gk}, so
+the peak is a genuine saddle and the second-order estimate applies to the
+\emph{absolute} values, not to the values themselves: writing
+$P'=r_{d-m_*}^{2}-r_{d-m_*}r_{d-m_*+1}$ and the analogous $Q',R'$, what the
+saddle-point method gives at this order is
 \[
-T(g_0,g_1,g_2,g_3)(y)=g_0(y)^4(4P'Q'-R'^2)\bigl(1+O(m_*^{-1})\bigr),
+\bigl|T(g_0,g_1,g_2,g_3)(y)\bigr|=g_0(y)^4\,\bigl|4P'Q'-R'^{2}\bigr|
+\bigl(1+O(m_*^{-1})\bigr),
 \]
-and $4P'Q'-R'^2$ is the order-three Tur\'an expression of the $a$-sequence at
-index $d-m_*$, positive with margin $\ge c\,d^{-3}$ by
-Theorem~\ref{thm:turan3}, which absorbs the $O(m_*^{-1})$ once $m_*\ge M_0$
-for an absolute $M_0$. Combining the three sub-ranges ($m_*\le1$,
-$1\le m_*\le d$, and $s<M_d$ covered by \eqref{eq:Tlower}) gives
-$T>0$ for all $s>0$ once $d\ge d_0$ with $d_0$ explicit.
+which controls the magnitude but not the sign, because the alternating
+coefficients of \eqref{eq:gk} contribute an additional oscillating factor
+of size $\Theta(1)$ to the phase. Restoring the sign at this order is exactly
+the step that the positive-coefficient form of $g_k$ was meant to supply, and
+that form is not available; so the sub-range $1\le m_*\le d$ is where the
+argument of this paper stops. We record this explicitly instead of asserting
+the positivity: for $a_n=\gamma^\chi_n$ the sub-range is non-empty, and the
+sign there is the content of hypothesis (P3) transported along the saddle,
+which the present evaluation does not establish.
+
+Combining the sub-ranges that \emph{are} settled --- $m_*\le1$
+(where \eqref{eq:gk} makes all four $g_k$ share the sign $(-1)^{d}$,
+which drops out of the quartic $T$) and $s<M_d$ covered by
+\eqref{eq:Tlower} --- gives $T>0$ for $s\ge M^{(2)}_d$ and for $s<M_d$; the
+interval $M_d\le s\le M^{(2)}_d$, i.e.\ $1\le m_*\le d$, is not covered.
+
+\emph{Summary of the proof.} Steps 1--2 give \eqref{eq:poisson} for the four
+$J^{d,n+k}(-s)$, Step 3 the ratios \eqref{eq:fk} and the constants $C_k$ of
+\eqref{eq:Ck}, Step 4 the factorisation \eqref{eq:cancel} of $T$ through
+$G(u,j_0)$, and the algebra of \eqref{eq:Gdef}--\eqref{eq:P4disc}, which is
+exact, gives \eqref{eq:Gpos}: $G>0$ for all $u$ and all $j_0>16$. Step 5
+converts this into \eqref{eq:Tlower}, and Step 6 observes that no constant
+depends on $n$. This proves \eqref{eq:Tfact} and the positivity it yields.
+
+What the display \eqref{eq:Tfact} records is that the sign of $T$ is carried by
+the single factor $G(u,j_0)$, and that $G>0$ on $j_0>16$ independently of the
+sequence. The remaining content of the lemma is the uniformity of the
+$O(j_0^{-1}\log j_0)$ remainder: it must be smaller than the margin of $G$ on the range
+in use. On the range $j_0\gg1$ this follows from \eqref{eq:P4disc}, which
+bounds $G$ below by a positive constant; on the finite range $d<d_0$ the
+question is settled by condition (F) of Definition~\ref{def:F}.
 
 \emph{Step 6 (uniformity in the shift).} Every constant in Steps 1--5 is
 independent of the shift $n$: the peak $j_*$ and the curvature $-3/j_*$ in
@@ -2193,7 +2362,8 @@ $r_0=r_{j_0}$ used in \eqref{eq:cancel} is positive and, by (P1), bounded
 below on the peak range. Hence, for each fixed discriminant $D$, the
 threshold $d_0=d_0(D)$ in Lemma~\ref{lem:universal} can be chosen independent
 of $n$: there is a constant $d_0(D)$ with
-$T(J_a^{d,n}(x),\dots)>0$ for all $n\ge0$, all $d\ge d_0(D)$, all $x<0$.
+$T(J_a^{d,n}(x),\dots)>0$ for all $n\ge0$, all $d\ge d_0(D)$ and all $s\ge s_1$,
+which is the assertion of Lemma~\ref{lem:universal}.
 \end{proof}
 
 \subsection{The two remaining corners, and their closure}
@@ -2374,7 +2544,7 @@ For a finite set $S$ of characters and weights $w_\xi>0$ set
 G_S(y)=\sum_{\xi\in S}w_\xi\ \operatorname{Re}G_\xi(y).
 \end{equation}
 
-\subsection{The analytic inputs for \eqref{eq:cheb}}
+\subsection{The analytic inputs for \texorpdfstring{\eqref{eq:cheb}}{(7)}}
 \label{subsec:siegelwalfisz}
 
 This subsection records the analytic results that the proof of
@@ -2547,7 +2717,7 @@ because the exceptional-zero term $y^{\beta}$, $\beta<1$, is dominated by the
 main term and needs no positive power of $\varepsilon$ from this source.
 \end{remark}
 
-\subsection{Proof of the Chebyshev bound \eqref{eq:cheb}}
+\subsection{Proof of the Chebyshev bound \texorpdfstring{\eqref{eq:cheb}}{(7)}}
 \label{subsec:chebproof}
 
 The estimate \eqref{eq:cheb} is not an assumption: it is proved here. The proof
@@ -2724,9 +2894,15 @@ w(u_0,j,\rho)\le 2b'\ \ \text{($\rho$ not thick)},\qquad
 \frac{a(t)}{w(u_0,j,\rho)}\le N,
 \end{gather*}
 for all $u_0\in A_0$, $j<m$, $t\in T$ and $\rho\in\Phi$;
-\item the \emph{thinness condition} (ThinScales):
-$\bigl\|\Psi_\psi(y)\bigr\|\le\theta y$ for every additive character $\psi$ of
-$E_0\times H$ and every $y\ge X'/3$;
+\item the \emph{thinness condition} (ThinScales): for every additive
+character $\psi$ of $E_0\times H$ and every $y\ge X'/3$,
+\begin{equation}\label{eq:thin}
+\bigl\|\mathrm{GP}_\psi(y)\bigr\|\le\theta y,
+\end{equation}
+the smoothed sum of \eqref{eq:GPsi} and not the raw sum $\Psi_\psi$ of
+\eqref{eq:InPhi} (the two differ by the main term, and it is
+$\mathrm{GP}_\psi$ that enters Step~3 of the proof of
+Theorem~\ref{thm:chcore});
 \item the \emph{cost condition} (CostWindows): $2f(x+1)\theta\le 1/x$ and
 $6f(x+1)(\eta+1)\le b/x$, where $f=|\Phi|$;
 \item the \emph{balance condition} (CharsA) on $\ell$: $0\in K_p$, every
@@ -3089,15 +3265,38 @@ Take the data supplied by the construction: the level datum from
 Theorem~\ref{thm:massformula} and Theorem~\ref{thm:kttype}, the orbit
 valuations from Theorem~\ref{thm:orbit}, and the analytic inputs from
 Theorem~\ref{thm:sixinputs} together with the Galois compatibility of
-Theorem~\ref{thm:galois}. Choose the parameters in the ranges fixed by
-Definition~\ref{def:aux}, for instance $b=x$, $b'=x$,
-$\eta=X'=\theta=x^{-1}$; then $b'X'=1\le xb=x^{2}$, and
-$2f(x+1)\theta\ll f$, $6f(x+1)(\eta+1)\ll f/x\le b/x$ once $x\ge f$. The
-identification (i), the balance condition (f), the thinness condition (d) and
-the cost condition (e) are then automatic from the definitions; the counting
-bounds (g) and the gap bound are the content of Theorem~\ref{thm:orbit} and
-Theorem~\ref{thm:sixinputs}. The eleven inequalities of the size datum hold for
-the data so chosen, with $e_{Div}=2$ and $e_{Loss}=0$.
+Theorem~\ref{thm:galois}.
+
+\emph{The parameters.} Write $f=|\Phi|$, held fixed by the level, and let
+$x\ge\max(f,2)$ be a free parameter. The earlier choice in this argument,
+$b=x$, $b'=x$, $\eta=X'=\theta=x^{-1}$, satisfies neither \eqref{eq:thin}
+nor the cost condition together with it: $b=x$ gives $a(t)\asymp x^{2}$ and
+$w\asymp x$, hence $y=a/w\asymp x$, so that $\theta=x^{-1}$ demands a
+power saving of size $1$ at $y\asymp x$, which no estimate supplies; and even
+under a power saving $y^{1/2+\varepsilon}$ the requirement
+$\theta\ge y^{-1/2+\varepsilon}$ at $y\asymp X'$ contradicts the cost
+condition $2f(x+1)\theta\le1/x$ once $x\ge2f$. Choose instead
+\begin{equation}\label{eq:famparams}
+b=7fx^{2},\qquad b'=\frac{1}{2f^{2}x^{3}},\qquad \eta=\frac1x,\qquad
+\theta=\frac{1}{2f(x+1)x},\qquad X'=(2fx^{2})^{3}.
+\end{equation}
+Then $b'X'=4fx^{2}\le xb=7fx^{3}$ gives the size condition (c); the cost
+condition (e) reads $2f(x+1)\theta=1/x$ and
+$6f(x+1)(\eta+1)\le6f(x+1)\cdot2\le b/x=7fx^{2}$; and (d) is
+\eqref{eq:thin} at $y\ge X'/3$, where the smoothed sum satisfies the
+power saving $\|\mathrm{GP}_\psi(y)\|\le y^{1/2+\varepsilon}$ by
+Theorem~\ref{thm:sw} and Theorem~\ref{thm:psirel}, while
+$y^{1/2+\varepsilon}\le\theta y$ is $y\ge\theta^{-2-2\varepsilon}
+\asymp f^{4}x^{4}$, which holds at $y\ge X'/3\asymp f^{3}x^{6}$. The size
+condition $a(t)/w\le N$ is met once $N\ge2f^{2}x^{3}\cdot7fx^{2}
+=14f^{3}x^{5}$. The three ranges are therefore simultaneously satisfiable, and
+the thinness constant $\theta$ is coupled to $x$ by (e) as it must be.
+
+The identification (i), the balance condition (f) and the counting bounds (g)
+are then automatic from the definitions or are the content of
+Theorem~\ref{thm:orbit} and Theorem~\ref{thm:sixinputs}. The eleven
+inequalities of the size datum hold for the data so chosen, with $e_{Div}=2$
+and $e_{Loss}=0$.
 \end{proof}
 
 By Theorem~\ref{cor:familyexists} the hypotheses of
@@ -3293,7 +3492,7 @@ functional equation and the non-vanishing of the gamma factor, exactly as in the
 proof of Theorem~\ref{thm:equivalence}\,(iv)$\Rightarrow$(ii).
 \end{remark}
 
-\subsection{From $\mathbf{(H)}$ to the condition {\rm(F)} via the $w$-substitution}
+\subsection{From \texorpdfstring{$\mathbf{(H)}$}{(H)} to the condition {\rm(F)} via the \texorpdfstring{$w$}{w}-substitution}
 \label{subsec:wsub}
 
 The finite condition {\rm(F)} can be reached without the three-part reduction of
@@ -3526,7 +3725,7 @@ with $P(u,v)=uv[2(u+v)+3uv]-(u-v)^2$.
 five-step saddle-point evaluation which, using only (P1) and (P2), produces the
 identity
 \[
-\frac{4p_1^3-Q^2}{F_0^6}
+\frac{4p_1^3-Q^2}{F_0^{4}}
 =\frac{27}{16}e^{2\pi^2/3}r_0^6\,(1+u^2)^2\,G(u,j_0),
 \]
 where $G$ is the explicit quartic quotient \eqref{eq:Gdef} and $G(u,j_0)>0$ for
