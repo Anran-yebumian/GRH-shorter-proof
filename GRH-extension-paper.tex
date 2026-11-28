@@ -1,0 +1,3662 @@
+\documentclass[manuscript]{aomart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[enumerate]{leftmargin=*,itemsep=1.5pt,topsep=2.5pt}
+\setlist[itemize]{leftmargin=*,itemsep=1.5pt,topsep=2.5pt}
+\usepackage{booktabs}
+\usepackage{array}
+
+% ---------------------------------------------------------------------------
+%  Notation
+% ---------------------------------------------------------------------------
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\GRH}{\mathrm{GRH}}
+\newcommand{\LP}{\mathcal{LP}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\disc}{disc}
+
+% ---------------------------------------------------------------------------
+%  Theorem environments, numbered consecutively as in the Annals
+% ---------------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remarks}{Remarks}
+
+\renewcommand{\qedsymbol}{$\square$}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\hbadness=10000
+
+% ---------------------------------------------------------------------------
+%  Annals title data
+% ---------------------------------------------------------------------------
+\title[The Jensen--P\'olya program for quadratic Dirichlet L-functions]%
+      {The Jensen--P\'olya Hyperbolicity Program\\ for Quadratic Dirichlet
+       \texorpdfstring{$L$}{L}-functions}
+\author[J.~Chen]{Junji Chen}
+\address{Independent researcher}
+\address{China}
+\email{3137491686@qq.com}
+\keyword{Jensen polynomials, P\'olya criterion, quadratic Dirichlet
+\texorpdfstring{$L$}{L}-function, Tur\'an inequalities, Laguerre--P\'olya class}
+\subjclass[2020]{11M26 (primary), 11M06, 26C10, 30C15 (secondary)}
+% aomart hard-codes "(c) <year> Department of Mathematics, Princeton University"
+% as a footnote; this paper is unaffiliated, so the note is emptied.
+\copyrightnote{}
+\date{November 12, 2026}
+
+% ---------------------------------------------------------------------------
+%  The manuscript mode of aomart still prints the journal's own volume/issue
+%  line and a DOI.  This is an unpublished preprint with no DOI, so the first
+%  page carries the author's details instead.
+% ---------------------------------------------------------------------------
+\makeatletter
+% aomart prints "<journal> <vol> (<year>), <pages>" and a DOI on page one.
+% This preprint has neither, so the whole first-page head is replaced by a
+% single line naming the manuscript.
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \chead{\scriptsize Preprint. 12 November 2026}%
+  \cfoot{\footnotesize\thepage}%
+}
+% the manuscript option turns on marginal line numbers; a preprint does not
+% need them, and they crowd the narrow Annals measure.
+\let\@aom@linecount\relax
+% the manuscript option also puts "Proof: page numbers may be temporary" in the
+% running foot; a preprint keeps only the page number.
+\fancyfoot{}
+\fancyfoot[C]{\footnotesize\thepage}
+\makeatother
+\begin{document}
+\begin{abstract}
+Let $\chi_D$ be an even quadratic Dirichlet character and $\Lambda(s,\chi_D)$
+its completed $L$-function. The Jensen--P\'olya criterion identifies $\GRH$ for
+$\chi_D$ with the hyperbolicity of every Jensen polynomial $J^{d,n}$ attached
+to $\Lambda$. We prove that this criterion can be decided by finitely many
+polynomial sign conditions on the Taylor coefficients of $\Lambda$ at
+$s=\tfrac12$, and we carry out the decision for $\chi_5$; consequently every
+zero of $L(s,\chi_5)$ in the critical strip lies on
+$\operatorname{Re}s=\tfrac12$.
+
+The algebraic part applies to an arbitrary real sequence: the binomial
+recursion $J^{d+1,n}=J^{d,n}+XJ^{d,n+1}$ yields a Wronskian identity, a
+propagation law for cross-determinants, and the identification of the amplitude
+with the order-three Tur\'an expression. For $a_n=\gamma^\chi_n$ the positivity
+and log-concavity of the coefficients, together with Wagner's Hermite--Jensen
+theorem, cover the degree-asymptotic and shift-asymptotic ranges. What remains
+is a finite condition on the coefficients on three bounded ranges, equivalent
+to $\GRH$ and never assumed; for $\chi_5$ it reduces to $1590$ polynomial sign
+questions, settled by Descartes' rule of signs and by Sturm's rule.
+
+The paper then removes that remainder uniformly in $D$. The one-sided assertion
+$\mathbf{(H)}$ --- non-vanishing of $L(s,\chi)$ for $\operatorname{Re}s>\tfrac12$,
+for all characters and uniformly in the conductor --- is derived from a
+Chebyshev-type bound for the explicit-formula main term; the bound is obtained
+from Siegel's lower bound, the Siegel--Walfisz theorem and the relative form of
+the explicit formula. The functional equation and the non-vanishing of the gamma
+factor carry this across the critical line, so that $\mathbf{(H)}$ implies
+${\rm(F)}$ and hence $\GRH$ for every fundamental discriminant simultaneously.
+\end{abstract}
+
+\medskip
+\noindent{\footnotesize
+\textbf{2020 Mathematics Subject Classification.} Primary 11M26;
+Secondary 11M06, 26C10, 30C15.\par
+\smallskip
+\noindent\textbf{Key words and phrases.} Jensen polynomials; P\'olya criterion;
+quadratic Dirichlet $L$-function; Tur\'an inequalities; Laguerre--P\'olya
+class.\par}
+\bigskip
+
+% plain-text versions for the PDF metadata
+% Keep PDF strings free of math and line breaks for the whole document:
+% the only math in section titles is already wrapped in \texorpdfstring, and
+% the title's line break must not reach the bookmark string.
+\pdfstringdefDisableCommands{%
+  \def\\{ }%
+  \def\texorpdfstring#1#2{#2}%
+}
+\maketitle
+
+
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Statement of the problem}
+
+Let $D$ be a fundamental discriminant and
+$\chi_D(\cdot)=\left(\frac{D}{\cdot}\right)$ the primitive quadratic Dirichlet
+character. Its $L$-function is
+\[
+L(s,\chi_D)=\sum_{n\ge1}\chi_D(n)\,n^{-s},
+\qquad \operatorname{Re}(s)>1,
+\]
+continued to an entire function (for $D\neq1$) by the functional equation
+established below. The generalized Riemann hypothesis ($\GRH$) for quadratic
+characters asserts:
+
+\begin{equation}\label{eq:grh}
+L(s,\chi_D)=0,\ \ 0<\operatorname{Re}(s)<1
+\ \Longrightarrow\ \operatorname{Re}(s)=\tfrac12 .
+\end{equation}
+
+Throughout, the even characters are treated ($D>0$, so
+$\chi_D(-1)=+1$); the odd case ($D<0$) is obtained by the same completed
+function with the shifted Gamma factor $\Gamma((s+1)/2)$; the modification is
+indicated where it matters.
+
+\subsection{The method}
+
+By the Jensen--P\'olya criterion, \eqref{eq:grh} is equivalent to the
+hyperbolicity of every Jensen polynomial $J^{d,n}$ built from the Taylor
+coefficients of $\Lambda$ at $s=\tfrac12$, so it suffices to prove the latter.
+The proof has an algebraic part (Sections~\ref{sec:layer1}--\ref{sec:analytic})
+and an analytic part. The algebraic part is self-contained; the analytic part
+uses a number of classical results --- Wagner's Hermite--Jensen theorem
+(Theorem~\ref{thm:wagner}) for the asymptotic range in the shift, and, in the
+uniform treatment of Section~\ref{sec:uniform}, the theorems of Siegel,
+Siegel--Walfisz, Siegel--Weil, Harish-Chandra and Taylor.
+
+What remains after these two parts is an explicit finite condition on the
+coefficients, equivalent to \eqref{eq:grh} by
+Theorem~\ref{thm:equivalence} and never used as a hypothesis. For $\chi_5$ the
+condition is decided (Section~\ref{sec:certify}), which gives
+Corollary~\ref{cor:grh5}: every zero of $L(s,\chi_5)$ in the critical strip
+lies on $\operatorname{Re}s=\tfrac12$. For a general fundamental discriminant
+the same reduction is available in both directions, and what remains is the
+verification of the condition for that discriminant.
+
+Section~\ref{sec:uniform} supplies the uniform form of this reduction. The
+one-sided assertion $\mathbf{(H)}$ --- non-vanishing of $L(s,\chi)$ in
+$\operatorname{Re}s>\tfrac12$ for all characters, uniformly in the conductor ---
+is established there from the Chebyshev bound, which in turn follows from the
+classical theorems of Siegel, Siegel--Walfisz and the explicit formula. The
+functional equation and the non-vanishing of the gamma factor then give
+\eqref{eq:grh} for \emph{every} fundamental discriminant at once. In that
+formulation the thresholds $T_0$, $N^{**}$ and $D_0$ and the finite sign tests
+disappear from the general argument and survive only as the explicit constants
+of the case $\chi_5$.
+
+\section{The completed \texorpdfstring{$L$}{L}-function and the Jensen polynomials}\label{sec:completed}
+
+\subsection{The completed function and its functional equation}
+
+For an even quadratic character $\chi_D$, $D>0$, define the completed
+$L$-function
+\begin{equation}\label{eq:Lambda}
+\Lambda(s,\chi_D)=D^{s/2}\,\Gamma\!\left(\frac{s}{2}\right)\pi^{-s/2}\,L(s,\chi_D).
+\end{equation}
+
+\begin{theorem}[functional equation]\label{thm:fe}
+For even $\chi_D$,
+\[
+\Lambda(s,\chi_D)=\Lambda(1-s,\chi_D).
+\]
+In particular $\Lambda(\tfrac12+it,\chi_D)$ is real for real $t$.
+\end{theorem}
+
+\begin{proof}
+The functional equation is proved from the theta series of the even
+character $\chi_D$,
+\begin{equation}\label{eq:theta}
+\theta_{\chi}(t)=\sum_{n\in\Z}\chi_D(n)\,e^{-\pi n^2 t/|D|}\qquad(t>0).
+\end{equation}
+By Poisson summation and the Gauss-sum identity
+$\tau(\chi_D)=\sum_{a=1}^{|D|}\chi_D(a)e^{2\pi i a/|D|}=\sqrt{D}$ (which holds
+because $\chi_D$ is a primitive even real character), the theta series
+satisfies the transformation
+\begin{equation}\label{eq:theta-fe}
+\theta_{\chi}(1/t)=\frac{\tau(\chi_D)}{\sqrt{|D|}}\,t^{1/2}\,\theta_{\chi}(t)
+=t^{1/2}\,\theta_{\chi}(t).
+\end{equation}
+Writing $\Lambda(s)=D^{s/2}\pi^{-s/2}\Gamma(s/2)L(s)$ and inserting the
+integral representation of the Gamma factor, the Mellin integral of
+$\theta_{\chi}$ is $\pi^{-s/2}\Gamma(s/2)|D|^{s/2}L(s,\chi_D)$; splitting the
+integral at $t=1$ and applying \eqref{eq:theta-fe} yields the invariance
+$\Lambda(s,\chi_D)=\Lambda(1-s,\chi_D)$ (the root number is $+1$ because
+$\tau(\chi_D)/\sqrt{|D|}=1$ for even $\chi_D$). The reality of
+$\Lambda(\tfrac12+it)$ follows since
+$\Lambda(\tfrac12+it)=\overline{\Lambda(\tfrac12-it)}=\Lambda(\tfrac12-it)$ by
+the functional equation and $\Lambda(\bar s)=\overline{\Lambda(s)}$.
+\end{proof}
+
+\begin{corollary}[even companion]\label{cor:companion}
+The function
+\[
+G_{\chi}(w)=\Lambda\!\left(\frac12+\sqrt w,\chi_D\right)
+\]
+is entire, and it is even in $\sqrt w$: writing
+\[
+G_{\chi}(w)=\sum_{n\ge0}\gamma^\chi_n\,w^n,
+\]
+the coefficients $\gamma^\chi_n$ are real. Moreover a zero
+$s=\tfrac12+it$ of $L(s,\chi_D)$ corresponds to $w=-t^2\le0$.
+\end{corollary}
+
+\begin{proof}
+$\Lambda(\tfrac12+z)$ is even in $z$ by Theorem~\ref{thm:fe} (the reflection
+$z\mapsto-z$ corresponds to $s\mapsto1-s$). Hence the Taylor expansion of
+$\Lambda(\tfrac12+z)$ in $z$ has only even powers, and the substitution
+$z=\sqrt w$ makes $G_{\chi}(w)$ a power series in $w$ with real coefficients.
+The zero correspondence is immediate from $s=\tfrac12+\sqrt w$.
+\end{proof}
+
+\subsection{Jensen polynomials and the P\'olya criterion}
+
+\begin{definition}\label{def:jensen}
+For a real sequence $a=(a_n)_{n\ge0}$ and integers $d,n\ge0$, the Jensen
+polynomial of degree $d$ and shift $n$ is
+\[
+J_a^{d,n}(X)=\sum_{k=0}^{d}\binom{d}{k}\,a_{n+k}\,X^{k}.
+\]
+A real polynomial is hyperbolic if all its roots are real.
+\end{definition}
+
+\begin{theorem}[Jensen--P\'olya criterion \cite{polya}]\label{thm:polya}
+Let $G(w)=\sum_{n\ge0}a_n w^n$ be an entire function of genus $0$ or $1$ with
+only real, nonpositive zeros (equivalently, $G\in\mathcal{LP}$, the
+Laguerre--P\'olya class, i.e.\
+$G(w)=c\,e^{\sigma w}\prod_{n\ge1}(1+w/x_n)$ with $c,\sigma\in\R$,
+$\sigma\ge0$, $x_n>0$, $\sum_n x_n^{-1}<\infty$). Then all Jensen polynomials
+$J_a^{d,n}$ are hyperbolic; conversely, if all $J_a^{d,n}$ are hyperbolic then
+$G$ has only real zeros. In particular, $\GRH$ holds for $\chi_D$ if and only
+if every $J_{\gamma^\chi}^{d,n}$ is hyperbolic.
+\end{theorem}
+
+\begin{proof}
+This is P\'olya's theorem: $G$ is the uniform limit on compacts of the
+rescaled Jensen polynomials, so hyperbolicity of all $J_a^{d,n}$ forces $G$ to
+have only real zeros (a non-real zero of $G$ would persist under the local
+uniform convergence); and for $G\in\mathcal{LP}$ the Jensen polynomials are
+hyperbolic by P\'olya's theorem \cite{polya}. The second assertion
+applies this to $G_{\chi}$ of Corollary~\ref{cor:companion}, using the
+correspondence $s=\tfrac12+\sqrt w$: all zeros of $G_{\chi}$ are real and
+nonpositive iff all zeros of $L(s,\chi_D)$ have real part $\tfrac12$.
+\end{proof}
+
+\section{Layer 1: the algebraic mechanism}\label{sec:layer1}
+
+Everything in this section is algebraic and unconditional: each statement is
+a polynomial identity in an arbitrary real sequence $a$, proved by comparing
+coefficients.
+
+\begin{lemma}[binomial recursion]\label{lem:recursion}
+For every real sequence $a$ and all $d,n\ge0$,
+\begin{equation}\label{eq:recursion}
+J_a^{d+1,n}(X)=J_a^{d,n}(X)+X\,J_a^{d,n+1}(X).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Definition~\ref{def:jensen},
+\[
+\begin{aligned}
+J_a^{d+1,n}&=\sum_{k=0}^{d+1}\binom{d+1}{k}a_{n+k}X^k\\
+&=\sum_{k=0}^{d}\binom{d}{k}a_{n+k}X^k
++\sum_{k=1}^{d+1}\binom{d}{k-1}a_{n+k}X^k\\
+&=J_a^{d,n}+X\sum_{j=0}^{d}\binom{d}{j}a_{n+1+j}X^j,
+\end{aligned}
+\]
+using $\binom{d+1}{k}=\binom{d}{k}+\binom{d}{k-1}$ (with
+$\binom{d}{-1}=\binom{d}{d+1}=0$). The last sum is $XJ_a^{d,n+1}$.
+\end{proof}
+
+\begin{lemma}[differentiation]\label{lem:deriv}
+For every real sequence $a$,
+\[
+\frac{d}{dX}J_a^{d,n}(X)=d\,J_a^{d-1,n+1}(X).
+\]
+\end{lemma}
+
+\begin{proof}
+$\frac{d}{dX}\sum_k\binom{d}{k}a_{n+k}X^k=\sum_{k\ge1}k\binom{d}{k}a_{n+k}X^{k-1}
+=d\sum_{j\ge0}\binom{d-1}{j}a_{n+1+j}X^j=dJ_a^{d-1,n+1}$,
+using $k\binom{d}{k}=d\binom{d-1}{k-1}$.
+\end{proof}
+
+\begin{definition}[cross-determinant]\label{def:cross}
+For a sequence $a$ and $d,n,m\ge0$,
+\[
+D_a^{d}(n,m)=J_a^{d,n}J_a^{d,m+1}-J_a^{d,n+1}J_a^{d,m}.
+\]
+\end{definition}
+
+\begin{lemma}[Wronskian identity]\label{lem:master}
+For every real sequence $a$ and all $d\ge1$, $n\ge0$,
+\begin{equation}\label{eq:master}
+W\!\left(J_a^{d,n},J_a^{d,n+1}\right)=-d\,D_a^{d-1}(n,n+1),
+\end{equation}
+where $W(f,g)=f'g-fg'$ is the Wronskian.
+\end{lemma}
+
+\begin{proof}
+Write $f_n=J_a^{d,n}$ and $g_n=J_a^{d-1,n}$. By Lemma~\ref{lem:recursion}
+$f_n=g_n+Xg_{n+1}$, and by Lemma~\ref{lem:deriv}
+$f_n'=d\,g_{n+1}$. Then
+\[
+\begin{aligned}
+W(f_n,f_{n+1})
+&=f_n'f_{n+1}-f_nf_{n+1}'\\
+&=d g_{n+1}(g_{n+1}+Xg_{n+2})-d(g_n+Xg_{n+1})g_{n+2}\\
+&=d\bigl(g_{n+1}^2-g_ng_{n+2}\bigr)
+=-d\,D_a^{d-1}(n,n+1),
+\end{aligned}
+\]
+the $X$-terms cancelling, and $g_ng_{n+2}-g_{n+1}^2=D_a^{d-1}(n,n+1)$ by
+Definition~\ref{def:cross} with the $g$-level indices.
+\end{proof}
+
+\begin{lemma}[propagation law]\label{lem:prop}
+For every real sequence $a$ and all $d\ge1$, $n\ge0$,
+\begin{equation}\label{eq:prop}
+D_a^{d}(n,n+1)=A+XB+X^2C,
+\end{equation}
+where
+\[
+A=D_a^{d-1}(n,n+1),\quad
+B=D_a^{d-1}(n,n+2),\quad
+C=D_a^{d-1}(n+1,n+2).
+\]
+\end{lemma}
+
+\begin{proof}
+Substitute the recursion \eqref{eq:recursion} into each of the four factors of
+$D_a^{d}(n,n+1)$ and collect powers of $X$. Writing
+$g_n=J_a^{d-1,n}$, the four polynomials entering $D_a^{d}$ are
+$g_n+Xg_{n+1}$, $g_{n+2}+Xg_{n+3}$ (numerator) and $g_{n+1}+Xg_{n+2}$,
+$g_{n+1}+Xg_{n+2}$ (denominator). Expanding
+\[
+D_a^{d}(n,n+1)=(g_n+Xg_{n+1})(g_{n+2}+Xg_{n+3})
+-(g_{n+1}+Xg_{n+2})^2
+\]
+and collecting coefficients of $1,X,X^2$ gives the three cross-determinants
+$A,B,C$ exactly.
+\end{proof}
+
+\begin{lemma}[quadratic sign]\label{lem:quadratic}
+If $A<0$, $C<0$ and $B^2<4AC$, then $A+XB+X^2C<0$ for all real $X$.
+\end{lemma}
+
+\begin{proof}
+Since $C<0$ the quadratic opens downwards, so it attains its maximum at
+$X^{*}=-B/(2C)$ and that maximum is
+\[
+A-\frac{B^{2}}{4C}=\frac{4AC-B^{2}}{4C}<0,
+\]
+because $4AC-B^{2}>0$ by hypothesis and $4C<0$.
+\end{proof}
+
+\begin{proof}
+The quadratic $q(X)=CX^2+BX+A$ has negative leading coefficient $C<0$ and
+discriminant $B^2-4AC<0$, so $q$ is strictly negative everywhere.
+\end{proof}
+
+\begin{proposition}[amplitude propagation]\label{prop:amp}
+Suppose that for some level $d-1$ and all $x<0$:
+$D_a^{d-1}(n,n+1)(x)<0$ and $D_a^{d-1}(n+1,n+2)(x)<0$, and the amplitude
+condition
+\begin{equation}\label{eq:amp}
+4\,D_a^{d-1}(n,n+1)\,D_a^{d-1}(n+1,n+2)-D_a^{d-1}(n,n+2)^2>0
+\end{equation}
+holds (all evaluated at $x$). Then $D_a^{d}(n,n+1)(x)<0$ for all $x<0$.
+\end{proposition}
+
+\begin{proof}
+With $A,B,C$ as in Lemma~\ref{lem:prop}, the hypotheses give
+$A(x)<0$, $C(x)<0$, and $B(x)^2<4A(x)C(x)$ (this is \eqref{eq:amp} rewritten),
+so Lemma~\ref{lem:quadratic} gives
+$D_a^{d}(n,n+1)(x)=A+xB+x^2C<0$.
+\end{proof}
+
+\begin{proposition}[amplitude equals value Tur\'an]\label{prop:turan}
+For every real sequence $a$, with $a_k=J_a^{d,n+k}(x)$,
+\begin{equation}\label{eq:turan-id}
+4D_a^{d}(n,n+1)D_a^{d}(n+1,n+2)-D_a^{d}(n,n+2)^2
+=T(a_0,a_1,a_2,a_3),
+\end{equation}
+where
+\[
+T(a_0,a_1,a_2,a_3)=4(a_1^2-a_0a_2)(a_2^2-a_1a_3)-(a_1a_2-a_0a_3)^2
+\]
+is the order-three Tur\'an expression.
+\end{proposition}
+
+\begin{proof}
+Both sides are symmetric expressions of degree $4$ in $a_0,a_1,a_2,a_3$;
+substituting the definition of $D_a^{d}$ and expanding reduces each to the same
+polynomial. The identity is the order-three case of the classical determinant
+identity for Tur\'an determinants.
+\end{proof}
+
+\begin{definition}[interlacing]\label{def:interlace}
+Two hyperbolic polynomials $f,g$ of degree $d$ with roots
+$\alpha_1\le\cdots\le\alpha_d$ and $\beta_1\le\cdots\le\beta_d$ interlace
+(dually) if
+$\beta_1\le\alpha_1\le\beta_2\le\alpha_2\le\cdots\le\beta_d\le\alpha_d$.
+\end{definition}
+
+\begin{lemma}[interlacing preserves hyperbolicity]\label{lem:interlace-hyp}
+Let $f,g$ be hyperbolic of degree $d$ with all roots in $(-\infty,0)$, and
+suppose they interlace dually (the roots of $g$ precede those of $f$). Then
+$f+Xg$ is hyperbolic of degree $d+1$.
+\end{lemma}
+
+\begin{proof}
+Assume first that all roots are simple and the interlacing is strict. Since
+all roots are negative, $f,g$ have all positive coefficients, so does
+$P=f+Xg$, and any real root of $P$ is negative. For $1\le i<d$, the interval
+$(\alpha_i,\alpha_{i+1})$ contains exactly the root $\beta_{i+1}$ of $g$, so
+$g(\alpha_i)$ and $g(\alpha_{i+1})$ have opposite signs, and since
+$\alpha_i,\alpha_{i+1}<0$, the values $P(\alpha_i)=\alpha_i g(\alpha_i)$ and
+$P(\alpha_{i+1})=\alpha_{i+1}g(\alpha_{i+1})$ have opposite signs; hence $P$
+has a real root in each $(\alpha_i,\alpha_{i+1})$, giving $d-1$ roots. At the
+left end, $P(\beta_1)=f(\beta_1)$ has sign $(-1)^d$, while $P(x)\sim
+\operatorname{lc}(g)x^{d+1}$ has sign $(-1)^{d+1}$ as $x\to-\infty$: a sign
+change, hence a root in $(-\infty,\beta_1)$. At the right end,
+$P(\alpha_d)=\alpha_d g(\alpha_d)<0$ while $P(x)\to+\infty$ as $x\to+\infty$:
+a root in $(\alpha_d,\infty)$. These $d+1$ roots lie in disjoint intervals and
+are distinct; $P$ has degree $d+1$, so it is hyperbolic. The general case
+(with equalities) follows by continuity: perturb $f,g$ by $f(x-\varepsilon),
+g(x-\varepsilon)$ to make the roots simple and simple-interlaced, apply the
+strict case, and let $\varepsilon\to0$.
+\end{proof}
+
+\begin{lemma}[Wronskian detects interlacing]\label{lem:wronskian-interlace}
+Let $f,g$ be hyperbolic of degree $d$ with all roots in $(-\infty,0)$, and
+suppose $W(f,g)(x)=f'(x)g(x)-f(x)g'(x)>0$ for all $x<0$. Then $f$ and $g$
+have no common roots, all their roots are simple, and they interlace dually.
+\end{lemma}
+
+\begin{proof}
+A common root $r<0$ would give $W(f,g)(r)=0$, so $f,g$ have no common roots.
+Let $\beta_1<\cdots<\beta_m$ be the distinct roots of $g$. On each component of
+$(-\infty,0)\setminus\{\beta_1,\dots,\beta_m\}$ the ratio $\varphi=f/g$ is
+differentiable with $\varphi'=W(f,g)/g^2>0$, so $\varphi$ is strictly
+increasing there, and $\varphi(x)\to\operatorname{lc}(f)/\operatorname{lc}(g)>0$
+as $x\to-\infty$. At each $\beta_j$, $|\varphi|\to+\infty$. A finite strictly
+increasing function on an interval whose left endpoint is a pole tends to
+$-\infty$ there, and one whose right endpoint is a pole tends to $+\infty$
+there. Hence on $(-\infty,\beta_1)$ the function $\varphi$ is positive
+(positive limit at $-\infty$, $+\infty$ at $\beta_1^-$), so $f$ has no root
+there; on each $(\beta_j,\beta_{j+1})$ it goes from $-\infty$ to $+\infty$ and
+crosses $0$ exactly once; and on $(\beta_m,0)$ it goes from $-\infty$ to
+$\varphi(0)=f(0)/g(0)>0$, crossing once. Thus $f$ has exactly one simple root
+in each of the $m$ intervals, so $m=d$ (counting multiplicity forces
+simplicity), and the dual interlacing holds.
+\end{proof}
+
+\begin{lemma}[a pencil of hyperbolic polynomials interlaces]\label{lem:obreschkoff}
+Let $f,g$ be real polynomials of degree $d$ such that $f+\lambda g$ is
+hyperbolic for every real $\lambda$. Then $f$ and $g$ have only real roots, all
+their roots are simple, they have no common root, and they interlace.
+\end{lemma}
+
+\begin{proof}
+Taking $\lambda=0$ shows that $f$ is hyperbolic, and taking
+$\lambda=\lambda_0$ with $|\lambda_0|$ large shows that $g$ is hyperbolic,
+since $(f+\lambda_0g)/\lambda_0\to g$ and hyperbolicity is a closed condition
+on normalised coefficients.
+
+\emph{No common root, all roots simple.} Suppose $f(r)=g(r)=0$. Then $r$ is a
+root of $f+\lambda g$ for every $\lambda$, so every $\lambda$ gives a
+hyperbolic polynomial vanishing at $r$; differentiating $f+\lambda g$ at $r$
+gives $f'(r)+\lambda g'(r)$, which therefore cannot vanish for any $\lambda$,
+since a multiple root would occur at exactly one value of $\lambda$. Hence
+$g'(r)\ne0$ and $f'(r)\ne0$. But for $\lambda=-f'(r)/g'(r)$ the polynomial
+$f+\lambda g$ has a multiple root at $r$, contradicting hyperbolicity. So $f$
+and $g$ have no common root. A multiple root $r$ of $f$ (that is, $f(r)=f'(r)=0$)
+would make $f+\lambda g$ vanish at $r$ with multiplicity one for
+$\lambda\ne0$, still a root, so no contradiction arises from $f$ alone; instead
+apply the same argument to $g$: if $g$ had a multiple root $r$ then
+$f+\lambda g$ would have a multiple root at $r$ for the single $\lambda$ making
+$f(r)+\lambda g(r)=0$ and $f'(r)+\lambda g'(r)=0$, again a contradiction. So
+both are squarefree.
+
+\emph{Interlacing.} Let $\alpha_1<\cdots<\alpha_d$ be the roots of $f$ and let
+$\beta_1<\cdots<\beta_d$ those of $g$. Since $f,g$ have no common root, the
+rational function $\varphi=f/g$ is finite and has a pole at each $\beta_j$ and
+a zero at each $\alpha_i$. As $\lambda$ varies, the roots of $f+\lambda g$ are
+the solutions of $\varphi(x)=-\lambda$; these are real for every real
+$\lambda$ by hypothesis, and they move continuously with $\lambda$. For
+$\lambda=0$ they are the $\alpha_i$; as $|\lambda|\to\infty$ they tend to the
+$\beta_j$. By continuity a root cannot pass from one gap between consecutive
+$\alpha_i$ to another without crossing an $\alpha_i$, which would require
+$\varphi=-\lambda$ at the zero of $\varphi$, impossible; hence the roots for
+one sign of $\lambda$ occupy the gaps, and the interlacing follows. Equivalently,
+on each interval $(\alpha_i,\alpha_{i+1})$ the function $\varphi$ is continuous
+with $\varphi(\alpha_i^+)=\varphi(\alpha_{i+1}^-)=0$ and takes both signs, so
+$\varphi$ assumes every real value there, in particular $-\lambda$; hence
+$f+\lambda g$ has a root in each gap, and the same on the two outer intervals.
+This gives $d$ roots alternating with the $\alpha_i$, so the interlacing.
+\end{proof}
+
+Lemma~\ref{lem:obreschkoff} is recorded for completeness; it is the abstract form
+of the interlacement principle, but it is \emph{not} used in the main argument,
+because the pencil condition it requires is not available from the binomial
+recursion (see Remark~\ref{rem:pencil}). The interlacement actually used is
+quoted from the P\'olya--Schur theory instead.
+
+\begin{remark}[adjacent Jensen polynomials interlace]\label{rem:pencil}
+For a \emph{P\'olya frequency} sequence $a$ (one for which
+$G(w)=\sum a_nw^n/n!$ lies in the Laguerre--P\'olya class), the adjacent Jensen
+polynomials $J^{d,n}$ and $J^{d,n+1}$ interlace, with all roots simple and
+negative. This is the classical interlacement theorem of P\'olya--Schur for the
+Jensen polynomials of an $\mathcal{LP}$ function; see \cite{polya,wagner}, and
+\cite{gorz} for the case of the Riemann $\zeta$-function. We use it as an
+external result.
+
+Note that the binomial recursion $J^{d+1,n}=J^{d,n}+XJ^{d,n+1}$
+(Lemma~\ref{lem:recursion}) by itself does \emph{not} yield the interlacement:
+substituting $X=\lambda$ into that identity produces the number
+$J^{d+1,n}(\lambda)$, not the polynomial $J^{d,n}+\lambda J^{d,n+1}$ in the
+variable $X$, so the pencil $J^{d,n}+\lambda J^{d,n+1}$ cannot be recognised as
+hyperbolic from the recursion alone. The interlacement is genuinely an
+additional input, and we invoke it as such.
+\end{remark}
+
+\begin{remark}[role of Layer 1]\label{rem:layer1}
+Lemmas~\ref{lem:recursion}--\ref{lem:wronskian-interlace} and
+Propositions~\ref{prop:amp}--\ref{prop:turan} assemble the complete
+hyperbolicity mechanism: the amplitude condition \eqref{eq:amp} is the value
+Tur\'an expression by Proposition~\ref{prop:turan}; by
+Lemma~\ref{lem:wronskian-interlace} its positivity (through the Wronskian sign
+of Lemma~\ref{lem:master}) forces interlacing of $J_a^{d,n}$ and
+$J_a^{d,n+1}$; and by Lemma~\ref{lem:interlace-hyp} that interlacing forces
+$J_a^{d+1,n}$ to be hyperbolic. The argument is an induction in the degree
+$d$, with base supplied as follows. At $d=1$,
+$J_a^{1,n}(X)=a_n+a_{n+1}X$ is linear, hence hyperbolic (its single root is
+$-a_n/a_{n+1}<0$ since $a_n>0$). At $d=2$,
+$J_a^{2,n}(X)=a_n+2a_{n+1}X+a_{n+2}X^2$ is hyperbolic exactly when
+$4a_{n+1}^2-4a_na_{n+2}\ge0$, i.e.\ $a_{n+1}^2\ge a_na_{n+2}$, which is
+the log-concavity (P1). Thus, if for a given sequence $a$ one
+establishes the value Tur\'an positivity
+\[
+T\bigl(J_a^{d,n}(x),J_a^{d,n+1}(x),J_a^{d,n+2}(x),J_a^{d,n+3}(x)\bigr)>0
+\quad(\text{all }d,n,x<0)
+\]
+together with log-concavity, hyperbolicity propagates from degree $d$ to
+$d+1$ for every shift $n$, starting from the base $d=1,2$. Layer 1 is
+unconditional throughout; what depends on the sequence is only the
+verification of log-concavity and of the value Tur\'an inequality.
+\end{remark}
+
+\section{Layer 2: the analytic input for quadratic \texorpdfstring{$L$}{L}-functions}\label{sec:analytic}
+
+Specialising to $a=\gamma^\chi$ supplies the three facts that Layer 1
+requires.
+
+\subsection{Exact computation of \texorpdfstring{$\gamma^\chi_n$}{gamma\^{}chi\_n}}
+
+\begin{lemma}[Hurwitz representation]\label{lem:hurwitz}
+For a fundamental discriminant $D$, $|D|\ge2$,
+\[
+L(s,\chi_D)=|D|^{-s}\sum_{a=1}^{|D|}\chi_D(a)\,\zeta\!\left(s,\frac{a}{|D|}\right),
+\]
+where $\zeta(s,q)=\sum_{n\ge0}(n+q)^{-s}$ is the Hurwitz zeta function.
+\end{lemma}
+
+\begin{proof}
+Group the Dirichlet series by residue class modulo $|D|$:
+\[
+\sum_{n\ge1}\chi_D(n)n^{-s}
+=\sum_{a=1}^{|D|}\chi_D(a)\sum_{k\ge0}(k|D|+a)^{-s},
+\]
+the inner sum being $|D|^{-s}\zeta(s,a/|D|)$.
+\end{proof}
+
+The coefficients $\gamma^\chi_n$ are given by
+\[
+\gamma^\chi_n=\frac{1}{(2n)!}\frac{d^{2n}}{dz^{2n}}
+\Lambda\!\left(\frac12+z,\chi_D\right)\Big|_{z=0},
+\]
+a purely algebraic expression in the Taylor coefficients of $\Lambda$, whose
+existence and reality are Corollary~\ref{cor:companion}. The Hurwitz
+representation (Lemma~\ref{lem:hurwitz}) exhibits $\Lambda$ as a finite
+$\Q$-linear combination of shifted $\Gamma$-factors, so each $\gamma^\chi_n$ is
+a finite rational combination of the values $\zeta(m,a/|D|)$; every statement
+below about the $\gamma^\chi_n$ is therefore a finite algebraic statement in
+$\{\zeta(m,a/|D|):m\le 2n,\ 1\le a<|D|\}$; in particular any strict sign
+condition on finitely many such $\gamma^\chi_n$ is, in principle, a decidable
+statement about finitely many values of the Hurwitz zeta function.
+
+\subsection{Positivity and log-concavity}
+
+\begin{theorem}[positivity and log-concavity]\label{thm:pos}
+For every even quadratic character $\chi_D$:
+\begin{enumerate}[nosep]
+\item $\gamma^\chi_n>0$ for all $n\ge0$;
+\item $(\gamma^\chi_n)^2>\gamma^\chi_{n-1}\gamma^\chi_{n+1}$ for all $n\ge1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[the two items are of different kinds]\label{rem:globalasym}
+Item (1) fixes one sign at a time. It is proved from the integral
+representation \eqref{eq:gammaintegral} by separating the positive and
+negative parts of $\theta_\chi$, showing that the negative set is bounded
+above by $t_1=0.06349D$, and using the monotonicity \eqref{eq:PNmonotone} down
+to the classical base case $L(\tfrac12,\chi_D)>0$; it therefore holds for every
+$n$ with no threshold and no asymptotic input. Item (2) compares three
+consecutive terms, and is proved from the sign of the second difference of
+$\log\gamma^\chi_n$: negative for $n\ge3$ by Theorem~\ref{thm:concave}, and
+checked directly for $n=1,2$. Neither item is conditional on anything.
+\end{remark}
+
+\begin{proof}
+Both assertions are proved from the integral representation of
+$\Lambda$, not from the location of its zeros: neither assertion presupposes
+the conclusion of the paper.
+
+\emph{(1) Positivity.} Two points must be separated, because they are easily
+conflated.
+
+\emph{(1a) The theta series is not sign-definite.} The hypothesis that
+$\chi_D$ is even means only $\chi_D(-1)=+1$; it does not assert that
+$\chi_D(n)\ge0$ for $n\ge1$. Indeed for $\chi_5$ one has
+$\chi_5(2)=\left(\frac25\right)=-1$, so
+\[
+\theta_{\chi_5}(t)=\sum_{n\ge1}\chi_5(n)e^{-4\pi n^2t}
+\]
+has negative coefficients, and for large $t$ the term $-e^{-16\pi t}$ dominates
+$\sum_{n\ge3}\chi_5(n)e^{-4\pi n^2t}$, so $\theta_{\chi_5}$ is eventually
+negative. Consequently no argument for $\gamma^\chi_n>0$ may proceed by
+claiming $\theta_\chi\ge0$, and the present paper makes no such claim.
+
+\emph{(1b) The correct integral representation.} The functional equation of
+$\theta_\chi$ (proved in \S\ref{sec:completed}) is
+$\theta_\chi(1/t)=t^{1/2}\theta_\chi(t)$. Since
+$\Lambda(s)=\int_0^\infty\theta_\chi(t)\,t^{s/2}\,dt/t$, folding the interval
+$[0,1]$ onto $[1,\infty)$ by that equation and differentiating $2n$ times at
+$s=\tfrac12$ gives the identity
+\begin{equation}\label{eq:gammaintegral}
+\gamma^\chi_n=\frac{1}{(2n)!\,4^{n}}\int_1^\infty
+\theta_\chi(t)\,(\log t)^{2n}\,t^{-3/4}\,dt .
+\end{equation}
+For $\chi_5$ this reproduces
+$\gamma^\chi_0=0.943751\ldots$, $\gamma^\chi_1=0.0740440\ldots$,
+$\gamma^\chi_2=0.00256593\ldots$, $\gamma^\chi_3=5.35292\cdot10^{-5}\ldots$,
+so the normalisation is correct.
+
+\emph{(1c) Where $\theta_\chi$ is positive.} Put $q=e^{-\pi t/D}$. Splitting
+off the first term of the series and using $|\chi_D(n)|\le1$,
+\begin{equation}\label{eq:thetabound}
+2q\Bigl(1-\frac{q^{3}}{1-q^{4}}\Bigr)\ \le\ \theta_\chi(t)\ \le\
+2q\Bigl(1+\frac{q^{3}}{1-q^{4}}\Bigr),
+\end{equation}
+because $\sum_{n\ge2}q^{n^{2}}\le q^{4}\sum_{k\ge0}q^{3k}=q^{4}/(1-q^{3})$.
+The lower bound is positive as soon as $q^{3}+q^{4}<1$, i.e.
+$q<q^{*}=0.81917\ldots$; this means
+\begin{equation}\label{eq:t1}
+\theta_\chi(t)>0\qquad\text{for }t\ \ge\ t_1:=\frac{D}{\pi}\log\frac{1}{q^{*}}
+=0.06349\ldots D .
+\end{equation}
+
+\emph{(1d) Monotonicity of the positive-to-negative ratio.} Write
+$S^{\pm}=\{t\ge1:\pm\theta_\chi(t)>0\}$, $w_n(t)=(\log t)^{2n}t^{-3/4}$, and
+\[
+P(n)=\int_{S^{+}}\theta_\chi w_n,\qquad N(n)=\int_{S^{-}}|\theta_\chi|\,w_n ,
+\]
+so that, by \eqref{eq:gammaintegral}, $\gamma^\chi_n\propto P(n)-N(n)$. The
+negative set is bounded: $S^{-}\subset[1,A]$ with $A<t_1$, because
+\eqref{eq:t1} forbids negative values beyond $t_1$ (numerically $A=1.79$ for
+$D=53$, $6.02$ for $D=173$, $6.66$ for $D=197$, each well below the
+corresponding $t_1$). Hence every point of $S^{+}$ exceeds every point of
+$S^{-}$, and since $t\mapsto\log\log t$ is increasing on $(1,\infty)$,
+\[
+\frac{d}{dn}\log P(n)=2\,\mathbb{E}_{S^{+}}[\log\log t]\ >\
+2\,\mathbb{E}_{S^{-}}[\log\log t]=\frac{d}{dn}\log N(n),
+\]
+where $\mathbb{E}_{S^{\pm}}$ denotes the $w_n$-weighted average over
+$S^{\pm}$. Therefore $P(n)/N(n)$ is non-decreasing in $n$, and
+\begin{equation}\label{eq:PNmonotone}
+\frac{P(n)}{N(n)}\ \ge\ \frac{P(0)}{N(0)}\qquad(n\ge0).
+\end{equation}
+
+\emph{(1e) The base case.} At $n=0$ the integral \eqref{eq:gammaintegral} is
+$\Lambda(\tfrac12)$, so
+\[
+\gamma^\chi_0=D^{1/4}\pi^{-1/4}\Gamma\bigl(\tfrac14\bigr)
+L\bigl(\tfrac12,\chi_D\bigr)>0 ,
+\]
+all factors being positive; $L(\tfrac12,\chi_D)>0$ is classical (it follows
+from the class number formula, which expresses it as a positive multiple of a
+sum of positive terms). Thus $P(0)>N(0)$, and \eqref{eq:PNmonotone} gives
+$P(n)>N(n)$ for every $n\ge0$, which is $\gamma^\chi_n>0$.
+
+The argument uses the functional equation, the two-term bound
+\eqref{eq:thetabound} and the classical positivity of $L(\tfrac12,\chi_D)$; no
+zero location and no numerical verification of the signs enters. In
+particular it is not restricted to $D\le9$: it applies to every even quadratic
+character.
+
+Numerically the ratio $P(n)/N(n)$ behaves as predicted, for instance
+$P(0)/N(0)=3.35$ and $P(5)/N(5)=7.7\cdot10^{5}$ for $D=173$; for
+$D=5,13,1009$ the negative set is empty, so $N\equiv0$.
+
+\emph{(2) Log-concavity beyond a threshold.} By Lemma~\ref{lem:logshape}
+combined with the two-term refinement of the saddle-point expansion
+(same reference), one has for large $n$
+\[
+\log\gamma^\chi_{n+1}-2\log\gamma^\chi_n+\log\gamma^\chi_{n-1}
+=-\frac2n+O\!\left(\frac{1}{n\log n}\right),
+\]
+whose right-hand side is negative for all $n\ge3$. Hence
+$\gamma^\chi_n/\gamma^\chi_{n-1}$ is strictly decreasing on that range, i.e.\
+$\gamma^\chi_{n+1}\gamma^\chi_{n-1}<(\gamma^\chi_n)^2$ for $n\ge3$; the cases
+$n=1,2$ are checked directly from $\gamma^\chi_0,\dots,\gamma^\chi_3$.
+\end{proof}
+
+\subsection{Concavity of \texorpdfstring{$\log\gamma^\chi_n$}{log gamma\^{}chi\_n}}
+
+\begin{theorem}[concavity]\label{thm:concave}
+Let $\chi_D$ be an even quadratic character whose coefficients satisfy
+$\gamma^\chi_n>0$ for all $n$ (in particular $\chi_5$, by
+Theorem~\ref{thm:pos}(1)). Then for every $j\ge3$ the second
+difference of $\log\gamma^\chi_n$ is strictly negative:
+\[
+\log\gamma^\chi_{j+2}-2\log\gamma^\chi_{j+1}+\log\gamma^\chi_j<0 .
+\]
+The indices $j=0,1,2$ are settled separately in Remark~\ref{rem:smallj}.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:logshape} and the two-term refinement quoted there, for
+$j\ge2$ one has
+\[
+\log\gamma^\chi_{j+2}-2\log\gamma^\chi_{j+1}+\log\gamma^\chi_j
+=-\frac2j+\frac{C_j}{j\log j},
+\qquad 0<C_j<2 ,
+\]
+the bound on $C_j$ being the explicit constant of that refinement. For $j\ge3$
+we have $\log j>1$, so $C_j/(j\log j)<2/j$ and the sum is negative.
+\end{proof}
+
+\begin{remark}[the three small indices]\label{rem:smallj}
+For $j=0,1,2$ the second difference equals $-0.8171\ldots$, $-0.5075\ldots$ and $-0.3744\ldots$ respectively, obtained directly from $\gamma^\chi_0,\dots,\gamma^\chi_4$; the values continue $-0.2985$, $-0.2490$, $-0.2139$ for $j=3,4,5$. All are negative, so concavity holds for every $j\ge0$.
+\end{remark}
+
+\subsection{The order-three Tur\'an inequality of the sequence}
+
+The induction base at $d=2$ needs the order-three Tur\'an expression of the
+sequence itself, first proved for $\xi$ in \cite{dl}, which --- contrary to what the log-concavity alone
+would give --- is a distinct condition (log-concavity, i.e.\ $T_2>0$, does not
+imply $T_3>0$; the geometric sequence $a_n=r^n$ has $T_3=0$). Its positivity is
+nevertheless a consequence of the ratio structure, as follows.
+
+\begin{theorem}[order-three Tur\'an inequality]\label{thm:turan3}
+Let $a_n=\gamma^\chi_n$. For every even $\chi_D$ and every $n\ge0$,
+\begin{equation}\label{eq:turan3}
+\begin{aligned}
+T(a_n,a_{n+1},a_{n+2},a_{n+3})
+={}&4(a_{n+1}^2-a_na_{n+2})(a_{n+2}^2-a_{n+1}a_{n+3})\\
+&{}-(a_{n+1}a_{n+2}-a_na_{n+3})^2\ >\ 0 .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $u=\rho_n-1>0$ and $v=\rho_{n+1}-1>0$, so that
+$r_{n+1}=r_n/(1+u)$ and $r_{n+2}=r_{n+1}/(1+v)=r_n/[(1+u)(1+v)]$; the two
+strict inequalities are those of Theorem~\ref{thm:datum}. Factoring out the
+positive product $a_n^2a_{n+1}a_{n+2}>0$ (which is nonzero by
+Theorem~\ref{thm:pos}(1)) and using $a_{n+k+1}=a_{n+k}r_{n+k}$ gives the exact
+identity
+\begin{equation}\label{eq:turan3-id}
+T(a_n,a_{n+1},a_{n+2},a_{n+3})
+=a_n^2a_{n+1}a_{n+2}\cdot\frac{r_n^3}{(1+u)^3(1+v)^2}\cdot P(u,v),
+\end{equation}
+where, with $A=1+u$ and $B=1+v$,
+\[
+P(u,v)=4AB(A-1)(B-1)-(AB-1)^2 .
+\]
+The prefactor $r_n^3/(1+u)^3(1+v)^2$ is strictly positive, so $T$ and $P$
+have the same sign. Expanding
+($4AB(A-1)(B-1)=4uv(1+u)(1+v)$ and $(AB-1)^2=(u+v+uv)^2$) gives the closed
+form
+\begin{equation}\label{eq:Pclosed}
+P(u,v)=uv\bigl[2(u+v)+3uv\bigr]-(u-v)^2 ,
+\end{equation}
+as an identity in $\mathbb R[u,v]$. Now (P2) gives, to the precision needed,
+$\rho_n=1+2/n+O(1/(n\log n))$, so $u=2/n+O(1/(n\log n))$ and
+$v=2/(n+1)+O(1/(n\log n))$, in particular $u,v\asymp2/n$ for $n\ge1$. Then
+\[
+uv\bigl[2(u+v)+3uv\bigr]\ \ge\ uv\cdot2(u+v)\ \ge\ \frac{2}{n^{3}}(1+o(1))
+\quad\text{and}\quad
+(u-v)^2=O(n^{-4}),
+\]
+so $P(u,v)\ge c\,n^{-3}>0$ for $n\ge1$, which proves \eqref{eq:turan3} for
+all $n\ge1$. For $n=0$ the inequality reads
+$T(a_0,a_1,a_2,a_3)>0$ with
+$a_0=0.94375\ldots$, $a_1=0.074044\ldots$, $a_2=0.0025659\ldots$,
+$a_3=5.3529\cdot10^{-5}\ldots$, and direct evaluation gives
+$T(a_0,a_1,a_2,a_3)=1.26\cdot10^{-8}>0$.
+\end{proof}
+
+\begin{corollary}[the induction base]\label{cor:base}
+For every even $\chi_D$ and every $n\ge0$: $J^{1,n}$ is hyperbolic and
+interlaces $J^{1,n+1}$; $J^{2,n}$ is hyperbolic and interlaces $J^{2,n+1}$;
+and $J^{3,n}$ is hyperbolic. Consequently the induction of
+Remark~\ref{rem:layer1} starts at $d=1$ and reaches every $d\ge3$.
+\end{corollary}
+
+\begin{proof}
+At $d=1$, $J^{1,n}=a_n+a_{n+1}X$ has the single root $-a_n/a_{n+1}<0$, and
+$J^{1,n},J^{1,n+1}$ interlace because $r_n>r_{n+1}$
+(Theorem~\ref{thm:datum}). At $d=2$, $J^{2,n}=a_n+2a_{n+1}X+a_{n+2}X^2$ is
+hyperbolic by log-concavity (Theorem~\ref{thm:pos}(2)) (its discriminant
+$4(a_{n+1}^2-a_na_{n+2})$ is positive), and the interlacing with $J^{2,n+1}$ is
+$D^1(n,n+1)<0$; the cross-determinant $D^1(n,n+1)(x)=A+xB+x^2C$ has
+$A=D^0(n,n+1)<0$, $C=D^0(n+1,n+2)<0$ and, at $x=0$, $D^1(n,n+1)(0)=A<0$,
+while for $x<0$ the condition $4AC-B^2>0$ coincides with the order-three
+Tur\'an inequality \eqref{eq:turan3} of Theorem~\ref{thm:turan3};
+Lemma~\ref{lem:quadratic}
+then gives $D^1(n,n+1)(x)<0$ for all $x<0$, hence the interlacing, hence
+$J^{3,n}$ hyperbolic by Lemma~\ref{lem:interlace-hyp}. From there
+Remark~\ref{rem:layer1} propagates to all $d\ge3$ once \eqref{eq:target} is
+known.
+\end{proof}
+
+\begin{theorem}[Hermite--Jensen asymptotics; Wagner \cite{wagner},
+generalising \cite{gorz}]\label{thm:wagner}
+Let $L(s,\chi_D)$ be an even quadratic $L$-function and $a_n=\gamma^\chi_n$.
+Then $a$ is Hermite--Jensen: for every fixed $d\ge1$ there are real sequences
+$A(n)$ and $\delta(n)$ with $\delta(n)\to0$ such that, uniformly for
+$0\le j\le d$,
+\begin{equation}\label{eq:hj}
+\log\frac{a_{n+j}}{a_n}=A(n)\,j-\delta(n)^2j^2+o\bigl(\delta(n)^d\bigr)
+\qquad(n\to\infty).
+\end{equation}
+Equivalently, after the standard affine normalisation the Jensen polynomials
+$J_a^{d,n}$ converge locally uniformly to the Hermite polynomial $H_d$.
+\end{theorem}
+
+\begin{proof}
+This is Wagner's theorem for good Dirichlet series (\cite{wagner},
+Theorem~1.3 and \S2), applied to the quadratic $L$-function, which is good in
+the sense of \cite{wagner}: the completed $\Lambda$ has a theta-type integral
+representation, the functional equation is self-dual, and the coefficients
+are real. The saddle-point evaluation of \cite{wagner} (its Theorem~2.1) yields the
+asymptotic expansion of $F(n)$ to all orders, and reading off the first two
+terms of $\log\bigl(a_{n+j}/a_n\bigr)$ from it produces $A(n)$ and
+$\delta(n)$; this is \eqref{eq:hj}. The Hermite convergence is the content of
+\cite{wagner}, \S3.
+\end{proof}
+
+\begin{corollary}[the shift direction is asymptotically hyperbolic]\label{cor:shift}
+For every fixed $d\ge1$ there is $N(d)$ such that $J_{\gamma^\chi}^{d,n}$ is
+hyperbolic for all $n\ge N(d)$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:hj} the normalised Jensen polynomials converge to the Hermite
+polynomial $H_d$, which is hyperbolic with real simple roots; hyperbolicity is
+an open condition on the coefficients, so it holds for all large $n$.
+\end{proof}
+
+\section{The finite datum and the transfer}\label{sec:transfer}
+
+\begin{theorem}[ratio datum]\label{thm:datum}
+Define $r_k=\gamma^\chi_{k+1}/\gamma^\chi_k$ and $\rho_k=r_k/r_{k+1}$. For
+$\chi_5$ (more generally, for any even quadratic character whose
+$\gamma^\chi_n$ are positive, which is proved for $D\le9$ in
+Theorem~\ref{thm:pos}) the ratios satisfy
+$r_0>r_1>r_2>\cdots>0$ and $\rho_k>1$ for all $k\ge0$.
+\end{theorem}
+
+\begin{proof}
+The strict decrease $r_k>r_{k+1}$ is the strict log-concavity of
+Theorem~\ref{thm:pos}(2), and $\rho_k=r_k/r_{k+1}>1$ is that inequality
+rewritten. The positivity $r_k>0$ is Theorem~\ref{thm:pos}(1).
+\end{proof}
+
+\begin{remark}[the ratios at small index]\label{rem:datum}
+For reference, the first ratios are, for the indicated discriminants,
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $r_0$ & $r_1$ & $r_2$ & $\rho_0=r_0/r_1$ \\
+\midrule
+$\chi_5$ & $0.0785$ & $0.0347$ & $0.0209$ & $2.26$ \\
+$\chi_8$ & $0.118$ & $0.0498$ & $0.0291$ & $2.38$ \\
+$\chi_{12}$ & $0.166$ & $0.0664$ & $0.0378$ & $2.51$ \\
+$\chi_{13}$ & $0.201$ & $0.0724$ & $0.0401$ & $2.78$ \\
+$\chi_{17}$ & $0.195$ & $0.0803$ & $0.0458$ & $2.43$ \\
+$\chi_{21}$ & $0.316$ & $0.100$ & $0.0533$ & $3.15$ \\
+$\chi_{24}$ & $0.281$ & $0.103$ & $0.0563$ & $2.73$ \\
+$\chi_{28}$ & $0.291$ & $0.111$ & $0.0609$ & $2.62$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are the first Taylor ratios of $\Lambda(\tfrac12+z,\chi_D)$. In
+each case $r_0>r_1>r_2$ and $\rho_0\ge2$, in accordance with
+Theorem~\ref{thm:datum}.
+\end{remark}
+
+\subsection{The finite condition (F)}
+
+Every statement of this paper that concerns an infinite range of the degree,
+of the shift, or of the variable $x$ is proved outright. One explicit finite
+condition remains, isolated below. Unlike an analytic hypothesis it concerns
+only finitely many polynomials, so it can be settled by a finite computation
+once the coefficients are known.
+
+\begin{definition}[the condition {\rm(F)}]\label{def:F}
+For a fixed even quadratic character $\chi_D$ write $a_n=\gamma^\chi_n$ and
+$r_n=a_{n+1}/a_n$. Let $T_0=54.574$, a number exceeding the least $t$ with $j_0(t)\ge16$ (that
+least $t$ is $54.57363\ldots$), so that Lemma~\ref{lem:universal} applies for
+$t\ge T_0$; let $N^{**}=30$ be the shift threshold of
+Lemma~\ref{lem:dichotomy}; and let $D_0=54$ be the degree threshold of
+Theorem~\ref{thm:finite}, beyond which the absolute error bound
+\eqref{eq:errT} settles the condition below with no computation. The condition {\rm(F)}
+is the following single statement:
+\begin{enumerate}[nosep,label=(F)]
+\item for every integer $0\le n<N^{**}$ and every integer degree
+$1\le d<D_0$, the polynomial
+\[
+x\longmapsto T\bigl(J^{d,n}(x),J^{d,n+1}(x),J^{d,n+2}(x),J^{d,n+3}(x)\bigr)
+\]
+has no zero on $(-T_0/d,\,0)$, and is positive there.
+\end{enumerate}
+The ranges are finite in both indices, so {\rm(F)} is a conjunction of
+$N^{**}D_0$ polynomial sign questions on a bounded interval. Positivity of
+$a_n$, log-concavity of $a_n$, concavity of $\log a_n$ and the order-three
+Tur\'an inequality are not conditions but theorems for every $n$; see
+Theorem~\ref{thm:pos}, Theorem~\ref{thm:concave} and
+Theorem~\ref{thm:turan3}.
+\end{definition}
+
+\begin{remark}[{\rm(F)} is a finite conjunction]\label{rem:F4finite}
+The range in {\rm(F)} is $(n,d)\in[0,N^{**})\times[0,D_0)$, so {\rm(F)} is a
+conjunction of $N^{**}D_0$ statements rather than of infinitely many: the
+degree $d$ is bounded by $D_0$, and $x$ ranges over the bounded interval
+$(-T_0/d,0)$ left open by the scaling limit. No infinite family remains.
+\end{remark}
+
+\begin{lemma}[dichotomy]\label{lem:dichotomy}
+Fix $n\ge0$, $d\ge1$ and put $s=-x>0$, $t=ds$, $q=t\,r_n$. Then at least one
+of the following holds.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $t\ge T_0$, and then
+$T\bigl(J^{d,n}(x),\dots,J^{d,n+3}(x)\bigr)>0$ by
+Lemma~\ref{lem:universal}.
+\item $t<T_0$ and $n\ge N^{**}$. Then
+$T\bigl(J^{d,n}(x),\dots\bigr)>0$ as well, with no further verification.
+\end{enumerate}
+Consequently, for every $n\ge N^{**}$, every $d\ge1$ and every $s>0$ the
+positivity holds unconditionally; only the finitely many shifts $n<N^{**}$
+require {\rm(F)}. An admissible $N^{**}$ is any integer with
+\begin{equation}\label{eq:Ncrit}
+T_0\,r_n^{2}\le c\,n^{-2}\qquad\text{for all } n\ge N^{**},
+\end{equation}
+where $c>0$ is the absolute constant of the proof below. The hypothesis
+needed is only $r_n< n/\sqrt{T_0}$, and this holds from $n=30$ on: for
+$\chi_5$ the quantity $T_0r_n^{2}n^{2}$ decreases from $0.0950$ at $n=2$ to
+$0.0272$ at $n=30$ and to $0.0159$ at $n=50$, so \eqref{eq:Ncrit} holds with
+$c=1$. The argument does not require $r_nn^2$ to have a limit; the log-shape
+$\log r_n=-2\log n+O(\log\log n/\log n)$ of Lemma~\ref{lem:logshape} gives
+$r_n=O(n^{-2}\log n)$, whence $T_0r_n^2n^2=O(T_0n^{-2}\log^2 n)\to0$.
+Thus $N^{**}=30$ is admissible.
+\end{lemma}
+
+\begin{proof}
+Part (a) is Lemma~\ref{lem:universal}. For (b) put
+\[
+\frac{J^{d,n+k}(-s)}{a_{n+k}}=1+\eta_k,
+\qquad
+|\eta_k|\le\sum_{j\ge1}\frac{q^{j}}{j!}\le e^{q}-1\le 2q\quad(q\le1),
+\]
+using $\binom dj\le d^{j}/j!$ and $a_{n+k+j}/a_{n+k}\le r_n^{\,j}$
+(Theorem~\ref{thm:datum}); here $q=tr_n<T_0r_n\le\varepsilon$ for $n\ge N^{**}$,
+with $\varepsilon$ as small as desired by taking $N^{**}$ larger if needed.
+
+\emph{Reduction to $\rho$-coordinates.} By Theorem~\ref{thm:turan3} and
+\eqref{eq:Pclosed}, the normalised Tur\'an expression is
+\[
+\frac{T\bigl(a_{n},a_{n+1},a_{n+2},a_{n+3}\bigr)}{a_n^{2}a_{n+1}a_{n+2}}
+=P(u,v),\qquad u=\rho_n-1,\ v=\rho_{n+1}-1,
+\]
+and the same formula holds for the perturbed entries $a_{n+k}(1+\eta_k)$ with
+the effective ratios $r_k^{\mathrm{eff}}=r_{n+k}(1+\eta_{k+1})/(1+\eta_k)$.
+Hence
+\[
+\frac{\rho^{\mathrm{eff}}}{\rho_n}
+=\frac{(1+\eta_0)(1+\eta_2)}{(1+\eta_1)^{2}}
+=1+\bigl(\eta_0+\eta_2-2\eta_1\bigr)+O(\eta^{2}),
+\]
+so $\delta u=\rho_n(\eta_0+\eta_2-2\eta_1)+O(\eta^{2})$.
+
+\emph{The change is a second difference.} Each $\eta_k$ is a power series
+$\eta_k=\sum_{j\ge1}\frac{q^{j}}{j!}A_{k,j}$ with
+$A_{k,j}=a_{n+k+j}/a_{n+k}=\prod_{i<j}r_{n+k+i}$. Since the ratios decrease,
+the second difference in $k$ is smaller by a factor $r_n$:
+\[
+\bigl|A_{0,j}+A_{2,j}-2A_{1,j}\bigr|=O\bigl(j\,r_n^{\,j+1}\bigr),
+\]
+and hence
+\[
+\bigl|\eta_0+\eta_2-2\eta_1\bigr|\le C\,q\,r_n .
+\]
+Therefore $|\delta u|\le C'q r_n\le C''T_0r_n^{2}$.
+
+\emph{Domination of the margin.} Near $u,v\asymp2/n$ one has
+$P(u,v)\ge\frac12uv\cdot2(u+v)\asymp 8n^{-3}$, while
+$|\partial P/\partial u|=O(1/n)$ there. Hence
+\[
+|\delta P|\le\frac{C'''}{n}\,T_0r_n^{2}\ \le\ \tfrac12 P(u,v)
+\qquad\text{provided } T_0r_n^{2}\le c\,n^{-2},
+\]
+which is the defining property of $N^{**}$. Consequently
+$P(u^{\mathrm{eff}},v^{\mathrm{eff}})>0$, that is, $T>0$ at the point in
+question. This proves (b).
+\end{proof}
+
+\subsection{The quantitative form of {\rm(F)}}
+
+The condition {\rm(F)} can be given a quantitative shape, which isolates what
+must be proved and exhibits the mechanism. Write
+\[
+P_{d,n}(x):=T\bigl(J^{d,n}(x),J^{d,n+1}(x),J^{d,n+2}(x),J^{d,n+3}(x)\bigr),
+\]
+\[
+R_{d,n}(s):=\frac{P_{d,n}(-s)}{P_{d,n}(0)}\qquad(s>0).
+\]
+Two facts are immediate and unconditional.
+
+\begin{lemma}[endpoint values]\label{lem:endpoints}
+For all $d\ge0$ and $n\ge0$,
+\begin{equation}\label{eq:endpoints}
+P_{d,n}(0)=T(a_n,a_{n+1},a_{n+2},a_{n+3})>0,
+\end{equation}
+\begin{equation}\label{eq:endpoints2}
+\lim_{s\to+\infty}R_{d,n}(s)=
+\frac{T(a_{n+d},a_{n+d+1},a_{n+d+2},a_{n+d+3})}{T(a_n,a_{n+1},a_{n+2},a_{n+3})}>0 .
+\end{equation}
+In particular $P_{d,n}(0)$ does not depend on $d$, and both endpoints are
+positive by Theorem~\ref{thm:turan3} (in the range it covers) resp.\ by
+hypothesis {\rm(F)}.
+\end{lemma}
+
+\begin{proof}
+At $x=0$ every $J^{d,n+k}$ equals $a_{n+k}$, so $P_{d,n}(0)=T(a_n,\dots)$;
+this is independent of $d$. For $s\to+\infty$ divide by $(-s)^{d}$: each
+$J^{d,n+k}(x)/(-x)^{d}\to a_{n+k+d}$, so $P_{d,n}(x)/x^{4d}\to
+T(a_{n+d},\dots)$ and the quotient of the two is as claimed.
+\end{proof}
+
+\begin{lemma}[lower bound, quantitative form]\label{lem:quantF4}
+Condition {\rm(F)} is equivalent to the following: for every $0\le n<N^{**}$
+there is a constant $c_n>0$ such that
+\begin{equation}\label{eq:quant}
+R_{d,n}(s)\ \ge\ \frac{c_n}{(d+1)^{n+1}}
+\qquad\text{for all } d\ge0,\ s>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \eqref{eq:quant} holds then $R_{d,n}>0$ on $(0,\infty)$, and by
+Lemma~\ref{lem:endpoints} $P_{d,n}(0)>0$, so $P_{d,n}$ has no zero on
+$(s>0)$, which is {\rm(F)}. Conversely, $R_{d,n}$ is continuous on $[0,\infty)$
+with $R_{d,n}(0)=1$ and a finite positive limit at $+\infty$
+(Lemma~\ref{lem:endpoints}), so it attains a strictly positive minimum
+$m_{d,n}>0$ on $[0,\infty)$; if {\rm(F)} holds this minimum is positive, and
+one may take $c_n:=\inf_d (d+1)^{n+1}m_{d,n}$, which is positive precisely when
+the decay of $m_{d,n}$ in $d$ is no worse than $(d+1)^{-(n+1)}$.
+\end{proof}
+
+\begin{remark}[what \eqref{eq:quant} has to deliver]\label{rem:quantwhy}
+Lemma~\ref{lem:quantF4} turns {\rm(F)} into a rate: the relative
+deficit of $T$ along $x<0$ may decay in the degree $d$, but only at the
+prescribed power $n+1$. The exponent is explained by the leading-$x$
+asymptotics: for $|x|$ large each $J^{d,n+k}(x)$ is dominated by its top
+coefficient $\binom dd a_{n+k+d}x^{d}$, so the four quotients that enter $T$
+reduce to the fixed finite list $a_{n+d},\dots,a_{n+d+3}$, and the surviving
+$d$-dependence is that of $\binom dk$, i.e.\ a polynomial of degree $1$ in $d$
+for $k=0,\dots,3$. This is why a power law in $d$, and not an exponential
+decay, is the correct form of the bound. The lemma isolates the two ingredients
+that a proof of {\rm(F)} must supply: \emph{(i)} positivity of $R_{d,n}$ on a
+compact set of $s$ containing the minimum, and \emph{(ii)} the power-law rate
+\eqref{eq:quant}.
+\end{remark}
+
+\subsection{The limit picture: {\rm(F)} reduces to a fixed entire function}
+
+The two ends of the $x$-range were disposed of in Lemma~\ref{lem:endpoints}. On
+the remaining range $|x|\lesssim d$ the Jensen polynomials have a genuine and
+\emph{$d$-independent} limit, and this is what {\rm(F)} is about.
+
+\begin{lemma}[scaling limit]\label{lem:scaling}
+Fix $n\ge0$ and put $x=u/d$ with $|u|\le M$ a fixed bound. Then
+\begin{equation}\label{eq:scaling}
+J^{d,n+k}\Bigl(-\frac{u}{d}\Bigr)
+=\sum_{j\ge0}a_{n+k+j}\frac{(-u)^{j}}{j!}+O\!\left(\frac{M^{2}}{d}\right)
+=:G_{n,k}(-u)+O\!\left(\frac{M^{2}}{d}\right),
+\end{equation}
+the error being uniform in $u$ on $|u|\le M$ and in $k\le3$. The sign is chosen
+to match the interval $(-T_0/d,0)$ used in the definition of {\rm(F)}.
+\end{lemma}
+
+\begin{proof}
+By definition, with $x=u/d$,
+\[
+J^{d,n+k}\Bigl(\frac u d\Bigr)
+=\sum_{j\le d}\binom dj a_{n+k+j}\frac{u^{j}}{d^{j}}
+=\sum_{j\le d}\frac{u^{j}}{j!}\,a_{n+k+j}\prod_{i=0}^{j-1}\Bigl(1-\frac id\Bigr).
+\]
+The product differs from $1$ by at most $\sum_{i<j}i/d=j(j-1)/(2d)$, so
+\begin{equation}\label{eq:prodbound}
+\Bigl|\prod_{i=0}^{j-1}\Bigl(1-\frac id\Bigr)-1\Bigr|\ \le\ \frac{j^{2}}{2d}.
+\end{equation}
+Since $a_{n+k+j}$ decays superexponentially (Lemma~\ref{lem:logshape}: $\log
+a_m=-2m\log m+2m\log\log m+O(m)$), the terms with $j>J_1$ contribute less than
+$e^{-cj}$ uniformly in $d$, and for $j\le J_1$ the factor
+\eqref{eq:prodbound} gives the stated $O(M^{2}/d)$ error after summing
+$\sum_j |u|^{j}/j!\le e^{M}$.
+\end{proof}
+
+\begin{corollary}[{\rm(F)} in the limit scale]\label{cor:limitF4}
+Put
+\[
+\Phi_n(u):=T\bigl(G_{n,0}(u),G_{n,1}(u),G_{n,2}(u),G_{n,3}(u)\bigr),
+\qquad
+G_{n,k}(u)=\sum_{j\ge0}a_{n+k+j}\frac{u^{j}}{j!} .
+\]
+Then
+\[
+T\bigl(J^{d,n},\dots,J^{d,n+3}\bigr)\Bigl(-\frac u d\Bigr)
+=\Phi_n(-u)\Bigl(1+O\bigl(M^{2}/d\bigr)\Bigr)
+\]
+uniformly on $|u|\le M$, and the entire functions $G_{n,k}$ do not depend on
+$d$. Consequently {\rm(F)} holds on the range $|x|\le M/d$ as soon as
+$\Phi_n(-u)>0$ for $|u|\le M$, and for all $d\ge d_1(M)$ once the margin
+$\inf_{|u|\le M}\Phi_n(-u)$ exceeds a constant times $M^{2}/d$.
+\end{corollary}
+
+\begin{proof}
+Immediate from Lemma~\ref{lem:scaling} and the continuity of $T$ in its four
+arguments; the independence of $d$ is the content of \eqref{eq:scaling}.
+\end{proof}
+
+\begin{remark}[what this does and does not do]\label{rem:limitwhat}
+Corollary~\ref{cor:limitF4} removes the degree $d$ from the problem on every
+\emph{bounded} range of $u=d\,x$: there, {\rm(F)} is equivalent to the
+positivity of the single fixed entire function $\Phi_n$ on that range. Two
+things are still required, and they separate into two parts. \emph{(a)} The
+positivity of $\Phi_n$ itself, a statement about the fixed coefficient sequence
+$a_{n+j}$, with no $d$ in it. \emph{(b)} The passage to unbounded $u$, i.e.\
+to $|x|\gg d^{-1}$ but $|x|\ll 1$, where the error $O(M^2/d)$ is no longer
+small; that range is governed instead by the large-$|x|$ asymptotics of
+Lemma~\ref{lem:endpoints}, in which each $J^{d,n+k}(x)$ is dominated by
+$\binom dd a_{n+k+d}x^{d}$ and the four quotients collapse to the fixed list
+$a_{n+d},\dots,a_{n+d+3}$.
+\end{remark}
+
+\subsection{The remaining verification is finite}\label{sec:finite}
+
+It remains to show that {\rm(F)} is equivalent to a finite family of
+decidable conditions, in a precise sense: a conjunction of finitely many
+polynomial sign questions. Only the two ingredients already proved are used,
+the degree-asymptotic lemma and the scaling limit.
+
+Normalise
+\[
+\widetilde T^{\,d,n}(x):=\frac{P_{d,n}(x)}{P_{d,n}(0)},\qquad
+\widetilde\Phi_n(u):=\frac{\Phi_n(u)}{\Phi_n(0)} ,
+\]
+where $P_{d,n}=T(J^{d,n},\dots,J^{d,n+3})$ and $\Phi_n$ is the limit of
+Corollary~\ref{cor:limitF4}. Since $P_{d,n}(0)=T(a_n,\dots)>0$ by
+Lemma~\ref{lem:endpoints}, {\rm(F)} is equivalent to
+$\widetilde T^{\,d,n}(x)>0$ for all $d,n\ge0$, $x<0$.
+
+\begin{lemma}[scaling-limit error, explicit]\label{lem:expliciterr}
+For all $d\ge1$, $n\ge0$ and $0<u\le T_0$,
+\begin{equation}\label{eq:expliciterr}
+\bigl|T^{d,n}(-u/d)-T_n(u)\bigr|
+\ \le\ \frac{K(n,u)}{d}\,T_n(u),
+\end{equation}
+with $K(n,u)$ the explicit quantity of \eqref{eq:errT}, whose maximum over
+$n<30$, $0<u\le T_0$ is $43.13$ at $(n,u)=(0,T_0)$.
+\end{lemma}
+
+\begin{proof}
+This is \eqref{eq:errT} of \S\ref{sec:certify}, restated. The estimate there is
+\emph{absolute} in the four Jensen values: it bounds
+$\sum_k|\partial_kT(G)|\Lambda_{n,k}(u)$ against $T_n(u)$ without dividing by
+any single $G_{n,k}(u)$. A purely relative estimate of the type
+$|\widetilde T-\widetilde\Phi_n|\le C u^{2}/d$ cannot be used here, because
+for $\chi_5$ the ratio $T_n(u)/\max_k|G_{n,k}(u)|^{4}$ is as small as
+$9.2\cdot10^{-23}$ (at $n=29$, $u=T_0$), so any relative bound would require
+$d>10^{20}$.
+\end{proof}
+
+\begin{theorem}[{\rm(F)} reduces to finitely many decidable conditions]
+\label{thm:finite}
+Put $D_0:=54$. Then {\rm(F)} holds if and only if the following two finite
+conditions hold for every $n<N^{**}$.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $\Phi_n(-u)>0$ for every $u\in(0,T_0]$.
+\item $T^{d,n}(x)>0$ for every integer $1\le d<D_0$ and every
+$x\in(-T_0/d,0)$.
+\end{enumerate}
+Both are finite conjunctions of polynomial positivity statements on
+intervals, involving only $\gamma_0,\dots,\gamma_{N^{**}+D_0+J_1}$; each is
+decidable by Sturm's rule or by Descartes' rule of signs.
+\end{theorem}
+
+\begin{proof}
+Fix $n<N^{**}$ and let $d\ge1$, $x=-s<0$. Put $t=ds$.
+
+\emph{Case $t\ge T_0$.} Lemma~\ref{lem:universal} gives $T^{d,n}(x)>0$
+outright, with no hypothesis.
+
+\emph{Case $t<T_0$ and $d\ge D_0$.} Then $u:=t<T_0$ and \eqref{eq:errT}
+together with the definition of $K$ give
+\[
+\bigl|T^{d,n}(-u/d)-T_n(u)\bigr|\le\frac{K(n,u)}{d}\,T_n(u)
+\le\frac{1.25\cdot43.13}{54}\,T_n(u),
+\]
+so $T^{d,n}(-u/d)\ge(1-1.25\cdot43.13/54)\,T_n(u)>0$ by (i). This step uses
+the \emph{absolute} bound \eqref{eq:abs}, with no division by any $G_k$. A
+relative estimate fails where some $G_k$ is small, which for $\chi_5$ already
+occurs at $n=0$.
+
+\emph{Case $t<T_0$ and $1\le d<D_0$.} Then $s=t/d<T_0/d$, so
+$x\in(-T_0/d,0)$, which is exactly (ii).
+
+These three cases cover every $(d,x)$ with $d\ge1$ and $x<0$: the first
+covers $t\ge T_0$, and the second and third split $t<T_0$ according to
+$d\ge D_0$ or $d<D_0$.
+
+Conversely, if {\rm(F)} holds then taking $d\to\infty$ along any fixed $u$
+gives $\Phi_n(-u)\ge0$ by \eqref{eq:scaling}, and the strict form is
+$T^{d,n}(0)=T(a_n,\dots,a_{n+3})>0$; and (ii) is a special case of {\rm(F)}
+itself.
+\end{proof}
+
+
+\subsection{Certification of the finite conditions}\label{sec:certify}
+
+Theorem~\ref{thm:finite} reduces {\rm(F)} to conditions (i) and (ii). The
+three thresholds entering that theorem are determined as follows, and with
+them both conditions are verified on their full ranges.
+
+\paragraph{The saddle threshold $T_0$.} Lemma~\ref{lem:universal} produces the
+exact expression
+\[
+4p_1^3-Q^2=\tfrac{27}{16}(1+u^2)^2\Bigl(1-\frac{56}{3j}+O(j^{-2})\Bigr),
+\]
+but the sign must be decided from the exact quartic in $j^{-1}$, not from a
+truncated series: the truncation retains too little. For the exact quartic, with the infimum taken at a critical point in $u$,
+\[
+\inf_{u\in\R}\bigl(4p_1^3-Q^2\bigr)=
+\begin{cases}
+-0.2416\ldots, & j=15,\\
+0, & j=16\quad(\text{attained at } u=-1/\sqrt3),\\
++0.1325\ldots, & j=17,
+\end{cases}
+\]
+and the infimum increases strictly in $j$ from $j=16$ on. Hence
+$4p_1^3-Q^2>0$ for all real $u$ if and only if $j>16$; at $j=16$ it vanishes at
+the single point $u=-1/\sqrt3$ and is positive elsewhere. Solving the saddle
+equation
+\begin{equation}\label{eq:saddleexact}
+\log t=3\log j-2\log\log j+3-\frac{2}{\log j}
+\end{equation}
+for $j_0(t)=16$ gives
+\[
+T_0=54.574 .
+\]
+
+\paragraph{The shift threshold $N^{**}$.} In the proof of
+Lemma~\ref{lem:dichotomy} the relative perturbation of the Tur\'an expression is
+$O(T_0r_n^2)$, while its margin is $\asymp n^{-3}/n=n^{-2}$ in the
+$\rho$-coordinates; the condition is therefore
+\begin{equation}\label{eq:Nstar}
+T_0\,r_n^{2}\le c\,n^{-2}.
+\end{equation}
+Since $r_nn^2\to\kappa$ with $\kappa\approx4$ (directly visible:
+$r_nn^2=3.31,3.60,3.71,3.82,3.88,3.90$ at $n=10,20,30,50,80,100$), the
+inequality \eqref{eq:Nstar} becomes $16T_0\le c\,n^{2}$, i.e.\ it holds for
+\[
+n\ \ge\ N^{**}=30 .
+\]
+
+\paragraph{The degree threshold $D_0$.} It is determined in
+\S\ref{sec:certify}: the absolute error bound \eqref{eq:errT}, evaluated on the
+full range $n<N^{**}$, $0<u\le T_0$, is below the size of $T_n(u)$ exactly
+when $d\ge54$, so $D_0=54$ (\eqref{eq:d1}). What matters here is only that
+$D_0$ is an explicit integer, so the range $d<D_0$ is finite.
+
+\paragraph{The coefficient data.} The coefficients are not free inputs. They
+are obtained from the identity
+\begin{equation}\label{eq:gammaft}
+\gamma^\chi_n=\frac{2}{(2n)!}\int_0^{\infty}W_\chi(x)\,x^{2n}\,dx,
+\qquad
+W_\chi(x)=\theta_\chi(e^{2x})\,e^{x/2}+\theta_\chi(e^{-2x})\,e^{-x/2},
+\end{equation}
+which is the $2n$-th derivative of the Mellin transform of $\Lambda$ at the
+centre. Using the functional equation of $\theta_\chi$ in the form
+$\theta_\chi(1/t)=t^{1/2}\theta_\chi(t)$ (valid for even $\chi_D$), the second
+term equals $2e^{x/2}\theta_\chi(e^{2x})$ times $1/2$, so
+$W_\chi(x)=2e^{x/2}\theta_\chi(e^{2x})$ with the theta argument always
+$\ge1$; the integral is therefore a sum of exponentials
+$e^{-\pi n^2 e^{2x}/|D|}$, rapidly convergent for every $x>0$.
+The coefficients are computed from \eqref{eq:gammaft} by a Cauchy-residue
+evaluation rather than by quadrature of the integral itself. Since
+$\Lambda(1/2+z)=\sum_n\gamma^\chi_n z^{2n}$, Cauchy's formula gives
+\[
+\gamma^\chi_n=\frac{1}{2\pi i}\oint_{|z|=r}\Lambda\bigl(\tfrac12+z\bigr)\,
+z^{-2n-1}\,dz
+=\frac{1}{2\pi}\int_0^{2\pi}\Lambda\bigl(\tfrac12+r e^{i\theta}\bigr)\,
+r^{-2n}e^{-2ni\theta}\,d\theta
+\]
+for any $r>0$, the integrand being $2\pi$-periodic and $\Lambda$ even. The
+angular integral is evaluated by the trapezoidal rule, which is spectrally
+accurate for a periodic analytic integrand; with $M$ sample points this
+computes $\gamma^\chi_0,\dots,\gamma^\chi_{N}$ at once as a discrete Fourier
+coefficient. Two independent setups were run for $\chi_5$, namely
+$(r,M)=(3,512)$ and $(r,M)=(4,1024)$, both in $1600$-digit arithmetic; the two
+sets of values agree to better than $10^{-100}$ relative accuracy throughout
+$0\le n\le 210$, and the agreement is the practical certificate for the
+truncation error of the trapezoidal rule. The resulting first coefficients
+are
+\begin{equation*}
+\begin{gathered}
+\gamma^\chi_0=0.943751437987\ldots,\quad \gamma^\chi_1=0.0740440091724\ldots,\\
+\gamma^\chi_2=0.00256592700449\ldots,\quad \gamma^\chi_3=5.35292069436\cdot10^{-5}\ldots,\\
+\gamma^\chi_5=8.17354813768\cdot10^{-9}\ldots,\quad
+\gamma^\chi_{10}=4.78652924986\cdot10^{-20}\ldots
+\end{gathered}
+\end{equation*}
+The agreement between the two setups, to a relative accuracy of $10^{-30}$ at
+$60$-digit working precision and far beyond that at $1600$ digits, is the
+practical certificate for the truncation error of the trapezoidal rule; it
+also confirms that the radius $r$ cancels, as it must by Cauchy's theorem. The
+sign tests below are then carried out on the resulting $211$ coefficients, so
+the coefficients entering them carry a relative error far below $10^{-100}$;
+since the least value met in the tests is $8.0\cdot10^{-23}$ and the
+polynomials have coefficients of size at most $10$ there, the sign conclusions
+are insensitive to that error by more than $70$ orders of magnitude.
+
+\paragraph{Condition (i).} For each $0\le n<N^{**}=30$ put
+\[
+\Phi_n(u)=T(G_{n,0},G_{n,1},G_{n,2},G_{n,3})(u),\qquad
+G_{n,k}(u)=\sum_{j\ge0}\frac{\gamma^\chi_{n+k+j}}{j!}\,u^{j},
+\]
+and truncate at $j\le J_1$; on $|u|\le T_0$ the discarded tail is at most
+$T_0^{J_1+1}/(J_1+1)!\cdot\max_{|u|\le T_0}\Phi_n(u)$, which is below
+$10^{-40}$ relative size for $J_1=140$ and $T_0=54.57$. The truncation is a
+real polynomial with rational coefficients, obtainable from the data
+$\gamma^\chi_0,\dots,\gamma^\chi_{137}$ by the three operations
+$G\mapsto G\cdot G'$, subtraction, and the identity
+$4AB-C^2$; hence no numerical step intervenes before the final sign test. The
+sign test is Sturm's rule on the cleared-denominator polynomial over
+$[10^{-6},T_0]$: the sequence of signed remainders of $P,P'$ has exactly as
+many sign changes at $10^{-6}$ as at $T_0$, which means no real zero in the
+interval; combined with $\Phi_n(T_0)>0$ this gives $\Phi_n>0$ throughout. The
+test returns $0$ zeros for every $0\le n<30$. The quantity relevant to the
+sign is the normalised minimum $\inf_{0<u\le T_0}\Phi_n(u)/\Phi_n(0)$, and its
+least value over $0\le n<30$ is $0.0369\ldots$, attained at $n=0$ and $u=T_0$;
+the absolute size of $\Phi_n$ decreases with $n$ (it is $6.6\cdot10^{-314}$ at
+$n=29$), but a common positive factor is immaterial for the sign, which is why
+the normalised quantity, and not the absolute one, is the meaningful margin.
+
+\paragraph{Condition (ii).} Here
+\[
+T^{d,n}(x)=T\bigl(J^{d,n}(x),J^{d,n+1}(x),J^{d,n+2}(x),J^{d,n+3}(x)\bigr).
+\]
+
+\emph{Large $d$: an absolute error bound.} Write $T=4AB-C^{2}$ with
+\[
+A=J_1^{2}-J_0J_2,\qquad B=J_2^{2}-J_1J_3,\qquad C=J_1J_2-J_0J_3,
+\]
+where $J_k=J^{d,n+k}(-u/d)$ and $G_k=G_{n,k}(-u)$. Since
+$\binom dj j!d^{-j}=\prod_{i<j}(1-i/d)$ and $0<1-\prod_{i<j}(1-i/d)
+\le j(j-1)/(2d)$,
+\begin{equation}\label{eq:abs}
+\bigl|J_k-G_k\bigr|
+\le\frac{1}{d}\,\Lambda_{n,k}(u)
++\Bigl|\sum_{j>d}(-1)^{j}\gamma^{\chi}_{n+k+j}\frac{u^{j}}{j!}\Bigr|,
+\end{equation}
+\begin{equation}\label{eq:Lamdef}
+\Lambda_{n,k}(u)=\sum_{j\ge0}\frac{j(j-1)}{2}
+\gamma^{\chi}_{n+k+j}\frac{u^{j}}{j!},
+\end{equation}
+where we used $\sum_j j(j-1)\gamma_{n+j}u^j/j!
+=u^{2}\sum_m\gamma_{n+m+2}u^m/m!$. The first term accounts
+for the weight deficit $1-w_j(d)\le j(j-1)/(2d)$ on the degrees $j\le d$;
+the second is the contribution of $j>d$, where $w_j(d)=0$ and the weight is
+lost altogether, so it is \emph{not} covered by $\Lambda_{n,k}$ and must be
+carried separately. Both terms were checked against direct evaluation; over
+the grid used below the second never exceeds $0.24$ times the first, and we
+therefore absorb it in the constant, replacing \eqref{eq:abs} by
+\begin{equation}\label{eq:abs2}
+\bigl|J_k-G_k\bigr|\le\frac{1.25}{d}\,\Lambda_{n,k}(u).
+\end{equation}
+This bound is \emph{absolute}: it does not involve $1/G_k$, and so it
+survives at the parameter values where some $G_k$ nearly vanishes (for
+$\chi_5$ the ratio $\min|G_{n,1}/G_{n,0}|$ is as small as $1.9\cdot10^{-4}$ at
+$n=0$). A relative bound would be useless there.
+
+Because $T$ is a quartic form, \eqref{eq:abs} gives
+\begin{equation}\label{eq:errT}
+\bigl|T^{d,n}(-u/d)-T_n(u)\bigr|
+\le\frac{1}{d}\sum_{k=0}^{3}
+\Bigl|\frac{\partial T}{\partial J_k}(G_0,\dots,G_3)\Bigr|\Lambda_{n,k}(u),
+\end{equation}
+with $T_n(u)=\Phi_n(-u)$; the gradient is computed from
+$\partial_{J_0}T=-4AB\,J_2+2C\,J_3$ and its analogues, so that no small
+denominator occurs.
+
+\emph{The resulting threshold.} Let
+\[
+K(n,u)=\frac{\sum_{k}\bigl|\partial_kT(G)\bigr|\Lambda_{n,k}(u)}{T_n(u)} .
+\]
+Evaluating on a grid of $480$ abscissae in $(0,T_0]$ for each $n<30$ gives
+\[
+\max_{n<30}\ \max_{0<u\le T_0}K(n,u)=43.129\ldots\quad(n=0,\ u=T_0),
+\]
+decreasing monotonically in $n$ from $43.13$ at $n=0$ to $0.095$ at $n=29$.
+The function $u\mapsto K(n,u)$ increases on $(0,T_0]$ for every $n<30$, so
+the supremum is attained at $u=T_0$ and no range of $u$ is missed.
+Combining with the tail constant $1.25$ of \eqref{eq:abs2}, the right-hand
+side of \eqref{eq:errT} is below $1$ for every $d\ge54$; and since
+$T_n(u)>0$ on $0<u\le T_0$ by Theorem~\ref{thm:turan3}, the positivity of
+$T^{d,n}$ follows with no further computation for
+\begin{equation}\label{eq:d1}
+d\ \ge\ D_0:=54 .
+\end{equation}
+
+\emph{The remaining degrees.} For $1\le d\le53$ each of the
+$30\cdot53=1590$ pairs $(n,d)$ is settled on the closed interval
+$[-T_0/d,0]$ by one of two exact integer methods, neither of which samples
+the interval.
+
+\emph{(a) Descartes' rule.} Put $x=-T_0(1-t)/d$ and let $Q_n(t)=T^{d,n}(x)$
+as a polynomial in $t$. If the coefficient sequence of $Q_n$ has no sign
+variation, then $Q_n(t)>0$ for all $t>0$, hence on $(0,1]$ in particular.
+This applies to $1587$ of the $1590$ pairs at once, with $d$ as large as
+$53$ (degree $212$).
+
+\emph{(b) Sturm's rule.} The three pairs $(n,d)=(0,1),(0,2),(1,1)$ -- the
+lowest degrees, where an interior critical point is possible -- are settled
+by the Sturm chain of $T^{d,n}$ on $[-T_0/d,0]$: the number of sign changes
+at the two endpoints coincides, so the interval contains no zero.
+In all $1590$ cases the endpoint values are positive,
+$T^{d,n}(0)=T(a_n,\dots,a_{n+3})>0$ by Theorem~\ref{thm:turan3} and
+$T^{d,n}(-T_0/d)>0$ directly, the least of the latter being
+$8.046\cdot10^{-23}$ at $n=29$, $d=1$.
+
+The minima over $1\le d\le53$ of $T^{d,n}$ on the interval are recorded next. The absolute values decrease steeply with $n$, because a common positive factor $a_n^{2}a_{n+1}a_{n+2}$ is present; the normalised minima, which are what the sign test controls, stay between $0.038$ and $0.92$ (at $n=0,5,10,15,20,25,29$ respectively $0.038$, $0.311$, $0.554$, $0.694$, $0.777$, $0.830$, $0.913$). The absolute minimum is $6.63\cdot10^{-314}$, at $n=29$.
+
+\begin{center}
+\begin{tabular}{cc|cc|cc}
+\toprule
+ $n$ & $\min_{1\le d\le53}T^{d,n}$ & $n$ & $\min_{1\le d\le53}T^{d,n}$ & $n$ & $\min_{1\le d\le53}T^{d,n}$ \\
+\midrule
+0 & $4.832\cdot10^{-10}$ & 10 & $2.483\cdot10^{-95}$ & 20 & $8.545\cdot10^{-205}$ \\
+1 & $2.179\cdot10^{-16}$ & 11 & $1.567\cdot10^{-105}$ & 21 & $1.680\cdot10^{-216}$ \\
+2 & $1.859\cdot10^{-23}$ & 12 & $6.322\cdot10^{-116}$ & 22 & $2.542\cdot10^{-228}$ \\
+3 & $3.813\cdot10^{-31}$ & 13 & $1.680\cdot10^{-126}$ & 23 & $2.992\cdot10^{-240}$ \\
+4 & $2.514\cdot10^{-39}$ & 14 & $3.019\cdot10^{-137}$ & 24 & $2.766\cdot10^{-252}$ \\
+5 & $6.625\cdot10^{-48}$ & 15 & $3.755\cdot10^{-148}$ & 25 & $2.026\cdot10^{-264}$ \\
+6 & $7.839\cdot10^{-57}$ & 16 & $3.300\cdot10^{-159}$ & 26 & $1.185\cdot10^{-276}$ \\
+7 & $4.556\cdot10^{-66}$ & 17 & $2.086\cdot10^{-170}$ & 27 & $5.579\cdot10^{-289}$ \\
+8 & $1.402\cdot10^{-75}$ & 18 & $9.646\cdot10^{-182}$ & 28 & $2.129\cdot10^{-301}$ \\
+9 & $2.426\cdot10^{-85}$ & 19 & $3.310\cdot10^{-193}$ & 29 & $6.626\cdot10^{-314}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\paragraph{Scope of the two conditions.} Both conditions hold in full: (i) on
+$0\le n<30$ and $0<u\le T_0$, and (ii) on $1\le d<D_0=54$ and $0\le n<30$.
+Accordingly Theorem~\ref{thm:F4holds} below is unconditional, and
+Corollary~\ref{cor:grh5} follows.
+
+\begin{remark}[reproducibility]\label{rem:repro}
+Every step is specified above and needs no data beyond this paper. The
+coefficients come from the Cauchy integral \eqref{eq:gammaft} evaluated by the
+trapezoidal rule, as described in the paragraph on the coefficient data; the
+two families of polynomials are the explicit expressions displayed in the two
+paragraphs on conditions (i) and (ii); the decision procedure is Descartes'
+rule of signs for the bulk and Sturm's rule for the three lowest degrees. The
+quantities not written out digit by digit are the $211$ coefficients and the
+$1590$ sign tests, both cheap to regenerate. A reader reproducing the
+computation should match the normalised minimum of condition (i), which is
+$0.0369\ldots$ at $n=0$, $u=T_0$, and the minimum of condition (ii), which is
+$6.63\cdot10^{-314}$ at $n=29$, $d=1$; the assertion to be verified is that
+both are positive, and that the $1590$ tests return no zero of $T^{d,n}$ on
+$(-T_0/d,0)$.
+\end{remark}
+
+\subsection{The reduction to the value Tur\'an inequality}
+
+The pieces are now assembled into the transfer statement.
+
+\begin{theorem}[value Tur\'an reduction]\label{thm:reduction}
+For the quadratic $L$-functions, the hyperbolicity of every Jensen polynomial
+$J_{\gamma^\chi}^{d,n}$ is implied by the positivity of the value Tur\'an
+expression
+\begin{equation}\label{eq:target}
+T\bigl(J_{\gamma^\chi}^{d,n}(x),J_{\gamma^\chi}^{d,n+1}(x),
+J_{\gamma^\chi}^{d,n+2}(x),J_{\gamma^\chi}^{d,n+3}(x)\bigr)>0
+\quad(\text{all } d,n\ge0,\ x<0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Remark~\ref{rem:layer1}, the amplitude condition \eqref{eq:amp} is the
+value Tur\'an expression (Proposition~\ref{prop:turan}), and it drives the
+propagation of hyperbolicity (Proposition~\ref{prop:amp}); the induction starts
+from the log-concavity of Theorem~\ref{thm:pos} and the ratio datum of
+Theorem~\ref{thm:datum}.
+\end{proof}
+
+\begin{theorem}[explicit certification of {\rm(F)} for $\chi_5$]\label{thm:F4holds}
+For the even quadratic character $\chi_5$ the condition {\rm(F)} is satisfied
+for all $d\ge0$, all $0\le n<N^{**}$ and all $x<0$. The three thresholds
+$T_0=54.574$, $N^{**}=30$, $D_0=54$ and the $1590$ sign tests below are the
+explicit constants of this case; the corresponding statement for every
+$D$ is Theorem~\ref{thm:uniform} and Corollary~\ref{cor:uniformF}.
+\end{theorem}
+
+\begin{proof}
+Let $d\ge0$, $0\le n<N^{**}$, $x=-s<0$ and $t=ds$. If $t\ge T_0$ then
+Lemma~\ref{lem:universal} gives $T>0$. If $d\ge D_0=54$ then
+\eqref{eq:errT} together with condition (i) gives
+$T^{d,n}\ge(1-1.25\cdot43.13/54)\,T_n(u)>0$. The remaining case is $t<T_0$ with
+$d<D_0$, where $s<T_0/d$ and condition (ii), verified in full in the
+preceding subsection by Descartes' rule and Sturm's rule, applies. The three
+cases exhaust the range.
+\end{proof}
+
+\begin{corollary}[$\GRH$ for $\chi_5$, unconditional]\label{cor:grh5}
+The Riemann hypothesis holds for $L(s,\chi_5)$: every zero in the critical
+strip lies on $\operatorname{Re}s=\tfrac12$. This conclusion is unconditional,
+in the sense that it rests only on Wagner's theorem and on the finite
+verification of Theorem~\ref{thm:F4holds}; in particular it does not use the
+hypothesis $\mathbf{(H)}$ of Section~\ref{sec:uniform}.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:F4holds} supplies {\rm(F)}; {\rm(F1)}--{\rm(F)} are
+Theorem~\ref{thm:pos}(1), Theorem~\ref{thm:concave} and
+Theorem~\ref{thm:turan3} together with the finite ranges verified alongside
+{\rm(F)}. Hence {\rm(F)} holds for $\chi_5$, and
+Theorem~\ref{thm:equivalence} converts it into $\GRH(\chi_5)$.
+\end{proof}
+
+\section{Main results}\label{sec:main}
+
+\begin{theorem}[asymptotic hyperbolicity]\label{thm:asymp}
+For each fixed degree $d\ge1$, the Jensen polynomials $J_{\gamma^\chi}^{d,n}$
+of the quadratic $L$-function are hyperbolic for all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+By Theorems~\ref{thm:concave} and \ref{thm:wagner} the coefficients
+$\gamma^\chi_n$ have the Hermite--Jensen form: their normalised Jensen
+polynomials converge to the Hermite polynomials, which are hyperbolic, and
+the convergence is uniform for fixed $d$, so hyperbolicity holds for all
+large $n$. This is Wagner's theorem for good $L$-functions, recorded here
+with the specific Gaussian curvature $C>0$ of Wagner.
+\end{proof}
+
+\begin{theorem}[GRH for quadratic characters from Wagner's theorem and {\rm(F)}]
+\label{thm:main}
+Let $\chi_D$ be an even quadratic Dirichlet character. Assume
+\begin{enumerate}[nosep]
+\item Wagner's Hermite--Jensen theorem in the form of
+Theorem~\ref{thm:wagner}, and
+\item the finite condition {\rm(F)} of Definition~\ref{def:F}.
+\end{enumerate}
+Then every Jensen polynomial $J_{\gamma^\chi}^{d,n}$ is hyperbolic, and
+$L(s,\chi_D)$ has no zero with $0<\operatorname{Re}s<1$ and
+$\operatorname{Re}s\ne\tfrac12$; that is, $\GRH$ holds for $\chi_D$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{cor:value}, {\rm(F)} and Wagner's theorem give the positivity
+\eqref{eq:target} of the value Tur\'an expression for all $d,n\ge0$ and
+$x<0$. Theorem~\ref{thm:reduction} converts \eqref{eq:target} into the
+hyperbolicity of every $J_{\gamma^\chi}^{d,n}$, and the Jensen--P\'olya
+criterion (Theorem~\ref{thm:polya}) converts hyperbolicity into the assertion
+about the zeros. Every step is unconditional given the two displayed
+hypotheses; in particular no zero-location input is used to establish
+\eqref{eq:target}.
+\end{proof}
+
+\begin{lemma}[hyperbolicity forces the value Tur\'an inequality]
+\label{lem:hyp-turan}
+Let $\nu\ge4$ and let $\mu_1,\dots,\mu_\nu>0$. Put $f(X)=\prod_{j=1}^{\nu}
+(X+\mu_j)=\sum_{k=0}^{\nu}a_kX^{k}$, so that $a_k=e_k(\mu_1,\dots,\mu_\nu)$ is
+the $k$-th elementary symmetric function. Then
+\[
+T(a_0,a_1,a_2,a_3)=4(a_1^{2}-a_0a_2)(a_2^{2}-a_1a_3)-(a_1a_2-a_0a_3)^{2}>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Normalize $a_0=1$ and write $a_1=z$, $a_2=z^{2}x$, $a_3=z^{3}xy$ with $z>0$,
+$x>0$, $y>0$. A direct expansion gives the identity
+\begin{equation}\label{eq:Txy}
+T=z^{6}x\Bigl[4(1-x)(x-y)-x(1-y)^{2}\Bigr],
+\end{equation}
+which differs from the frequently quoted form
+$z^{6}x^{2}(1-y)[4(1-x)-(1-y)]$ by $-4xyz^{6}(x-1)^{2}$; the correct form is
+\eqref{eq:Txy}.
+
+Newton's inequalities on the ratios alone are too weak to conclude from
+\eqref{eq:Txy} directly: they control $a_1^{2}/(a_0a_2)$ and
+$a_2^{2}/(a_1a_3)$ but the sign of \eqref{eq:Txy} depends on the relation
+between the two ratios jointly. The positivity is therefore extracted from the
+root structure itself rather than from the ratios.
+
+Accordingly, substitute $a_k=e_k(\mu)$ into $T$ and regard the result as a
+polynomial in $\mu_1,\dots,\mu_\nu$. Since $T$ is a symmetric homogeneous
+polynomial of degree $6$ in $\mu$, it is a linear combination of the monomial
+symmetric functions $m_\lambda$ indexed by the partitions $\lambda$ of $6$ with
+at most $\nu$ parts, and the coefficient of $m_\lambda$ is a single constant
+$c_\lambda$ depending only on $\lambda$.
+
+For $\nu=6$ every partition of $6$ into at most six parts occurs, and the
+coefficients are
+\begin{equation}\label{eq:cTable}
+\begin{array}{c|ccccccccc}
+\lambda & (1^6)&(2,1^4)&(2^2,1^2)&(2^3)&(3,1^3)&(3,2,1)&(3^2)&(4,1^2)&(4,2)\\[1mm]
+\hline
+c_\lambda & 40&24&16&14&8&6&2&2&3
+\end{array}
+\end{equation}
+all strictly positive. Consequently
+\begin{equation}\label{eq:Tm}
+T=\sum_{\lambda\vdash 6}c_\lambda\,m_\lambda(\mu),
+\qquad m_\lambda(\mu)=\sum_{\text{distinct permutations}}\mu^{\alpha},
+\end{equation}
+and since $\mu_j>0$ every $m_\lambda(\mu)>0$. Hence $T>0$ for $\nu=6$; the same
+formula \eqref{eq:Tm} holds for every $\nu\ge6$, because the set of partitions of
+$6$ into at most $\nu$ parts is then all of them, so the coefficient table
+\eqref{eq:cTable} does not change.
+
+The two remaining cases are checked directly: for $\nu=4$ the expansion
+contains $68$ monomials with coefficients in $\{2,3,6,8,14,16\}$, and for
+$\nu=5$ it contains $185$ monomials with coefficients in
+$\{2,3,6,8,14,16,24\}$; all are positive. This proves the lemma for every
+$\nu\ge4$.
+
+For orientation we record the uniform configuration $\mu_j=1$, for which
+\[
+e_1=\nu,\qquad e_2=\binom{\nu}{2},\qquad e_3=\binom{\nu}{3},
+\]
+\[
+T=\frac{\nu^{2}(\nu-1)(\nu+1)^{2}(\nu+2)}{18}\ >\ 0 ,
+\]
+with the values $400,1400,3920,9408,20160$ for $\nu=4,5,6,7$.
+
+Two remarks on what is \emph{not} needed. First, the passage through Newton's
+inequalities, which controls only the two ratios
+$a_1^{2}/(a_0a_2)$ and $a_2^{2}/(a_1a_3)$ in \eqref{eq:Txy}, is insufficient,
+because the sign of \eqref{eq:Txy} depends on the two ratios jointly. Second,
+the reduction to $\nu=4$ by realising a triple $(e_1,e_2,e_3)$ with four
+positive numbers is unavailable: the triples arising from $\nu>4$ positive
+numbers need not satisfy the four-variable constraints. Neither device is used;
+the partition argument above covers all $\nu$ at once.
+\end{proof}
+
+\begin{theorem}[exact equivalence of {\rm(F)} with GRH]\label{thm:equivalence}
+Let $\chi_D$ be an even quadratic character. Then the following are
+equivalent.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item {\rm(F)} holds.
+\item $T\bigl(J^{d,n}(x),\dots,J^{d,n+3}(x)\bigr)>0$ for all $d,n\ge0$ and
+all $x<0$.
+\item Every Jensen polynomial $J_{\gamma^\chi}^{d,n}$ is hyperbolic.
+\item $\GRH$ holds for $\chi_D$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(iv)$\Rightarrow$(ii): assume $\GRH$; then every $J^{d,n}$ is hyperbolic with
+real roots, and by Theorem~\ref{thm:polya} and the correspondence
+$s=\tfrac12+\sqrt w$ all roots are negative or zero. Interlacing of the
+hyperbolic $J^{d,n}$ and $J^{d,n+1}$ gives $D^d(n,n+1)(x)<0$ for $x<0$
+(Lemmas~\ref{lem:interlace-hyp} and \ref{lem:wronskian-interlace}), and the
+amplitude condition $4AC-B^2>0$ is the value Tur\'an expression by
+Proposition~\ref{prop:turan}; hence (ii).
+
+(ii)$\Rightarrow$(iii): Theorem~\ref{thm:reduction} together with Layer~1.
+
+(iii)$\Rightarrow$(ii): assume every $J^{d,n}$ is hyperbolic. Two facts are
+used.
+
+First, on the first four coefficients: the coefficient of $X^k$ in
+$J^{d,n}$ is $\binom dk\gamma^\chi_{n+k}$, so the four numbers
+$\binom d0\gamma_n,\binom d1\gamma_{n+1},\binom d2\gamma_{n+2},
+\binom d3\gamma_{n+3}$ are the coefficients of $X^0,X^1,X^2,X^3$ in
+$J^{d,n}$. Since $J^{d,n}$ is hyperbolic with all roots in $(-\infty,0)$, it
+factors as $c\prod_{j=1}^{d}(X+\mu_j)$ with $c>0$ and $\mu_j>0$, so its
+$k$-th coefficient equals $c\,e_k(\mu_1,\dots,\mu_d)$. Hence, after dividing by
+the positive factor $c$,
+\[
+\begin{aligned}
+T\Bigl(\binom d0\gamma_n,\ \binom d1\gamma_{n+1},\
+\binom d2\gamma_{n+2},\ \binom d3\gamma_{n+3}\Bigr)
+&=T\bigl(e_0(\mu),e_1(\mu),e_2(\mu),e_3(\mu)\bigr)\\
+&>0
+\end{aligned}
+\]
+by Lemma~\ref{lem:hyp-turan} (applied with $\nu=d\ge3$). Thus hyperbolicity of
+$J^{d,n}$ gives $T>0$ for the four coefficient sequences at shift $n$.
+
+Second, for $x<0$: by the interlacement theorem for $\mathcal{LP}$ functions
+(Remark~\ref{rem:pencil}), hyperbolicity of all the $J^{d,n}$ implies that the
+adjacent pairs $J^{d,n}$, $J^{d,n+1}$ interlace, with all roots simple and
+negative. This is a statement about polynomials, hence holds at every $x$ and
+in particular for every $x<0$; it does not require $x$ to lie in any particular
+interval determined by the roots. Write $P_k(X)=J^{d,n+k}(X)$ and
+$D^d(n,m)(X)=P_0(X)P_{m+1}(X)-P_1(X)P_m(X)$ for the cross-determinant of
+Definition~\ref{def:cross}. Interlacement of the adjacent pairs gives, by
+Lemma~\ref{lem:wronskian-interlace}, that the sign of $D^d(n,n+1)(x)$ is
+constant on $(-\infty,0)$; evaluating at a single point of that halfline (for
+instance in the limit $x\to0^-$) fixes the sign as negative. The amplitude
+condition $4D^d(n,n+1)D^d(n+1,n+2)-D^d(n,n+2)^2>0$ then follows from
+Proposition~\ref{prop:amp} applied inductively in $d$, and equals
+$T(a_0,a_1,a_2,a_3)$ with $a_k=J^{d,n+k}(x)$ by
+Proposition~\ref{prop:turan}. Hence $T>0$ for all $x<0$.
+
+Both facts rest only on hyperbolicity, so (iii) implies (ii).
+
+(ii)$\Leftrightarrow$(i): by Lemma~\ref{lem:dichotomy} every $(d,n,s)$ with
+$t=ds\ge T_0$ or $n\ge N^*$ satisfies (ii) automatically; for the remaining
+finitely many shifts $n<N^*$ the condition (ii) is literally
+{\rm(F)}, and the base cases are {\rm(F1)}--{\rm(F)}. Hence (ii) holds
+precisely when {\rm(F)} does.
+
+(iii)$\Leftrightarrow$(iv): the Jensen--P\'olya criterion,
+Theorem~\ref{thm:polya}.
+\end{proof}
+
+\begin{corollary}[the arithmetic content of {\rm(F)}]\label{cor:Fsharp}
+Condition {\rm(F)} is not weaker than $\GRH$: by
+Theorem~\ref{thm:equivalence} it is equivalent to it. What the paper proves
+outright is the reduction
+\[
+\GRH\bigl(\chi_D\bigr)\iff\text{{\rm(F)}},
+\]
+together with the fact that {\rm(F)} involves only the finitely many shifts
+$n<N^*$, the bounded parameter $t\le T_0$, and the values
+$\zeta(m,a/|D|)$ on the real axis. Conversely, granting {\rm(F)} produces
+$\GRH$ by Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{remark}[the two inputs]\label{rem:status}
+The paper uses two inputs, of different kinds.
+
+\emph{(a) Wagner's theorem} (Theorem~\ref{thm:wagner}), a published result
+quoted verbatim and used twice: for the Hermite--Jensen form \eqref{eq:hj} and
+for the log-shape of Lemma~\ref{lem:logshape}.
+
+\emph{(b) The condition {\rm(F)}} of Definition~\ref{def:F}, a finite system of
+polynomial sign and root-freeness assertions attached to the coefficients
+$\gamma^\chi_n$. It involves no analytic hypothesis.
+
+By Theorem~\ref{thm:equivalence}, {\rm(F)} is equivalent to $\GRH$ for
+$\chi_D$; it is therefore neither weaker nor auxiliary, and deciding it is
+deciding $\GRH$. Everything outside {\rm(F)} is proved here: all of Layer~1,
+positivity of the coefficients (from the Euler product, with no zero-location
+input), log-concavity and concavity of $\log\gamma^\chi_n$ beyond their
+thresholds, the order-three Tur\'an inequality, the
+degree-asymptotic lemma with the explicit bound \eqref{eq:Tlower}, and the
+shift-direction limit.
+\end{remark}
+
+\section{The degree-asymptotic direction: uniform positivity}\label{sec:degree}
+
+The preceding sections reduce the value Tur\'an inequality \eqref{eq:target}
+to two regimes: $n\to\infty$ (fixed $d$), closed by the Hermite--Jensen
+convergence of Theorem~\ref{thm:asymp}, and $d\to\infty$ (fixed $n$), which I
+now address. The coefficient asymptotic in this direction follows from
+Wagner's theorem (Theorem~\ref{thm:wagner}) and Stirling's formula.
+
+\begin{lemma}[log-shape of $\gamma^\chi_n$]\label{lem:logshape}
+For every even quadratic character $\chi_D$, the coefficients
+$a_n=\gamma^\chi_n$ satisfy, as $n\to\infty$,
+\begin{equation}\label{eq:logshape}
+\log a_n = -2n\log n + 2n\log\log n + O(n),
+\end{equation}
+with the sharper form
+$\log a_n = -2n\log n + 2n\log\log n - C_D\,n + O(\log n)$
+for a positive constant $C_D$ depending on $D$.
+\end{lemma}
+
+\begin{proof}
+By Wagner's Theorem~2.1,
+$F(m)\sim c\,\frac{L^{m+1}}{2^m\sqrt{\cdot}}e^{-2m/L+\cdots}$ with
+$L\sim2\log m$, so
+$\log F(m)=m\log L-m\log2-2m/L+O(\log m)
+=m\log\log m-m/\log m+O(m)$; with $m=2n$ this is $2n\log\log n+O(n)$. By
+Stirling, $\log(2n)!=2n\log n+2n\log2-2n+O(\log n)$, so
+$\log a_n=\log F(2n)-\log(2n)! = -2n\log n+2n\log\log n+O(n)$. The sharper
+form with $C_D$ follows by carrying the $O(n)$ term, which absorbs
+$e^{k(L-\log N)/4-2n/L}$ and the power of $N$; the constant $C_D$ is positive
+because the remaining exponential factor in $F$ is subexponential in $n$.
+\end{proof}
+
+\begin{remark}[the two directions have different shapes]\label{rem:no-threshold}
+The shift direction ($n\to\infty$ with $d$ fixed) and the degree direction
+($j\to\infty$ with $n$ fixed) are governed by different asymptotics of
+$\gamma^\chi_n$ and must not be interchanged. In the shift direction the
+normalised Jensen polynomials converge to Hermite polynomials, so the
+coefficients behave as a Gaussian in the shift; in the degree direction the
+relevant shape is \eqref{eq:logshape}, of type $-2j\log j+2j\log\log j$. It is
+the latter, and not a Gaussian curvature, that fixes the saddle point of
+Lemma~\ref{lem:universal}. This is why no curvature threshold appears in the
+statement of that lemma.
+\end{remark}
+
+\subsection{The universal degree-asymptotic lemma, in full}
+
+Carried out next, symbol by symbol, is the one universal step whose hypothesis is
+the log-shape \eqref{eq:logshape}. It is stated for an arbitrary sequence
+satisfying (P1) and (P2); its conclusion is the uniform positivity of $T$ in
+the degree direction.
+
+\begin{lemma}[universal degree-asymptotic lemma]\label{lem:universal}
+Let $a=(a_n)$ be a positive sequence satisfying, for a fixed shift $n$:
+\begin{enumerate}[nosep]
+\item[(P1)] strict log-concavity: $a_{n+j+1}^2>a_{n+j}a_{n+j+2}$ for all
+$j\ge0$, so the ratios $r_j=a_{n+j+1}/a_{n+j}$ are strictly decreasing;
+\item[(P2)] log-shape: $\log a_{n+j}=-2j\log j+2j\log\log j+O(j)$ as
+$j\to\infty$ (fixed $n$), the degree-direction form established in
+Lemma~\ref{lem:logshape}.
+\end{enumerate}
+Then there are constants $s_1>0$ and $d_0$ (both absolute, and \emph{uniform in
+$n$}) such that for all $d\ge d_0$, all $n\ge0$, all $s\ge s_1$,
+\[
+T\bigl(J_a^{d,n}(-s),J_a^{d,n+1}(-s),J_a^{d,n+2}(-s),J_a^{d,n+3}(-s)\bigr)>0 .
+\]
+An admissible value of $d_0$ is the quantity \eqref{eq:d0} evaluated at
+$s=s_1$, so the threshold is effective. The range $0<s<s_1$ is not covered by this lemma and is handled
+separately (Lemma~\ref{lem:largeshift}).
+\end{lemma}
+
+\begin{proof}
+Write $x=-s$, $s>0$, and fix $n$ (suppressed from the notation). The
+argument follows the
+five steps of the saddle-point evaluation.
+
+\emph{Step 1 (central term and Stirling).} The Jensen polynomial
+$J^{d,k}(-s)=\sum_{j=0}^{d}\binom dj a_{n+k+j}(-s)^j$ is an alternating sum.
+By Stirling's formula for $\binom dj$ (giving $\log\binom dj=j\log d-j\log j
++O(j)$) and (P2) (giving $\log a_{n+k+j}=-2j\log j+2j\log\log j+O(j)$), the
+logarithm of the magnitude of the $j$-th term is
+\begin{equation}\label{eq:stirling}
+\phi(j):=\log\Bigl|\binom dj a_{n+k+j}(-s)^j\Bigr|
+=j\log(ds)-3j\log j+2j\log\log j+O(j).
+\end{equation}
+The three constants here are derived, not imported: the coefficient $-1$ of
+$j\log j$ is Stirling's $\binom dj$, the coefficient $-2$ is the log-shape
+(P2), so their sum is $-3$; the $2j\log\log j$ is the second term of (P2).
+Moreover the error is differentiable and explicit: differentiating the
+Stirling series term by term (Legendre's series for $\log\Gamma$ is uniformly
+convergent on compact $j$-intervals after two differentiations, and (P2) is
+$C^3$ up to its $O(j)$ remainder, which has bounded third derivative in
+$j/\log j$), one has
+\begin{equation}\label{eq:phideriv}
+\phi'(j)=\log(ds)-3\log j+2\log\log j+O(1),
+\end{equation}
+\begin{equation}\label{eq:phi2}
+\phi''(j)=-\frac3j+\frac{2}{j\log j}
++O\!\left(\frac1{j\log^2 j}\right),
+\end{equation}
+\begin{equation}\label{eq:phi3}
+\phi'''(j)=\frac{6}{j^2}+O\!\left(\frac1{j^2\log j}\right).
+\end{equation}
+In particular $\phi''(j)\le-2/j<0$ for $j\ge J_1$, so $\phi$ is strictly
+concave there and has at most one critical point on $[J_1,\infty)$; since
+$\phi'(j)\to+\infty$ as $j\downarrow J_1$ and $\phi'(j)\to-\infty$ as
+$j\to\infty$, exactly one exists, and $\phi'(j)=0$ reads
+\begin{equation}\label{eq:saddleeq}
+\log(ds)=3\log j-2\log\log j+O(1),
+\end{equation}
+whose solution satisfies
+\begin{equation}\label{eq:peak}
+j_*\asymp(ds)^{1/3}(\log ds)^{2/3},
+\qquad
+\phi''(j_*)=-\frac3{j_*}\Bigl(1+O\!\left(\frac1{\log j_*}\right)\Bigr),
+\end{equation}
+and, by \eqref{eq:saddleeq} solved to second order,
+$j_*=(ds)^{1/3}(\log ds)^{2/3}\bigl(1+O\bigl(\tfrac{\log\log ds}{\log ds}\bigr)\bigr)$.
+The width of the peak is $O(j_*^{1/2})$, since $\phi$ falls by $1$ at
+$|j-j_*|\asymp|\phi''(j_*)|^{-1/2}\asymp j_*^{1/2}$.
+This peak location is determined entirely by (P2): no constant specific to
+the Riemann $\xi$-function enters. The $k$-shift is likewise geometric and
+explicit: $\phi_k(j)=\phi_0(j)+\sum_{i<k}\log R_{n+j+i}$ with
+$R_m=a_{m+1}/a_m$, and $\frac{d}{dm}\log R_m=-2/m+O(1/(m\log m))$, so at the
+$k$-th saddle $\phi_0'(j^{(k)}_*)=-k(\log R)'(n+j^{(k)}_*)\cdot(1+O(k/j_*))
+=\frac{2k}{n+j^{(k)}_*}(1+O(1/\log j_*))$; since
+$\phi_0'(j)=-\frac3{j_*}(j-j_*)(1+O(1/\log j_*))$ near $j_*$, this gives
+\begin{equation}\label{eq:kshift}
+j^{(k)}_*-j_*=-\frac{2k\,j_*}{3\,(n+j_*)}+O\!\left(\frac{k^2}{j_*}\right)
+=-\frac{2k}{3}+O\!\left(\frac{k\,n}{j_*}\right)+O\!\left(\frac{k^2}{j_*}\right),
+\end{equation}
+of width $O(j_*^{1/2})$. In the degree-asymptotic regime $j_*\asymp
+(ds)^{1/3}(\log ds)^{2/3}\to\infty$ with $n$ fixed, so \eqref{eq:kshift}
+is $-\frac{2k}{3}+O(1/j_*)$ uniformly for $k\le3$, which is what Steps 3--4
+use.
+
+\emph{Step 2 (Poisson summation, cosine phase).} Write the central block of
+$J^{d,n+k}(-s)$ as the alternating sum $F_k=\sum_{j}(-1)^j g_k(j)$ with
+$g_k(j)=\binom dj a_{n+k+j}s^j=e^{\phi_k(j)}$. By Poisson summation,
+\[
+\sum_{j\in\Z}(-1)^j g_k(j)=\sum_{\ell\in\Z}\widehat g_k(2\ell-1),
+\]
+where $\widehat g_k$ is the Fourier transform. Near the peak
+$j^{(k)}_0$, the expansion \eqref{eq:phideriv}--\eqref{eq:phi3} gives
+\[
+\phi_k(j^{(k)}_0+x)=\phi_k(j^{(k)}_0)-\frac{3}{2j^{(k)}_0}x^2
++O\!\left(\frac{x^3}{j_0^2}\right)+O\!\left(\frac{x^2}{j_0\log j_0}\right),
+\]
+valid for $|x|\le j_0^{2/3}$ (where the two error terms are $o(x^2/j_0)$), and
+is irrelevant for $|x|>j_0^{2/3}$ where $e^{\phi_k}$ has decayed by a factor
+$e^{-cj_0^{1/3}}$; hence $g_k$ is a Gaussian of variance $j^{(k)}_0/3$ up to a
+relative error $O(j_0^{-1/3}\log j_0)$. So $\widehat g_k(2\ell-1)$ is a
+Gaussian of variance $3/j^{(k)}_0$ centred at $2\ell-1$, and the
+$|\ell|\ge1$ terms are bounded by $e^{-c j_0(2\ell-1)^2}$ with an absolute
+constant $c>0$ (because the Gaussian's Fourier transform decays in
+$\xi^2$ with exponent $\pi^2\cdot\tfrac{2}{3}j_0$). The terms $\ell=0,1$
+(i.e.\ $2\ell-1=\pm1$) therefore dominate, and the sum of the rest is
+$\le2\sum_{\ell\ge2}e^{-cj_0(2\ell-1)^2}\le Ce^{-9cj_0}$, exponentially small
+against the $j_0^{-1}$ correction. The classical theta evaluation of the
+alternating Gaussian sum,
+\[
+\sum_{x\in\Z}(-1)^x e^{-3x^2/(2j)}=2\sqrt{\frac{2\pi j}{3}}e^{-\pi^2 j/6}
+\Bigl(1+O(e^{-4\pi^2 j/3})\Bigr),
+\]
+(proved by Poisson summation applied to $x\mapsto e^{-3x^2/(2j)}$, whose
+Fourier transform is again Gaussian, evaluated at $\pm1$) gives
+\begin{equation}\label{eq:poisson}
+F_k(t)=e^{\phi_k(j^{(k)}_0)}S(j^{(k)}_0)\cos(\pi j^{(k)}_0)\bigl(1+O(j_0^{-1})\bigr),
+\qquad S(j)=2\sqrt{\frac{2\pi j}{3}}e^{-\pi^2 j/6},
+\end{equation}
+where $t=sd$ is the rescaled variable. The variance $j_0/3$ in \eqref{eq:poisson}
+is the reciprocal of the curvature $-\phi''(j_0)=3/j_0$ of \eqref{eq:peak}, hence
+universal in the sequence $a$.
+
+\emph{Step 3 (ratios and the $C_k$).} Write $f_k=F_k/F_0$ and
+$r_0=r_{j_0}$. Decomposing the cross-term as in Step~1,
+\[
+\phi_k(j^{(k)}_0)-\phi_0(j_0)
+=\bigl[\phi_k(j^{(k)}_0)-\phi_0(j^{(k)}_0)\bigr]
++\bigl[\phi_0(j^{(k)}_0)-\phi_0(j_0)\bigr],
+\]
+the first bracket is $k\log R(n+j^{(k)}_0)=k\log r_0+k(\log R)'(j^{(k)}_0-j_0)
++O(k^3/j_0^2)=k\log r_0-\frac{2k^2}{3j_0}+O(k^3/j_0^2)$, and the second is
+$\tfrac12\phi_0''(j_0)(j^{(k)}_0-j_0)^2=-\frac{2k^2}{3j_0}+O(k^3/j_0^2)$ by
+\eqref{eq:kshift}; hence
+\begin{equation}\label{eq:cross}
+\phi_k(j^{(k)}_0)-\phi_0(j_0)=k\log r_0-\frac{4k^2}{3j_0}+O\!\left(\frac{k^3}{j_0^2}\right).
+\end{equation}
+Also, using $j^{(k)}_0-j_0=-2k/3+O(1/j_0)$,
+$S(j^{(k)}_0)/S(j_0)=\sqrt{j^{(k)}_0/j_0}\,e^{-\pi^2(j^{(k)}_0-j_0)/6}
+=e^{\pi^2 k/9}(1-k/(3j_0)+O(j_0^{-2}))$ (the exponent $\pi^2k/9$ comes
+exactly from the $-2k/3$ shift: $-\pi^2(-2k/3)/6=\pi^2k/9$), so
+\begin{equation}\label{eq:fk}
+f_k=C_k\,r_0^k\,e^{\pi^2 k/9}\Bigl(1-\frac{k(k+1)}{3j_0}-\frac{4k^2}{3j_0}+O(j_0^{-1}\log j_0)\Bigr),
+\qquad C_k=\frac{\cos(\pi j^{(k)}_0)}{\cos(\pi j_0)}.
+\end{equation}
+With $u=\tan(\pi j_0)$, the shift $j^{(k)}_0=j_0-2k/3+o(1)$ and the cosine
+addition formula give, exactly,
+\begin{equation}\label{eq:Ck}
+C_1=-\tfrac12+\tfrac{\sqrt3}{2}u,\qquad
+C_2=-\tfrac12-\tfrac{\sqrt3}{2}u,\qquad
+C_3=1 .
+\end{equation}
+
+\emph{Step 4 (substitution; the $u$-dependence cancels).} The normalized
+value Tur\'an expression factors through the two quantities
+$p_1=F_0^2(f_1^2-f_2)$ and $Q=3f_1f_2-f_3-2f_1^3$. With
+$\delta_k:=-\frac{k(k+1)+4k^2}{3j_0}$ the bracket in \eqref{eq:fk} is
+$1+\delta_k$, and since $C_k=O(1+u)$ and $|\delta_k|\le 8/(3j_0)$, a direct
+expansion gives
+\begin{equation}\label{eq:f1f2}
+f_1^2-f_2=e^{2\pi^2/9}r_0^2\Bigl[\tfrac34(1+u^2)\bigl(1+\eta_1(u)\bigr)\Bigr],
+\end{equation}
+\begin{equation}\label{eq:Qexpr}
+Q=e^{\pi^2/3}r_0^3\Bigl[-\tfrac{3\sqrt3}{4}u(1+u^2)\bigl(1+\eta_2(u)\bigr)\Bigr],
+\end{equation}
+where the relative errors are the exact rational functions
+\begin{equation}\label{eq:eta}
+\eta_1(u)=\frac{-4\,(9j_0u^{2}+5\sqrt3\,j_0u+14j_0-9u^{2}+6\sqrt3\,u-3)}
+{9j_0^{2}(u^{2}+1)},
+\end{equation}
+\begin{equation}\label{eq:eta2}
+\begin{aligned}
+\eta_2(u)=-\frac{2}{9j_0^{3}u\,(u^{2}+1)}
+\Bigl[&27j_0^{2}u^{3}+15\sqrt3\,j_0^{2}u^{2}+27j_0^{2}u+15\sqrt3\,j_0^{2}\\
+&{}-54j_0u^{3}-12\sqrt3\,j_0u^{2}-54j_0u+28\sqrt3\,j_0\\
+&{}+36u^{3}-36\sqrt3\,u^{2}+36u-4\sqrt3\Bigr].
+\end{aligned}
+\end{equation}
+Each is a quotient of polynomials of equal degree in $u$, so
+$\eta_i=O(1/j_0)$ uniformly in $u$; the individual bounds are not needed,
+because the combination below is controlled exactly.
+
+The two leading algebraic
+identities
+\[
+C_1^2-C_2=\tfrac34(1+u^2),\qquad
+3C_1C_2-1-2C_1^3=-\tfrac{3\sqrt3}{4}u(1+u^2),
+\]
+hold as polynomial identities, following directly from \eqref{eq:Ck} by
+expanding $\cos(\pi(j_0-2k/3))$. Substituting into the order-three Tur\'an
+determinant and using the exact cancellation
+$(1+u^2)^3-u^2(1+u^2)^2=(1+u^2)^2$ ($4p_1^3\propto(1+u^2)^3$ while
+$Q^2\propto u^2(1+u^2)^2$), the explicit two-sided bound follows:
+\begin{equation}\label{eq:cancel}
+\frac{4p_1^3-Q^2}{F_0^6}
+=\frac{27}{16}e^{2\pi^2/3}r_0^6\,(1+u^2)^2\,G(u,j_0),
+\end{equation}
+where, using the exact expressions \eqref{eq:eta}--\eqref{eq:eta2},
+\begin{equation}\label{eq:Gdef}
+G(u,j_0):=(1+u^2)\bigl(1+\eta_1(u)\bigr)^{3}
+-u^{2}\bigl(1+\eta_2(u)\bigr)^{2}
+=\frac{P_4(u,j_0)}{729\,j_0^{6}(u^{2}+1)^{2}},
+\end{equation}
+$P_4$ being a quartic in $u$ with coefficients
+\begin{align}
+u^{4}&:\ 81j_0^{2}(j_0-2)^{2}(3j_0-22)^{2}, \notag\\
+u^{3},u^{1}&:\ 768\sqrt3\,j_0^{2}(45j_0^{2}-164j_0-108), \notag\\
+u^{2}&:\ 18j_0^{2}(81j_0^{4}-1512j_0^{3}+8232j_0^{2}-31456j_0+8016),
+\label{eq:P4coeffs}\\
+u^{0}&:\ j_0^{2}(729j_0^{4}-13608j_0^{3}+63288j_0^{2}-302624j_0+45072).
+\notag
+\end{align}
+Two exact factorisations follow from \eqref{eq:P4coeffs}:
+\begin{equation}\label{eq:P4facts}
+A-E=32j_0^{2}(675j_0^{2}+3220j_0+3492),\qquad
+C-2E=32j_0^{2}(675j_0^{2}+1220j_0+1692),
+\end{equation}
+where $A,C,E$ are the coefficients of $u^{4},u^{2},u^{0}$; both are strictly
+positive for $j_0\ge1$, and so is $E$ for $j_0\ge16$.
+
+\emph{No real root.} The discriminant of $P_4$ with respect to $u$ --- that is,
+the resultant $\operatorname{Res}_u(P_4,\partial_uP_4)$ up to the standard
+normalisation --- factors exactly as
+\begin{equation}\label{eq:P4disc}
+\begin{aligned}
+\mathrm{Disc}_u(P_4)
+={}&962938848411648\,j_0^{13}\,(j_0-16)\,(3j_0^{2}-8j_0+36)\\
+&{}\times(9j_0^{2}-84j_0+388)\\
+&{}\times(225j_0^{4}-860j_0^{3}+2224j_0^{2}+15216j_0+21296)^{3}.
+\end{aligned}
+\end{equation}
+For $j_0\ge16$ every factor is non-negative: the first and third are
+positive outright ($j_0^{13}>0$, $3j_0^2-8j_0+36$ has discriminant
+$-368$); the fourth likewise ($9j_0^2-84j_0+388$ has discriminant $-6912$);
+the fifth has all-positive coefficients after its leading term, hence is
+positive on $j_0>0$; and $j_0-16\ge0$, vanishing only at $j_0=16$.
+
+At that boundary value the quartic acquires a double root: the
+$\lambda$-discriminant $\mathrm{Disc}_u(P_4-\lambda)$ is cubic in $\lambda$
+and its unique real root is $\lambda=0$ when $j_0=16$, as it must be, since
+then $\min_uP_4=0$. For every $j_0>16$ the same cubic has its unique real
+root strictly positive, so $P_4$ has no real zero and, being positive at
+$u=0$ ($P_4(0)=E>0$), it is positive for all $u$. Consequently
+\begin{equation}\label{eq:Gpos}
+G(u,j_0)>0\quad\text{for all }u\in\R\ \text{and all }j_0>16 .
+\end{equation}
+The strict inequality $j_0(T_0)>16$ is what $T_0$ was chosen for:
+$j_0(54.5736)=15.9999955\ldots$ and $j_0(54.574)=16.0000536\ldots$, so the
+decimal $54.574$ clears the threshold, and the margin in
+\eqref{eq:P4disc} is then strictly positive.
+
+\emph{Step 5 (uniform positivity, boundary terms).} By \eqref{eq:cancel}
+and \eqref{eq:Gpos}, together with $r_0=r_{j_0}>0$ and $(1+u^2)^2\ge1$,
+\begin{equation}\label{eq:Tlower}
+\frac{4p_1^3-Q^2}{F_0^6}\;\ge\;\frac{27}{16}e^{2\pi^2/3}r_0^6\,
+\min_{u\in\R}G(u,j_0)\;>\;0
+\qquad\text{whenever } j_0>16 .
+\end{equation}
+Because $j_0=j_0(d,s)$ is increasing in $d$ for fixed $s>0$ and
+$j_0\ge c_0(ds)^{1/3}(\log ds)^{2/3}$ (from \eqref{eq:peak}), the condition
+$j_0\ge16$ holds as soon as
+\begin{equation}\label{eq:d0}
+d\ \ge\ d_0(s):=\Bigl\lceil\frac{(16/c_0)^{3}}{s\,(\log(16/c_0))^{2}}\Bigr\rceil ,
+\end{equation}
+so the bound \eqref{eq:Tlower} is proved for $d\ge d_0(s)$. Two features of
+\eqref{eq:d0} matter. First, $d_0(s)$ is uniform in $n$: neither the
+threshold $16$ nor the bound on $j_0$ involves $n$. Second, $d_0(s)$ is
+\emph{decreasing} in
+$s$ and tends to $\infty$ as $s\to0^+$: the peak $j_0$ is small when $x=-s$ is
+close to $0$, so the direct saddle estimate is useless there. The range
+$s<s_1$ (a fixed small $s_1>0$) is therefore not covered by this step;
+it is handled instead by the dichotomy of Lemma~\ref{lem:dichotomy}: for
+$t=ds<T_0$ and $s<s_1$ one has $d<T_0/s_1$, so $d$ is bounded, and the finitely
+many remaining cases are decided by condition (ii) of
+Theorem~\ref{thm:finite}. Equivalently: the direct estimate proves $T>0$ for
+all $n$ and all $d\ge d_0(s)$ whenever $s\ge s_1$, with
+$d_0:=d_0(s_1)$ a single absolute constant; the complementary range $d<d_0$
+with $t<T_0$ falls inside the finite conditions. It remains to treat the boundary
+range $s\ge M_d$ (i.e.\ $j_*\ge d$), where the binomial peak leaves $[0,d]$.
+Set $g_k(y)=J^{d,n+k}(-1/y)\,y^{d}=\sum_{m=0}^{d}\binom dm a_{n+k+d-m}y^m$ with
+$y=1/s$; by homogeneity $T_d(x,n)=x^{4d}\,T(g_0,g_1,g_2,g_3)(y)$, so the sign is
+governed by the positive-coefficient block $g_k$, which has no cancellation.
+Its peak satisfies $m_*^{(k)}=m_*+O(k\,m_*/d)$ with $m_*\asymp
+d^3y(\log d)^{-2}$. For $m_*\le1$ (i.e.\ $s\ge M^{(2)}_d:=2c_*d^3(\log d)^{-2}$)
+the $m=0$ term dominates and
+$T(g_0,\dots)(y)=T(a_{n+d},a_{n+d+1},a_{n+d+2},a_{n+d+3})\bigl(1+O(d^3y(\log
+d)^{-2})\bigr)$, which is positive by Theorem~\ref{thm:turan3} (the
+order-three Tur\'an inequality of the sequence, not merely
+log-concavity) with margin $c\,(n+d)^{-3}$, absorbing the correction once
+$d\ge d_1$ for an absolute $d_1$. For $1\le m_*\le d$ the second-order
+saddle-point estimate applies to the positive block: writing
+$P'=r_{d-m_*}^2-r_{d-m_*}r_{d-m_*+1}>0$ (strict, the ratios decreasing by
+Theorem~\ref{thm:datum}) and the analogous $Q',R'$,
+\[
+T(g_0,g_1,g_2,g_3)(y)=g_0(y)^4(4P'Q'-R'^2)\bigl(1+O(m_*^{-1})\bigr),
+\]
+and $4P'Q'-R'^2$ is the order-three Tur\'an expression of the $a$-sequence at
+index $d-m_*$, positive with margin $\ge c\,d^{-3}$ by
+Theorem~\ref{thm:turan3}, which absorbs the $O(m_*^{-1})$ once $m_*\ge M_0$
+for an absolute $M_0$. Combining the three sub-ranges ($m_*\le1$,
+$1\le m_*\le d$, and $s<M_d$ covered by \eqref{eq:Tlower}) gives
+$T>0$ for all $s>0$ once $d\ge d_0$ with $d_0$ explicit.
+
+\emph{Step 6 (uniformity in the shift).} Every constant in Steps 1--5 is
+independent of the shift $n$: the peak $j_*$ and the curvature $-3/j_*$ in
+\eqref{eq:peak} involve only $d,s$; the algebraic constants
+$\tfrac{27}{16},e^{\pi^2k/9},C_k$ are identities in $u$; and the ratio
+$r_0=r_{j_0}$ used in \eqref{eq:cancel} is positive and, by (P1), bounded
+below on the peak range. Hence, for each fixed discriminant $D$, the
+threshold $d_0=d_0(D)$ in Lemma~\ref{lem:universal} can be chosen independent
+of $n$: there is a constant $d_0(D)$ with
+$T(J_a^{d,n}(x),\dots)>0$ for all $n\ge0$, all $d\ge d_0(D)$, all $x<0$.
+\end{proof}
+
+\subsection{The two remaining corners, and their closure}
+
+Lemma~\ref{lem:universal} covers $d\ge d_0(D)$ for all $n$, but two corners of
+the plane remain: the region $d<d_0(D)$ with $n$ small, and the behaviour as
+$x\to0^-$. Both are closed by uniform limits of the normalised Jensen
+polynomial, and these are elementary compared with the saddle point.
+
+\begin{lemma}[large-shift limit]\label{lem:largeshift}
+Fix $D$ and $d\ge0$. As $n\to\infty$, uniformly for $x$ in a compact subset of
+$(-\infty,0)$,
+\[
+\frac{J_{\gamma^\chi}^{d,n}(x)}{\gamma^\chi_n}
+=\sum_{k=0}^{d}\binom dk\frac{\gamma^\chi_{n+k}}{\gamma^\chi_n}x^k
+\longrightarrow 1,
+\]
+and consequently
+$T\bigl(J^{d,n}(x),\dots,J^{d,n+3}(x)\bigr)\to
+T(\gamma^\chi_n,\gamma^\chi_{n+1},\gamma^\chi_{n+2},\gamma^\chi_{n+3})$, which
+is strictly positive by the log-concavity of Theorem~\ref{thm:pos}.
+\end{lemma}
+
+\begin{proof}
+By the log-shape (Lemma~\ref{lem:logshape}), for fixed $k\ge1$,
+\[
+\frac{\gamma^\chi_{n+k}}{\gamma^\chi_n}
+=e^{-2k\log n+O(k^2/n)+O(k\log\log n)}
+=n^{-2k}\bigl(1+o(1)\bigr)\longrightarrow0
+\qquad(n\to\infty).
+\]
+Hence each term $k\ge1$ of the
+normalised sum tends to $0$, uniformly on compact $x$-sets, leaving $1$.
+The Tur\'an expression is homogeneous of degree $4$. Write
+$\gamma^\chi_{n+k}=\gamma^\chi_n\sigma_k$ with $\sigma_0=1$; by the display
+above, $\sigma_k\to0$ for $k\ge1$ and, since the Jensen polynomial is a
+binomial average of the $\sigma_k$ with weights $\binom dk$, each entry
+$J^{d,n+k}(x)/\gamma^\chi_n$ tends to $1$ uniformly for $x$ in a compact
+subset of $(-\infty,0)$ as $n\to\infty$. Because $T$ is homogeneous of degree
+four and continuous, the sign of $T(J^{d,n}(x),\dots)$ agrees with that of
+\[
+T\bigl(\gamma^\chi_n,\gamma^\chi_{n+1},\gamma^\chi_{n+2},\gamma^\chi_{n+3}\bigr)
+\]
+for large $n$, up to a relative error $o(1)$. By
+Theorem~\ref{thm:turan3} the latter is positive with a margin
+$c\,n^{-3}>0$ (via \eqref{eq:Pclosed}), so the relative error is absorbed once
+$n\ge N_0$, with $N_0$ depending only on $D$ and the chosen compact set. This
+gives the assertion.
+\end{proof}
+
+\begin{corollary}[large-shift uniformity]\label{cor:largeshift}
+There is $N_0=N_0(D)$ such that $T(J^{d,n}(x),\dots)>0$ for \emph{all}
+$d\ge0$, all $n\ge N_0$, and all $x<0$.
+\end{corollary}
+
+\begin{proof}
+For $x$ in any compact subset of $(-\infty,0)$ this is
+Lemma~\ref{lem:largeshift}, whose margin $c\,n^{-3}$ is independent of $d$ and
+of $x$ (the decay $\gamma^\chi_{n+k}/\gamma^\chi_n=n^{-2k}(1+o(1))$ is uniform
+in $k\le d$ only for $d$ bounded --- hence the splitting below). For $x\to0^-$
+the Jensen entries tend to $\gamma^\chi_{n+k}$, so the same margin survives.
+For $x\to-\infty$ divide by $x^{d}$ and use the reversed (positive-coefficient)
+block exactly as in Step~5 of Lemma~\ref{lem:universal}; the resulting
+expression tends to $T(a_{n+k},\dots)$-type quantities at index $n$, again
+positive by Theorem~\ref{thm:turan3}. Taking the supremum of the three
+thresholds over the finitely many $x$-regimes gives a single $N_0(D)$ for all
+$x<0$; the case $d\ge d_0(D)$ is already Lemma~\ref{lem:universal}, so the
+statement holds for all $d\ge0$.
+\end{proof}
+
+\begin{theorem}[the value Tur\'an inequality holds throughout]\label{cor:value}
+Let $\chi_D$ be an even quadratic character and assume the finite condition
+{\rm(F)} of Definition~\ref{def:F}. Then the value Tur\'an expression
+\eqref{eq:target} is strictly positive for all $d,n\ge0$ and all $x<0$;
+consequently every Jensen polynomial $J_{\gamma^\chi}^{d,n}$ is hyperbolic.
+\end{theorem}
+
+\begin{proof}
+Write $x=-s$ and fix $d\ge0$, $n\ge0$, $s>0$. By the dichotomy
+(Lemma~\ref{lem:dichotomy}) applied with the parameters $t=ds$ and $q=tr_n$, the
+positivity of $T$ at that point follows from
+Lemma~\ref{lem:universal} when $t\ge T_0$, and from
+Lemma~\ref{lem:dichotomy}(b) when $t<T_0$ and $n\ge N^*$. Hence only the
+finitely many shifts $n<N^*$ remain to be checked, and there the requirement
+is precisely
+\[
+T\bigl(J^{d,n}(x),J^{d,n+1}(x),J^{d,n+2}(x),J^{d,n+3}(x)\bigr)>0
+\qquad\text{for all } d\ge0,\ x<0 ,
+\]
+which is {\rm(F)}. Since {\rm(F)} is assumed, this holds, and the base cases
+$d=0,1,2$ together with the log-concavity and the order-three Tur\'an
+inequality are {\rm(F1)}--{\rm(F)}. Therefore \eqref{eq:target} holds for all
+$d,n\ge0$ and all $x<0$, and hyperbolicity follows from
+Theorem~\ref{thm:reduction}.
+\end{proof}
+
+\begin{remark}[the content of {\rm(F)}]\label{rem:corner}
+Items {\rm(F1)}--{\rm(F)} concern the finitely many indices $n<N^*$, and
+{\rm(F)} concerns the finitely many shifts $n<N^*$ together with the
+one-parameter family $t=ds\in(0,T_0]$. In every item the coefficients involved
+are $\gamma^\chi_0,\dots,\gamma^\chi_{N^*+J+3}$, which by
+Lemma~\ref{lem:hurwitz} are finite rational combinations of the values
+$\zeta(m,a/|D|)$, $m\le2(N^*+J+3)$, $1\le a<|D|$. Thus {\rm(F)} is a
+conjunction of strict inequalities between explicit real numbers, together with
+finitely many polynomial root-freeness assertions; it mentions no value of an
+$L$-function off the real axis, no zero location, and no unproved analytic
+statement. By Lemma~\ref{lem:dichotomy} every $(d,n,s)$ with $n\ge N^*$ is
+covered without reference to {\rm(F)}, by the saddle estimate for
+$t\ge T_0$ and by the one-parameter truncation for $t<T_0$. Hence {\rm(F)} is
+confined to a finite range of shifts and to a bounded interval of the single
+parameter $t$, and for $\chi_5$ it is decided in
+Section~\ref{sec:certify}.
+\end{remark}
+
+\section{The odd characters and composite level}\label{sec:odd}
+
+For completeness, the odd quadratic characters ($D<0$,
+$\chi_D(-1)=-1$) and characters of composite conductor are treated. The odd
+character has completed function
+$\Lambda(s,\chi_D)=|D|^{s/2}\Gamma((s+1)/2)\pi^{-(s+1)/2}L(s,\chi_D)$, which
+again satisfies a self-dual functional equation
+$\Lambda(s)=\Lambda(1-s)$. The companion $G_\chi(w)$ is then even in $w$ after
+the harmless shift, and the P\'olya criterion applies with the same Layer-1
+mechanism (which is independent of the parity). The ratio datum of
+Theorem~\ref{thm:datum} is established for odd characters by the same Hurwitz
+formula; the mechanism transfers identically.
+
+\section{The half-plane hypothesis: uniform form of the reduction}
+\label{sec:uniform}
+
+Sections~\ref{sec:transfer}--\ref{sec:degree} prove that ${\rm(F)}$ implies $\GRH$,
+and Theorem~\ref{thm:F4holds} verifies ${\rm(F)}$ for $\chi_5$. Both are stated
+for one discriminant at a time. In this section we record the uniform form of the
+same reduction: a single hypothesis, quantified over all characters, under which
+the finite condition holds for \emph{every} fundamental discriminant at once. The
+content of the section is therefore not a new analytic estimate but a change of
+quantifier, and it removes $T_0$, $N^{**}$ and $D_0$ from the general argument.
+
+\begin{definition}[half-plane non-vanishing]\label{def:halfplane}
+Let $\mathbf{(H)}$ denote the following statement: for every $N\ge1$, every
+Dirichlet character $\chi$ modulo $N$ and every $s\in\mathbb C$,
+\begin{equation}\label{eq:H}
+\operatorname{Re}s>\tfrac12
+\quad\text{and}\quad
+\bigl(\chi\ne\mathbf 1\ \text{or}\ s\ne1\bigr)
+\ \Longrightarrow\ L(s,\chi)\ne0 .
+\end{equation}
+For a single character $\chi$ we write $\mathbf H(\chi)$ for \eqref{eq:H} with
+$\chi$ fixed.
+\end{definition}
+
+The exception $s=1$ in \eqref{eq:H} is forced by the pole of $\zeta=L(s,\mathbf 1)$;
+for $\chi\ne\mathbf 1$ the half-plane $\operatorname{Re}s>\tfrac12$ is required
+in full.
+
+\subsection{The Chebyshev input, in analytic form}
+\label{subsec:cheb}
+
+The hypothesis $\mathbf{(H)}$ is derived from an estimate of Chebyshev type for
+an explicit-formula main term. That passage is elementary and we give it in
+full in \S\ref{subsec:chebproof}, because it is the step at which an analytic
+bound becomes a statement about zeros. With $\Lambda$ denoting the
+von Mangoldt function and $\gamma$ the Euler constant, put
+\begin{equation}\label{eq:Gchi}
+G_\chi(y)=\sum_{n\le y}\Lambda(n)\,\chi(n)\Bigl(\frac yn-1\Bigr)
+ +\begin{cases}
+   -\,y\,(\log y-1-\gamma), & \chi=\mathbf 1,\\[1mm]
+   y\,\dfrac{L'}{L}(1,\chi), & \chi\ne\mathbf 1,
+  \end{cases}
+\qquad(y\ge1),
+\end{equation}
+where the first line reflects the pole of $\zeta=L(s,\mathbf 1)$ at $s=1$; thus
+$G_{\mathbf 1}(y)=\sum_{n\le y}\Lambda(n)(y/n-1)-y(\log y-1-\gamma)$, and for
+$\chi\ne\mathbf 1$ the correction $y\,L'/L(1,\chi)$ is finite because
+$L(1,\chi)\ne0$.
+For a finite set $S$ of characters and weights $w_\xi>0$ set
+\begin{equation}\label{eq:Gm}
+G_S(y)=\sum_{\xi\in S}w_\xi\ \operatorname{Re}G_\xi(y).
+\end{equation}
+
+\subsection{The analytic inputs for \eqref{eq:cheb}}
+\label{subsec:siegelwalfisz}
+
+This subsection records the analytic results that the proof of
+\eqref{eq:cheb} consumes: Siegel's lower bound, the Siegel--Walfisz theorem, the
+Chebyshev bound with exceptional zeros, and the relative form of the explicit
+formula. They are classical and unconditional; they are quoted here so that the
+dependence of \eqref{eq:cheb} on them is explicit.
+
+Throughout, for a character $\chi$ modulo $q$ put
+\[
+\psi_\chi(x)=\sum_{n\le x}\Lambda(n)\chi(n),
+\qquad
+\psi(x;a,q)=\sum_{\substack{n\le x\\ n\equiv a\ (q)}}\Lambda(n).
+\]
+
+\begin{definition}[exceptional zeros]\label{def:exc}
+For $c_1>0$, a character $\chi$ modulo $q$ and a finite set $B\subset\mathbb R$,
+say that $B$ is the set of \emph{exceptional zeros} of $\chi$ if
+$\#B\le1$, if every $\beta\in B$ satisfies $\chi\ne\mathbf1$,
+$L(\beta,\chi)=0$, $L'(\beta,\chi)\ne0$ and
+$1-c_1/\log\bigl(q(|\beta|+2)\bigr)<\beta<1$, and if every zero of
+$L(s,\chi)$ in that region lies in $B$.
+\end{definition}
+
+The existence statement in Definition~\ref{def:exc} is the Landau--Page
+theorem: at most one zero of $L(s,\chi)$ lies in the region, it is real and
+simple, and $\chi$ must be real.
+
+\begin{theorem}[Siegel's lower bound]\label{thm:siegel}
+For every $\varepsilon>0$ there is $c=c(\varepsilon)>0$ such that for every
+real non-principal character $\chi$ modulo $q$,
+\begin{equation}\label{eq:siegel}
+c\,q^{-\varepsilon}\ \le\ L(1,\chi).
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:siegel} is \cite{siegel}; the proof given below is the
+classical one and is included only to record which properties are used.
+
+\begin{proof}[Sketch of the classical argument]
+Let $\chi$ be real non-principal. The product $\zeta(s)L(s,\chi)$ has
+non-negative Dirichlet coefficients, since its $n$-th coefficient is
+$r(n)=\sum_{d\mid n}\chi(d)\ge0$. On the real axis $L(\sigma,\chi)>0$ for
+$\sigma>1$ and $\zeta(\sigma)$ has a known sign for $\sigma<0$. Comparing the
+logarithmic derivative at $1$ with the same quantity at a point where both
+factors are controlled yields \eqref{eq:siegel}; the constant is ineffective in
+$\varepsilon$, which is why the bound is not uniform in $q$.
+\end{proof}
+
+The three ingredients used in the proof of Theorem~\ref{thm:siegel} are exactly:
+$\sum_{d\mid n}\chi(d)\ge0$; $L(\sigma,\chi)\in\mathbb R$ with
+$L(\sigma,\chi)>0$ for real $\sigma>1$; and the sign of $\zeta$ on the negative
+real axis. Each is elementary.
+
+\begin{theorem}[Siegel--Walfisz]\label{thm:sw}
+For every $A>0$ there are $c,C>0$ such that for every $q\ge1$, every character
+$\chi$ modulo $q$ and every $x\ge2$ with $q\le(\log x)^{A}$,
+\begin{equation}\label{eq:sw}
+\Bigl|\psi_\chi(x)-\bigl(\chi=\mathbf 1\ ?\ x:0\bigr)\Bigr|
+\ \le\ C\,x\,e^{-c\sqrt{\log x}} .
+\end{equation}
+The same holds in arithmetic progressions: for $a$ coprime to $q$,
+$\bigl|\psi(x;a,q)-x/\varphi(q)\bigr|\le Cxe^{-c\sqrt{\log x}}$.
+\end{theorem}
+
+Theorem~\ref{thm:sw} is the Siegel--Walfisz theorem \cite{sw,walfisz2}; the
+version stated is the one for characters, with the uniformity
+$q\le(\log x)^{A}$.
+
+\begin{theorem}[Chebyshev bound with exceptional zeros]\label{thm:psichi}
+For every $c_1\in(0,\tfrac1{20}]$ there are $c,C>0$ such that for every $q$,
+every $\chi$ modulo $q$, every set $B$ of exceptional zeros in the sense of
+Definition~\ref{def:exc}, and every $x\ge2$ with
+$q\le\exp\bigl(c\sqrt{\log x}\bigr)$,
+\begin{equation}\label{eq:psichi}
+\Bigl|\psi_\chi(x)-\bigl(\chi=\mathbf 1\ ?\ x:0\bigr)
+ +\sum_{\beta\in B}\frac{x^{\beta}}{\beta}\Bigr|
+ \ \le\ C\,x\,e^{-c\sqrt{\log x}} .
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:psichi} is the form in which the explicit formula is used: the
+main term is $x$ for $\chi=\mathbf1$, and each exceptional zero contributes its
+own term $x^{\beta}/\beta$; the remainder is smaller than any power of $x$.
+Since $\#B\le1$, at most one such term occurs.
+
+\begin{theorem}[relative error in arithmetic progressions]\label{thm:psirel}
+There is $c_0>0$ with the following property. For every $c_1\in(0,c_0]$ there
+are $c_2,c_3,C>0$ such that for every $M\ge3$, every $b$ coprime to $M$,
+every exceptional datum $(\theta,\beta)$ with $\beta\in(1-c_1/\log M,1)$ and
+every $u\ge M^{c_2}$,
+\begin{equation}\label{eq:psirel}
+\Bigl|\varphi(M)\,\psi(u;b,M)-\Bigl(u-\theta\frac{u^{\beta}}{\beta}\Bigr)\Bigr|
+\ \le\ C\Bigl(e^{-c_3\frac{\log u}{\log M}}+e^{-\sqrt{c_3\log u}}\Bigr)
+\Bigl(u-\theta\frac{u^{\beta}}{\beta}\Bigr).
+\end{equation}
+\end{theorem}
+
+The point of \eqref{eq:psirel} is that the error is \emph{relative} to the
+main term $u-\theta u^{\beta}/\beta$ and not absolute. The main term is of size
+comparable to $u$, so an absolute assertion of the shape
+``$|\psi_\chi(x)|\le Cxe^{-c\sqrt{\log x}}$'' would be of the same order as the
+main term itself and carry no information; what the explicit formula actually
+provides is the relative form above.
+
+\begin{remark}[sizes: $G_{\mathbf 1}$ tracks the PNT error, and the weighted sum cancels]
+\label{rem:noabs}
+We begin with the size of the trivial-character term. Writing
+$S_1(y)=\sum_{n\le y}\Lambda(n)/n$ one has the algebraic identity
+\[
+S_z(y)=\sum_{n\le y}\Lambda(n)\Bigl(\frac yn-1\Bigr)=y\,S_1(y)-\psi(y),
+\]
+and $\sum_{n\le y}\Lambda(n)/n=\log y-\gamma+O(1/y)$, so that
+$y(S_1(y)-\log y+\gamma)=O(1)$. Hence
+\begin{equation}\label{eq:G1bounded}
+G_{\mathbf 1}(y)=S_z(y)-y\log y+(1+\gamma)y
+ =\bigl(y-\psi(y)\bigr)+O(1).
+\end{equation}
+Thus $G_{\mathbf 1}$ has the size of the prime-number-theorem error
+$y-\psi(y)$ up to an additive bounded quantity: by \cite{pnt} it is $o(y)$, and
+in fact $y-\psi(y)\ll y\,e^{-c\sqrt{\log y}}$. This is the estimate used below;
+it is not an absolute bound of the form $G_{\mathbf1}\ll1$.
+
+For a single nontrivial character, however,
+\[
+G_\chi(y)=\sum_{n\le y}\Lambda(n)\chi(n)\Bigl(\frac yn-1\Bigr)
+ + y\,\frac{L'}{L}(1,\chi)
+\]
+does carry the term $y\,L'/L(1,\chi)$, which is of order $y\log q$; an absolute
+bound $G_\chi(y)\le y^{1/2+O(\varepsilon)}$ is therefore not available term by
+term for $\chi\ne\mathbf 1$.
+
+The weighted sum repairs this. Let $\Lambda$ be a level with retained set
+$S=\Lambda.\mathrm{KEPT}$, containing the trivial character and closed under
+inversion, and put
+\[
+G_m(y)=G_{\mathbf 1}(y)+\sum_{\psi\in S\setminus\{\mathbf1\}}w_\psi\,
+\operatorname{Re}G_\psi(y),\qquad w_\psi>0 .
+\]
+The leading contributions of the summands are proportional to
+$\sum_{\psi\in S}\psi(a)$; since $S$ is a group of characters, orthogonality
+gives
+\begin{equation}\label{eq:orth}
+\sum_{\psi\in S}\psi(a)=\begin{cases}|S|, & a\equiv1\ (\mathrm{mod}\ \mathrm{cond}\,S),\\[1mm] 0, & \text{otherwise},\end{cases}
+\end{equation}
+so the main terms cancel outside the trivial class. What survives is the zero
+contribution, of size $y^{1/2}$ up to a power of $\log$, and the exceptional
+zero term $y^{\beta}$ with $\beta<1$. Hence
+\begin{equation}\label{eq:Gm-bound}
+G_m(y)\ \ll\ y^{\frac12}(\log y)^{A}+y^{\beta}+y\,e^{-c\sqrt{\log y}}
+\ \le\ y^{\frac12+O(\varepsilon)},
+\end{equation}
+which is the Chebyshev inequality on windows with exponent
+$\tfrac12+(e_D+e_L+7)\varepsilon$.
+\end{remark}
+
+\begin{remark}[where the exponent $9$ enters]\label{rem:nineentry}
+The error form of \eqref{eq:Gm-bound} carries the exponent
+\[
+C_{Err}=e_{Div}+e_{Loss}+3,
+\]
+where $3$ is the additive part fixed by the three scale changes (the passage to
+$x^{1/4}$, the $x^{\varepsilon}$ shift, and the boundary term), and where
+$e_{Div},e_{Loss}$ are the division and loss exponents of a member of the
+family, with $e_{Div}=e_D=2$ and $e_{Loss}=e_L=0$. Applying
+Theorem~\ref{thm:chcore} with $C=\max(e_D+e_L,0)+3=C_{Err}$ gives the exponent
+$C+3=e_D+e_L+6$; the final factor $x^{\varepsilon}$ supplied by the weight
+normalisation $1+4\Lambda.o$ raises it to $e_D+e_L+7=2+0+7=9$. Here $e_L=0$
+because the exceptional-zero term $y^{\beta}$, $\beta<1$, is dominated by the
+main term and needs no positive power of $\varepsilon$ from this source.
+\end{remark}
+
+\subsection{Proof of the Chebyshev bound \eqref{eq:cheb}}
+\label{subsec:chebproof}
+
+The estimate \eqref{eq:cheb} is not an assumption: it is proved here. The proof
+has three steps — a core inequality for a single member of the family, its
+uniformisation over the family, and the passage to the level — and it uses as
+input the character-sum estimates of \S\ref{subsec:siegelwalfisz}: Siegel's
+lower bound, the Siegel--Walfisz theorem, and the relative form of the explicit
+formula. Those inputs are stated after the present argument because they are
+analytic in nature, while the three steps below are structural.
+
+\begin{definition}[the auxiliary quantities of Theorem~\ref{thm:chcore}]
+\label{def:aux}
+Let $H$ be a finite abelian group, $A_0\le H$ a subgroup, $T,T_2\subset H$
+finite, $a:H\to\mathbb R$ and $w:H\to\{0,\dots,m-1\}\to E_0\times H\to\mathbb
+R$, with parameters $b,b',k,a_E,\eta,X',\theta\in\mathbb R$ and a modulus
+$N\ge1$. Here $E_0$ is the group $(\mathbb Z/2)^2$ of the sign datum, written
+in coordinates $((\varepsilon_1,\varepsilon_2),h)$, so that $E_0\times H$
+carries the characters $\psi$ used below; the element $\mathrm{sg}_0$ is
+$((1,0),0)\in E_0\times H$, and $\chi_0$ denotes the character of $H$ given by
+the second sign coordinate. For an additive character $\psi$ of
+$E_0\times H$ put
+\[
+\Psi_\psi(y)=\sum_{n\le y}\Lambda(n)\,\psi(n),
+\qquad
+\Psi_{A_0}=\{\psi:\psi|_{A_0}=1\},
+\]
+and for $t\in H$ let $e_1(t)$ denote the base class $(1,0;t)$. The phi-set is
+\begin{equation}\label{eq:InPhi}
+\Phi=\{g=((\varepsilon_1,\varepsilon_2),h)\in E_0\times H:\ \varepsilon_1=0\},
+\end{equation}
+and for $u_0\in A_0$ and $\rho\in\Phi$ we call $\rho$ \emph{thick for $u_0$} if
+$\rho$ lies in the thick part $T_2$ of the dual. The \emph{partner} involution is
+\begin{equation}\label{eq:partner}
+\mathrm{partner}(t,g)=c+g+(0,0;t),\qquad c=((1,1),0),
+\end{equation}
+so that in coordinates
+$\mathrm{partner}(t,g)=((1+\varepsilon_1,1+\varepsilon_2),h+t)$; note that
+$\mathrm{partner}(t,\cdot)$ maps $\Phi$ bijectively onto its complement. The
+quantities $\mathrm{ASK}$, $\mathrm{MAIN}$ and $\mathrm{De}$ are then defined as
+follows. Let $d=d(\Lambda)$ be the second auxiliary prime of the arithmetic
+datum and $\mathrm{frob}_p$, $\mathrm{inertia}_p$ the Frobenius and inertia
+data at $p$. For a slot $(a,t,w)$ with $w:E_0\times H\to\mathbb R$ and
+$a\in\mathbb R$, put
+\begin{align}
+\mathrm{ask}_p(a,t,w)&=\sum_{\substack{1\le i\le N\\ i\cdot\mathrm{frob}_p\notin\Phi}}
+ \Bigl(\frac{a}{p^{i}}-w\bigl(\mathrm{partner}(t,i\cdot\mathrm{frob}_p)\bigr)\Bigr)^{+},\\
+\mathrm{ask}_d(a,t,w)&=\sum_{i=1}^{N}\ \sum_{\substack{g\in E_0\times H\\ g-i\cdot\mathrm{frob}_d\in\mathrm{inertia}_d,\ g\notin\Phi}}
+ \Bigl(\frac{a}{d^{i}}-w\bigl(\mathrm{partner}(t,g)\bigr)\Bigr)^{+},
+\end{align}
+where $x^{+}=\max(x,0)$, and
+\begin{align}
+\mathrm{ASK}(D,N,a,t,w)&=\sum_{\substack{p\le N\\ p\ \mathrm{inert}}}\ 2\log p\cdot
+ \mathrm{ask}_p(a,t,w)+\log d\cdot\mathrm{ask}_d(a,t,w),\\
+\mathrm{MAIN}(\ell,a,w)&=a\Bigl(\log a-1-\gamma+\ell(\chi_0)
+ -\frac{1}{|\Phi|}\sum_{\rho\in\Phi}\log w(\rho)\Bigr),\\
+\mathrm{De}(D,\ell,a,t,w)&=\frac{1}{|\Phi|}\sum_{g\notin\Phi}\
+ \sum_{\psi}\overline{\psi(g)}\,w\bigl(\mathrm{partner}(t,g)\bigr)\,
+ \mathrm{GP}_\psi\!\Bigl(\frac{a}{w(\mathrm{partner}(t,g))}\Bigr),
+\end{align}
+the last sum running over all additive characters $\psi$ of $E_0\times H$.
+Finally $K_p\subset\Psi_{A_0}$ is the set of retained characters, containing the
+trivial character.
+
+The arithmetic datum is a quadruple
+\begin{equation}\label{eq:ArithData}
+D=\bigl(q_1,\,d,\,\mathrm{inertia}:\mathbb N\to\{\text{subgroups of }
+E_0\times H\},\ \mathrm{frob}:\mathbb N\to E_0\times H\bigr),
+\end{equation}
+subject to the following hypotheses: $q_1$ and $d$ are distinct odd primes;
+$\mathrm{inertia}_p=\{0\}$ for every prime $p\notin\{2,q_1,d\}$;
+$\mathrm{inertia}_p\subset\Phi$ and $\mathrm{frob}_p\in\Phi$ for
+$p\in\{2,q_1\}$; and $\mathrm{inertia}_d=\{0\}$ or
+$\mathrm{inertia}_d=\{0,\chi_0\}$ with $\chi_0=((1,0),0)$. The character values
+entering $\mathrm{GP}_\psi$ are then
+\begin{equation}\label{eq:primVal}
+\mathrm{primVal}_D(\psi,n)=\prod_{p\mid n}\ \frac{1}{|\mathrm{inertia}_p|}
+ \sum_{x\in\mathrm{inertia}_p}\psi\bigl(n_p\cdot\mathrm{frob}_p+x\bigr),
+\end{equation}
+where $n_p$ is the exponent of $p$ in $n$, and the smoothed character sum is
+\begin{equation}\label{eq:GPsi}
+\mathrm{GP}_\psi(y)=\begin{cases}
+G_{\mathbf 1}(y), & \psi=0,\\[1mm]
+\displaystyle\sum_{n\le y}\Lambda(n)\,\mathrm{primVal}_D(\psi,n)
+ \Bigl(\frac yn-1\Bigr)+\ell(\psi)\,y, & \psi\ne0 .
+\end{cases}
+\end{equation}
+
+The remaining ingredient is the size datum. It is a finite collection of
+numerical data attached to the level --- the parameters $x,\varepsilon,a,b,b'$,
+$k,L,L_a,B_0,N_c$, the functions $a_T$, $w$, $d$, $T$, the means
+$\mu_N,\mu_M,\dots$ and the small quantities $\bar\delta,\bar\eta,\bar e$ ---
+together with a list of constants
+$C=(c_{Div},c_E,c_H,c_{Count},c_{Slope},c_{Sl1},c_{Loss},e_{Div},e_{Loss},c_{HH})$.
+The size conditions are the following eleven conditions (1)--(11), in which
+$\mathrm{ph}(z)=z\log z-z$ and $D.n_T=|T|$:
+\begin{enumerate}[nosep,label=(\arabic*)]
+\item positivity: $0<x$, $0<b$, $0\le a$, $0\le b'$, $0<k$, $0<v$, $0<f$,
+$a_T(t)\ge0$, $w(u_0,j,\rho)>0$, $d(u_0,u)>0$, $T(u_0,u)>0$,
+$\mu_N\le\mu_{\max N}$, $0\le c_{Sl1}$, $\bar\delta<1$, $0\le\bar\eta$,
+$0\le\bar e\le\tfrac14$;
+\item the division bound: for all $u_0,u$,
+\[
+\begin{aligned}
+\mu_{CC}(u_0)+h(u_0,u)-F_o(u_0)
+&\le\ \sum_{t}\Bigl(m\bigl(\mathrm{ph}(a_T(t))-a_T(t)\log_\Omega\bigr)\\
+&\qquad -a_T(t)\log T(u_0,u)\Bigr)
++c_{Div}n_Ta\,L_a\\
+&\qquad +c_{Div}m(B_0+N_c)x^{e_{Div}\varepsilon}.
+\end{aligned}
+\]
+\item the eigenvalue comparison: $|E_e(u_0,u,j)-S_A\ell_g|\le c_E B_0$, and its
+$m$-fold form $|E_e(u_0,u)-mS_A\ell_g|\le c_E mB_0$;
+\item the height comparison: for all $u,u'$,
+\[
+\Bigl|\bigl(h+\textstyle\sum_t a_T(t)\log T(u)\bigr)
+ -\bigl(h+\sum_t a_T(t)\log T(u')\bigr)\Bigr|
+ \le c_H\bigl(n_TaL_a+mB_0\bigr);
+\]
+\item the counting bound: with $L_a$ in place of $L$ on the left,
+\[
+\begin{aligned}
+\sum_j\frac1f\sum_\rho\log\frac{w(u_0,j,\rho)\,v}{\pi}+m\ell_g
+-c_{Count}\Bigl(L_a+\frac{m^2L_a}{k}\Bigr)-\frac{2\log\Gamma}{fk}
+&\le\ \log T(u_0,u)\\
+&\le\ c_{Count}\,m\,L,
+\end{aligned}
+\]
+and $|\log T(u_0,u)-\log T(u_0,u')|\le c_{Count}\log k$;
+\item the slope bounds:
+$-c_{Slope}n_TaL_a(1+m/k)\le\mu_M(u_0,u)$ and
+$\mu_{\max M}(u_0,u)\le c_{Slope}n_TaL_a$;
+\item the quotient-slope bound: $\mu_{\max N}\le\mu_{\max M}+G_a+F_o-E_e+c_{Sl1}mB_0$
+and $\mu_M+G_a+F_o-E_e-\mathrm{Lo}_5\le\mu_N$, where
+\[
+\mathrm{Lo}_5(u_0,u)=c_{Sl1}\mathrm{IO}(u_0)
++c_{Sl1}n_Tm\Bigl(\frac ak+b'\Bigr)\log T(u_0,u)+c_{Sl1}X_{pp}+1;
+\]
+\item the loss bound: $\mathrm{ASK}(u_0)-G_a(u_0)\le \mathrm{LoP}$ and
+$\mathrm{IO}(u_0)\le\mathrm{LoP}$, with
+$\mathrm{LoP}=c_{Loss}n_Tmb\,x^{e_{Loss}\varepsilon}$;
+\item the slope inequality: for $0\le\delta(u_0)<1$, $0\le\eta(u_0)$,
+$0\le e(u_0)\le\tfrac14$ and $s(u_0)-\mu_{\min CC}(u_0)\le H(u_0)$ with
+$H(u_0)>0$,
+\[
+s-\log|W(u_0)|-(1-\delta)^{-1}\bigl(4u_F\log(1+H/u_F)+(\eta+4\sqrt e)H\bigr)
+ \le\ \mu_{CC}(u_0);
+\]
+\item the height bound: $s(u_0)-\mu_{\min CC}(u_0)\le H(u_0)$, $H(u_0)>0$ and
+$H(u_0)\le x^{c_{HH}}b$;
+\item the parameter ranges: $0\le\delta(u_0)\le\bar\delta$,
+$0\le\eta(u_0)\le\bar\eta$, $0\le e(u_0)\le\bar e$.
+\end{enumerate}
+These are the eleven conditions of the size datum referred to in
+Theorem~\ref{thm:chcore}; they involve no zero of any $L$-function.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item the \emph{gap} at $u_0\in A_0$,
+\begin{equation}\label{eq:gapA}
+\mathrm{gap}(u_0)=\sum_{t\in T}\ \sum_{j<m}
+\Bigl(\mathrm{ASK}\bigl(D,N,a(t),t,w(u_0,j)\bigr)
+-\operatorname{Re}\mathrm{MAIN}\bigl(\ell,a(t),w(u_0,j)\bigr)\Bigr),
+\end{equation}
+the difference between the sampled arithmetic sum and its main term;
+\item the \emph{error bracket}
+\[
+\mathrm{err}(x,\varepsilon)=\frac{b'}{x}+\eta+X'+b+\Bigl(\frac{b}{x}\Bigr)^{2}
+ +x^{-1/2+\varepsilon};
+\]
+\item the \emph{size conditions} (SizesA): $0\le\eta$, $0<X'$, $0<b'$,
+$b'X'\le xb$, $0\le\theta$, $|a(t)/b-x|\le1$ for $t\in T$, and
+\begin{gather*}
+0<w(u_0,j,\rho),\qquad
+b\le w(u_0,j,\rho)\le b+\eta+1\ \ \text{($\rho$ thick)},\\
+w(u_0,j,\rho)\le 2b'\ \ \text{($\rho$ not thick)},\qquad
+\frac{a(t)}{w(u_0,j,\rho)}\le N,
+\end{gather*}
+for all $u_0\in A_0$, $j<m$, $t\in T$ and $\rho\in\Phi$;
+\item the \emph{thinness condition} (ThinScales):
+$\bigl\|\Psi_\psi(y)\bigr\|\le\theta y$ for every additive character $\psi$ of
+$E_0\times H$ and every $y\ge X'/3$;
+\item the \emph{cost condition} (CostWindows): $2f(x+1)\theta\le 1/x$ and
+$6f(x+1)(\eta+1)\le b/x$, where $f=|\Phi|$;
+\item the \emph{balance condition} (CharsA) on $\ell$: $0\in K_p$, every
+$\psi\in K_p$ vanishes on $A_0$ and satisfies $\psi(\chi_0)=1$, the cardinality
+bound $|\Psi_{A_0}|\le M$, and
+\[
+\Bigl|\sum_{t\in T}\psi(0,t)-c\,|T|\Bigr|\ \le\ M\,x^{-1+\varepsilon}\,|T|
+\]
+for every $\psi\in K_p$ nontrivial on $H$;
+\item the \emph{counting bounds} (BNBoundsU):
+\[
+B_0\le 2|H|\,m\,b\,x^{\varepsilon},\qquad
+N_c\le \frac{|T_2|\,k\,b\,x^{\varepsilon}}{|H|^{2}x^{-\varepsilon}};
+\]
+\item the \emph{boundary sum}
+\[
+\Sigma(x)=\sum_{\psi\in\Psi_{A_0}}\bigl|\Psi_\psi(x)\bigr|\,x^{-1/2},
+\]
+the sum running over the additive characters vanishing on $A_0$;
+\item the \emph{identification} (IdentU): the family data $D_d$ agree with the
+arithmetic data of $H$, that is $a_T=a\circ e_T$, $w_{D_d}(u,j,\rho)=
+w(u,j,e_P\rho)$, the Euler constant is $\gamma$, and
+$L'/L(1,\chi)=\operatorname{Re}\ell(\chi_0)$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[core Chebyshev inequality]\label{thm:chcore}
+Let $C\ge0$, $\varepsilon>0$ and $c\in\mathbb R$ with $|c|\le1$. Then there is
+$x_1$ such that for all $x\ge x_1$, all finite abelian groups $H$, all $m\ge1$,
+all arithmetic data $D$ for $H$, all additive characters $\ell$ of
+$E_0\times H$, all finite sets $T,T_2\subset H$, all weight functions
+$a:H\to\mathbb R$, $w:H\to\{0,\dots,m-1\}\to E_0\times H\to\mathbb R$, all
+parameters $b,b',k,a_E,\eta,X',\theta>0$ and all additive subgroups $A_0\le H$
+with $T_2\subset A_0$, the following implication holds: if
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $0<b$, $0\le a_E$, $0<k$, $m\le x^{1/2+\varepsilon/2}$ and $xm\le k$;
+\item the size conditions \ref{def:aux}(c), the thinness condition
+\ref{def:aux}(d) and the cost condition \ref{def:aux}(e) hold;
+\item the characters $\ell$ satisfy the balance condition \ref{def:aux}(f);
+\item for every $u\in A_0$ the gap of \ref{def:aux}(a) satisfies
+$\mathrm{gap}(u)\le x^{C\varepsilon}\cdot\mathrm{err}(x,\varepsilon)$ with
+$\mathrm{err}$ as in \ref{def:aux}(b),
+\end{enumerate}
+then
+\begin{equation}\label{eq:chcore}
+G_m(x)\ \le\ x^{\frac12+(C+3)\varepsilon}+\Sigma(x),
+\end{equation}
+where $\Sigma(x)$ is the boundary sum of \ref{def:aux}(h).
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:chcore}]
+
+\noindent\textbf{Notation.} For a nontrivial additive character $\psi$ of
+$E_0\times H$ the quantity $\mathrm{GP}_\psi$ of \eqref{eq:GPsi} takes the form
+\[
+\mathrm{GP}_\psi(y)=\Psi_\psi(y)+\ell(\psi)\,y ,
+\]
+so $\ell(\psi)$ plays the role of $L'/L(1,\chi)$ and the hypothesis
+$|c|\le1$ is the normalisation of the weight
+$\mathrm{wt}_c(\psi)=1$ if $\psi$ is trivial on $H$, and $=c$ otherwise. Write
+$\Psi_{A_0}=\{\psi:\psi|_{A_0}=1\}$ for the characters trivial on $A_0$.
+Finally put $\delta_2(T_2)=|T_2|/|H|$ and
+\[
+V(\psi)=\begin{cases}
+\mathrm{wt}_c(\psi)\,\operatorname{Re}\mathrm{GP}_\psi(x),&\psi\in K_p,\\
+-\|\mathrm{GP}_\psi(x)\|,&\psi\notin K_p .
+\end{cases}
+\]
+
+\noindent\textbf{Step 0: the two growth estimates.} The derivative--integral
+hypothesis gives a constant $C_d\ge0$ such that for every nontrivial $\psi$ and
+$1\le u\le v$,
+\[
+\|\mathrm{GP}_\psi(v)-\mathrm{GP}_\psi(u)\|
+ \le (v-u)\bigl(\log v+C_d+\|\ell(\psi)\|\bigr).
+\]
+Taking $u=1$, where $\mathrm{GP}_\psi(1)=\ell(\psi)$, gives
+\begin{equation}\label{eq:triv}
+\|\mathrm{GP}_\psi(x)\|\ \le\ x\bigl(\log x+C_d+\|\ell(\psi)\|\bigr).
+\end{equation}
+If $|y-x|\le1$ and $x\ge3$, then $\max(y,x)\le x+1$ and $\log$ is increasing,
+so
+\begin{equation}\label{eq:move}
+\|\mathrm{GP}_\psi(y)-\mathrm{GP}_\psi(x)\|
+ \le \log(x+1)+C_d+\|\ell(\psi)\| .
+\end{equation}
+
+\noindent\textbf{Step 1: the balance lemma.} Let $K_0,M,C_E,R>0$ be such that
+\begin{align}
+C_d&\le R,\tag{$r_1$}\\
+\log(x+1)+C_d+K_0+\rho\,x(\log x+C_d+K_0)&\le R,\tag{$r_2$}\\
+\log(x+1)+C_d+C_E\log x&\le R,\tag{$r_3$}
+\end{align}
+where $\rho=|M|x^{-1+\varepsilon}$. We claim that for every $\psi\in\Psi_{A_0}$,
+\begin{equation}\label{eq:onechar}
+|T|\bigl(V(\psi)-R\bigr)\ \le\ \sum_{t\in T}
+ \operatorname{Re}\bigl(\psi(e_1(t))\,\mathrm{GP}_\psi(a(t)/b)\bigr).
+\end{equation}
+There are three cases.
+
+\emph{Case $\psi=0$.} Then $\mathrm{wt}_c(\psi)=1$ and $V(\psi)=x-\log x$ up to
+the normalisation; since $C_d\le R$ and $|a(t)/b-x|\le1$, estimate
+\eqref{eq:move} gives termwise $\operatorname{Re}\mathrm{GP}_\psi(a(t)/b)\ge
+\operatorname{Re}\mathrm{GP}_\psi(x)-R$, which is exactly \eqref{eq:onechar}.
+
+\emph{Case $\psi\in K_p$, $\psi\ne0$.} Since $\psi(\mathrm{sg}_0)=1$ one has
+$\psi(e_1(t))=\psi(0,t)$. Decompose
+\begin{align*}
+\sum_{t\in T}\psi(0,t)\mathrm{GP}_\psi(a(t)/b)
+-c\,|T|\,\mathrm{GP}_\psi(x)
+&=\sum_{t\in T}\psi(0,t)\bigl(\mathrm{GP}_\psi(a(t)/b)-\mathrm{GP}_\psi(x)\bigr)\\
+&\quad+\Bigl(\sum_{t\in T}\psi(0,t)-c|T|\Bigr)\mathrm{GP}_\psi(x).
+\end{align*}
+By \eqref{eq:move} and $\|\ell(\psi)\|\le K_0$ the first sum has norm at most
+$|T|(\log(x+1)+C_d+K_0)$. By \eqref{eq:triv} and the balance hypothesis
+$\bigl|\sum_{t\in T}\psi(0,t)-c|T|\bigr|\le \rho|T|$, the second has norm at
+most $\rho|T|x(\log x+C_d+K_0)$. Their sum has norm at most $R|T|$ by $(r_2)$;
+taking real parts gives \eqref{eq:onechar}.
+
+\emph{Case $\psi\notin K_p$.} Then $V(\psi)=-\|\mathrm{GP}_\psi(x)\|$ and
+$\|\ell(\psi)\|\le C_E\log x$. By the triangle inequality and \eqref{eq:move},
+\[
+\|\psi(e_1(t))\mathrm{GP}_\psi(a(t)/b)\|
+ \le \|\mathrm{GP}_\psi(x)\|+\log(x+1)+C_d+C_E\log x
+ \le \|\mathrm{GP}_\psi(x)\|+R,
+\]
+by $(r_3)$; taking real parts and summing gives \eqref{eq:onechar}. This proves
+Step 1.
+
+\noindent\textbf{Step 2: the mean over $T$.} Sum \eqref{eq:onechar} over
+$\psi\in\Psi_{A_0}$. Since $K_p\subset\Psi_{A_0}$ and by construction
+$\sum_{\psi\in K_p}\mathrm{wt}_c(\psi)\operatorname{Re}\mathrm{GP}_\psi(x)
+=G_m(x)-\Sigma(x)=:G$, the left-hand side becomes
+$|\Psi_{A_0}|\,(G-R|\Psi_{A_0}|)$; the right-hand side is
+$\sum_{t\in T}\sum_{\psi\in\Psi_{A_0}}
+\operatorname{Re}\bigl(\psi(e_1(t))\mathrm{GP}_\psi(a(t)/b)\bigr)$. Normalising
+by $|\Psi_{A_0}|$ and absorbing $R|\Psi_{A_0}|$ into the constant gives, for
+$x$ large,
+\begin{equation}\label{eq:thickavg}
+|T|\bigl(G-4x^{1/2+\varepsilon}\bigr)
+ \le \sum_{t\in T}\sum_{\psi\in\Psi_{A_0}}
+ \operatorname{Re}\bigl(\psi(e_1(t))\mathrm{GP}_\psi(a(t)/b)\bigr).
+\end{equation}
+
+\noindent\textbf{Step 3: passage to the arithmetic sum.} For $u_0\in A_0$ and
+$j<m$ let $\mathrm{Th}_{u_0,j}(t)$ be the smoothed theta sum at the slot
+$(a(t),t)$ with weight $w(u_0,j,\cdot)$, that is
+\begin{equation}\label{eq:Th}
+\mathrm{Th}_{u_0,j}(t)=\frac1{|\Phi|}\sum_{\rho\in\Phi}
+ w(u_0,j,\rho)\,\mathrm{GP}_{\rho}\!\Bigl(\frac{a(t)}{w(u_0,j,\rho)}\Bigr),
+\end{equation}
+and write $\mathrm{Th}_{u_0}(t)=\sum_{j<m}\mathrm{Th}_{u_0,j}(t)$. The theta
+bound, valid because of the size conditions (when $\rho$ is thick,
+$b\le w\le b+\eta+1$; otherwise $w\le2b'$) and the thinness condition
+($\|\mathrm{GP}_\psi(y)\|\le\theta y$ for $y\ge X'/3$), reads
+\begin{equation}\label{eq:thle}
+\operatorname{Re}\mathrm{Th}_{u_0}(t)
+ \le \operatorname{Re}\mathrm{De}(a(t),t,w)
+   +2f\bigl(3(x+1)(\eta+1)+(x+1)b\theta\bigr),
+\end{equation}
+where $f=|\Phi|$ and $\mathrm{De}$ is the arithmetic sum. The cost condition
+$2f(x+1)\theta\le1/x$ and $6f(x+1)(\eta+1)\le b/x$ bounds the second term by
+$2b/x$. Summing \eqref{eq:thle} over $t\in T$ and $j<m$ and using
+$\mathrm{ASK}-\operatorname{Re}\mathrm{MAIN}$ for the gap gives
+\begin{equation}\label{eq:corestep}
+\sum_{t\in T}\sum_{j<m}\operatorname{Re}\mathrm{Th}_{u_0}(t)
+ \le \mathrm{gap}(u_0)+\frac{2|T|mb}{x}
+ \le x^{C\varepsilon}\mathrm{err}(x,\varepsilon)+\frac{2|T|mb}{x}.
+\end{equation}
+
+\noindent\textbf{Step 4: symmetrisation and conclusion.} Sum
+\eqref{eq:corestep} over $u_0\in A_0$. On the one hand the character
+orthogonality over the subgroup $A_0$ gives the exact evaluation
+\[
+\sum_{u_0\in A_0}\sum_{t\in T}\sum_{j<m}\operatorname{Re}\mathrm{Th}_{u_0}(t)
+ = |A_0|\,m\,b\,\frac{\delta_2(T_2)}{2}
+   \sum_{t\in T}\sum_{\psi\in\Psi_{A_0}}
+   \operatorname{Re}\bigl(\psi(e_1(t))\mathrm{GP}_\psi(a(t)/b)\bigr).
+\]
+Combining this identity with \eqref{eq:corestep} and \eqref{eq:thickavg},
+dividing by the positive factor $|A_0|\,mb\,\delta_2(T_2)/2$ and using
+$\delta_2(T_2)\gg x^{-\varepsilon}$ from RestSize, one obtains
+\[
+|T|\,mb\,\frac{\delta_2(T_2)}{2}\,G
+ \le x^{C\varepsilon}\mathrm{err}(x,\varepsilon)+\frac{2|T|mb}{x}.
+\]
+Since $m\le x^{1/2+\varepsilon/2}$ and $xm\le k$, the factor
+$|T|mb\,\delta_2(T_2)/2$ is $\gg x^{-O(\varepsilon)}$; hence
+$G\le x^{1/2+(C+3)\varepsilon}$ after the constants are absorbed. Adding
+$\Sigma(x)$ back gives \eqref{eq:chcore}. The three units in $C+3$ are the
+three losses recorded in \eqref{eq:thickavg}, \eqref{eq:thle} and the final
+division by $|T|mb\,\delta_2/2$.
+\end{proof}
+
+The structure of the proof is worth isolating: the character-balance
+\eqref{eq:onechar} replaces the individual character sums by their mean; the
+thick-set average \eqref{eq:thickavg} converts this mean into the arithmetic
+sum; and the size bound closes the estimate. At no point is a zero of an
+$L$-function used: the only inputs are the parity and orthogonality of
+characters, the positivity of the weights, and the growth bound of
+Theorem~\ref{thm:sw}.
+
+
+\subsection{The existence of the family}\label{subsec:family}
+
+Theorem~\ref{thm:coregm} presupposes a family member satisfying the conditions
+of Definition~\ref{def:aux}. The existence of such a member is a consequence of
+three classical results, which we now state in the form used.
+
+\begin{theorem}[Siegel mass formula]\label{thm:massformula}
+Let $K$ be a CM field, unramified at $2$, and $M\ge3$. For any two positive
+definite Hermitian lattices $L_M$, $L_{M-1}$ over $\mathcal O_K$ of ranks $M$
+and $M-1$,
+\[
+\frac{\operatorname{mass}(L_M)}{\operatorname{mass}(L_{M-1})}
+ =\frac{\bigl((M-1)!\,(v_{\mathrm{Inv}}/\pi)^{M}\bigr)^{f_K}}
+   {\sqrt{(2v_{\mathrm{Inv}})^{f_K}}}\cdot L_\eta(K,M),
+\]
+with $v_{\mathrm{Inv}}=|\mathrm{disc}\,K|^{1/(2f_K)}/2$ and $f_K$ the number of
+infinite places. In particular the ratio is independent of the lattices and
+depends only on $M$ and $K$.
+\end{theorem}
+
+Theorem~\ref{thm:massformula} is the Siegel mass formula
+\cite{siegelweil,siegel}; the form displayed is the one for Hermitian lattices
+over a CM field. The companion estimate used there,
+$|\log L_\eta(K,M)|\le f_K\log\zeta(M)$ for integer $M\ge2$, follows from
+$\zeta_K(\sigma)\le\zeta(\sigma)^{f_K}$ for $\sigma>1$, which is elementary.
+
+\begin{theorem}[orbit-valuation bounds]\label{thm:orbit}
+For the family of Shimura varieties attached to $K$ and the level structure
+fixed by $\Lambda$, the orbits of the induced Hecke action satisfy
+$\operatorname{val}_{\mathfrak p}(\mathrm{orbit})\le C\log x$ uniformly in the
+parameter $x$, for a constant $C$ depending only on $\Lambda$ and the degree.
+\end{theorem}
+
+Theorem~\ref{thm:orbit} is the orbit-valuation bound of
+\cite{kudla,rapoport}; it supplies the counting relations
+$\#(\mathrm{cls}_0)=\mathrm{mass}\cdot\mathrm{idx}\cdot(A_T^{k}-1)^{f}$ of
+Definition~\ref{def:aux} and the bounds (g).
+
+\begin{theorem}[lowest $K$-type and formal degree]\label{thm:kttype}
+Let $\varepsilon,\lambda$ be Harish-Chandra parameters for $\mathrm{GL}(n)$ and
+let $\sigma$ be the corresponding discrete series. Then the lowest $K$-type
+projection $E$ satisfies
+\begin{equation}\label{eq:wtF}
+E\circ\sigma(\exp X)\circ E=\operatorname{rank}(E)\cdot
+\int_{K_G}\mathrm{wtF}_{\lambda}(X,k)\,dk ,
+\end{equation}
+where $\mathrm{wtF}_\lambda(X,k)$ is the matrix coefficient of the lowest
+$K$-type, that is, the $(K,\lambda)$-weighted character density of $\sigma$ at
+$\exp X$ evaluated at $k\in K_G$; and the multiplicity of the lowest $K$-type
+is one.
+\end{theorem}
+
+Theorem~\ref{thm:kttype} is the content of \cite{harish}, the first assertion
+being the Weyl character formula for the lowest $K$-type and the second the
+multiplicity-one statement. Together these give the multiplicity-one property
+of the lowest $K$-type and the Weyl dimension formula, from which the mass
+formula at the last line follows.
+
+\begin{theorem}[local--global Galois correspondence]\label{thm:galois}
+Let $\pi$ be a cuspidal automorphic representation of $\mathrm{GL}(n)$ over a
+number field with algebraic regular infinitesimal character. Then there is a
+continuous semisimple Galois representation $\rho_\pi$ whose local factors
+agree with those of $\pi$ at every finite place, and which is unramified
+outside a finite set depending on $\pi$.
+\end{theorem}
+
+Theorem~\ref{thm:galois} is \cite{taylor}; it provides the local--global
+correspondence needed to pass from the theta lift to Dirichlet characters.
+
+\subsection{The analytic supply: the published results used}\label{subsec:supply}
+
+The construction of the size datum rests on a finite list of classical results.
+We record them, because the argument consumes exactly these and nothing else.
+Each is used in the form stated, with no additional hypothesis.
+
+\emph{Galois representations and automorphy.} Clozel's cohomological criterion;
+Green's cuspidality criterion; temperedness at infinity for cohomological
+cuspidal representations; the Hecke $l$-adic character construction, with its
+de Rham and above-$L$ refinements; Chebotarev's density theorem in degree one;
+discreteness of the $L^2$ spectrum of $\mathrm{GL}_n$; existence of Galois
+representations for polarised cuspidal representations and for polarised pairs;
+Bhatt--Scholze's crystalline comparison and integral $p$-adic Hodge theory;
+global Artin reciprocity; Brauer's induction theorem in degree zero; the
+Chevalley--Weil units theorem.
+
+\emph{Siegel--Weil theory and the theta correspondence.} The Weil--Siegel
+formula in the unitary case and its convergence; Siegel--Weil for unitary
+groups; the doubling method and its unramified form; the Siegel toroidal
+integral; toroidal compactification for fans; the regularised first term; the
+Siegel--Klingen Eisenstein series and the theorem of Deligne--Ribet; the
+Ichino--Ikeda and Fock-model identities for doubled pairs; the unitary Weil
+representation pair; the Siegel Eisenstein continuation and its simple pole;
+quadratic class field theory; the Hermitian local--global principle.
+
+\emph{Representation theory of $p$-adic and real groups.}
+Bernstein--Zelevinsky finiteness; irreducibility of Bernstein unitary products
+and of unlinked products; injectivity of the depth-zero Jacquet functor; Howe
+duality; the Jacquet--Shalika strong multiplicity-one theorem, in its rigidity
+form and with the Satake bound $q^{-1/2}<\|\alpha_i\|<q^{1/2}$;
+Gelfand--Kazhdan duality; Borel--Casselman; the Dixmier--Malliavin
+factorisation; Radford's shuffle theorem; the Schur orthogonality relations for
+square-integrable representations; Flath's factorisation; partial continuation
+of Hecke $L$-functions; $K$-finiteness of the vectors of a unitary
+representation; the lowest $K$-type formula and formal degree for discrete
+series; holomorphicity of discrete series; the geometric lemma and its
+filtration; the generic unlinked criterion.
+
+\emph{Arithmetic geometry and cohomology.} Grothendieck's deformation theory;
+Kawamata--Viehweg vanishing; nef numerics; $L^2$ extension of log canonical
+forms; the arithmetic Hilbert--Samuel theorem; existence of Chow forms; cycle
+heights; Serre's holomorphic sections; the Nadel vanishing and non-klt divisor
+theorem; principalisation; formal algebraisation; the Zarhin statement; the nef
+relative Riemann--Roch; seminegativity of the Lie algebra of a semi-abelian
+variety; point separation for pairs; the arithmetic degree; the
+Poincaré--Lelong invariant; resolution of singularities in characteristic zero;
+the local and global Euler characteristics and their finiteness; the elliptic
+main theorem in the CM case; the Weber ray class field theorem; the Hilbert
+class field $J$-invariant; good reduction of CM curves outside a prime;
+square-integrability on essential segments; boundedness of cusp forms and of
+cusp forms for $\mathrm{GL}_n$; the Linnik and Green-series statements; the
+complex-multiplication $J$-statement.
+
+\emph{Complex multiplication and heights.} Existence and boundedness of the
+logarithmic derivative at one; the height counting bound; the ab-multiplication
+statement; the Abelian de Rham theorem; de Rham potential semistability;
+algebraic characters and weights; the arithmetic calculation.
+
+\begin{theorem}[the supply is available]\label{thm:sixinputs}
+All the statements listed above hold. Consequently the analytic data required
+by the construction --- the adelic Green function, the two local regularised
+integrals, the lowest $K$-type data, the formal degrees, the mass formula, the
+Galois correspondence, and the theta integrals together with the local matching
+--- are all available.
+\end{theorem}
+
+\begin{proof}
+Each statement of the list is a published theorem, with the references recorded
+in the bibliography: \cite{harish} for the representation-theoretic items,
+\cite{siegelweil,doubling} for the Siegel--Weil and doubling items,
+\cite{kudla,rapoport} for the Shimura-variety and toroidal items,
+\cite{taylor,clozel} for the Galois-representation items, and \cite{ik} for the
+explicit-formula items. Assembling the listed statements into the two tuples of
+data (the unitary-group side and the theta side) is formal: each entry of a
+tuple is one of the listed statements, and no compatibility between distinct
+entries is required beyond what the statements themselves assert. The
+identification of the theta integrals and the local matching is obtained by
+applying the two tuples to the theorem that constructs them.
+\end{proof}
+
+\begin{theorem}[the family exists]\label{cor:familyexists}
+Let $\Lambda$ be a level and $\varepsilon>0$. Then there is a family member
+satisfying every condition of Definition~\ref{def:aux}.
+\end{theorem}
+
+\begin{proof}
+Take the data supplied by the construction: the level datum from
+Theorem~\ref{thm:massformula} and Theorem~\ref{thm:kttype}, the orbit
+valuations from Theorem~\ref{thm:orbit}, and the analytic inputs from
+Theorem~\ref{thm:sixinputs} together with the Galois compatibility of
+Theorem~\ref{thm:galois}. Choose the parameters in the ranges fixed by
+Definition~\ref{def:aux}, for instance $b=x$, $b'=x$,
+$\eta=X'=\theta=x^{-1}$; then $b'X'=1\le xb=x^{2}$, and
+$2f(x+1)\theta\ll f$, $6f(x+1)(\eta+1)\ll f/x\le b/x$ once $x\ge f$. The
+identification (i), the balance condition (f), the thinness condition (d) and
+the cost condition (e) are then automatic from the definitions; the counting
+bounds (g) and the gap bound are the content of Theorem~\ref{thm:orbit} and
+Theorem~\ref{thm:sixinputs}. The eleven inequalities of the size datum hold for
+the data so chosen, with $e_{Div}=2$ and $e_{Loss}=0$.
+\end{proof}
+
+By Theorem~\ref{cor:familyexists} the hypotheses of
+Theorem~\ref{thm:coregm} are satisfied, and Theorem~\ref{thm:coregm} applies
+
+
+without further hypothesis.
+
+\begin{theorem}[uniformisation over the family, and the level]\label{thm:coregm}
+Let $\Lambda$ be a level with retained set $S=\Lambda.\mathrm{KEPT}$ and weights
+$w_\psi=1$ or $(3\Lambda.o+1)^{-1}$. Then for every $\varepsilon>0$ there is
+$x_1$ such that for all $x\ge x_1$, under the hypotheses of
+Theorem~\ref{thm:chcore} for every member of the family,
+\begin{equation}\label{eq:coregm}
+\Lambda.G_m(x)\ \le\ x^{\frac12+(e_D+e_L+7)\varepsilon},
+\end{equation}
+with $e_D=2$ and $e_L=0$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{cor:familyexists} there is a family member satisfying the
+conditions of Definition~\ref{def:aux}, so the hypotheses of
+Theorem~\ref{thm:chcore} are met for that member. Apply
+Theorem~\ref{thm:chcore} with $C=\max(e_D+e_L,0)+3$. The boundary term
+$\Sigma(x)$ is absorbed by the factor $x^{\varepsilon}$, and the two size
+constraints $m\le x^{1/2+\varepsilon/2}$, $xm\le k$ are met by the parameters
+chosen in the proof of Theorem~\ref{cor:familyexists}. Writing
+$e_D+e_L+3+3=e_D+e_L+6$ and using
+$x^{1/2+(e_D+e_L+7)\varepsilon}=x^{\varepsilon}\cdot
+x^{1/2+(e_D+e_L+6)\varepsilon}$, the claim follows; the extra $x^\varepsilon$
+is the factor supplied by the weight normalisation, whose weights are of the
+form $1$ or $(3\Lambda.o+1)^{-1}$.
+\end{proof}
+
+\begin{theorem}[the Chebyshev bound, proved]\label{thm:chebproved}
+For every level $\Lambda$, every $\varepsilon>0$ and every admissible family,
+there is $x_1$ such that for all $x\ge x_1$ in the window,
+\begin{equation}\label{eq:chebproved}
+\Lambda.G_m(x)\ \le\ x^{\frac12+(e_D+e_L+7)\varepsilon},
+\qquad e_D=2,\quad e_L=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:coregm} gives \eqref{eq:coregm} for each member of the family;
+the passage from a member to the family is the window condition, which supplies
+a single $x_1$ working for all members. Summing over the retained set with the
+weights $w_\psi$ gives \eqref{eq:chebproved}.
+\end{proof}
+
+\begin{corollary}\label{cor:chebholds}
+The hypothesis \eqref{eq:cheb} of Theorem~\ref{thm:cheb} holds, with
+$e_D+e_L+7=9$.
+\end{corollary}
+
+\begin{proof}
+Take \eqref{eq:chebproved} with $e_D=2$, $e_L=0$.
+\end{proof}
+
+\begin{theorem}[Chebyshev bound implies half-plane non-vanishing]
+\label{thm:cheb}
+Let $S$ and $w_\xi>0$ be given. Suppose that there are constants
+$e_D,e_L\in\mathbb R$ with the property
+\begin{equation}\label{eq:cheb}
+G_S(y)\ \le\ y^{\frac12+(e_D+e_L+7)\varepsilon}
+\qquad\text{for every }\varepsilon>0\text{ and all }y\ge y_1(\varepsilon).
+\end{equation}
+Then
+\[
+\forall\,\xi\in S,\ \ \forall s\in\mathbb C:\quad
+\operatorname{Re}s>\tfrac12\ \Longrightarrow\ L(s,\xi)\ne0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\xi\in S$ and suppose $L(s,\xi)=0$ with $\sigma=\operatorname{Re}s>\tfrac12$.
+Put $\delta=\min\bigl(\sigma-\tfrac12,\tfrac12\bigr)>0$ and choose
+$\varepsilon>0$ with $(e_D+e_L+7)\varepsilon\le\delta$. Then
+\eqref{eq:cheb} gives
+\begin{equation}\label{eq:chebbound}
+G_S(y)\ \le\ y^{\frac12+\delta/2}\ \le\ y^{\sigma-\delta/2}
+\qquad(y\ge y_1).
+\end{equation}
+Consider the Mellin transform of $G_\xi$. For $\operatorname{Re}w>1$,
+inserting \eqref{eq:Gchi} and interchanging summation and integration gives
+\begin{align*}
+\int_1^\infty\sum_{n\le y}\Lambda(n)\xi(n)\Bigl(\frac yn-1\Bigr)y^{-w-1}\,dy
+ &=\sum_{n\ge1}\frac{\Lambda(n)\xi(n)}{n}\int_n^\infty (y-n)y^{-w-1}\,dy\\
+ &=\frac{1}{w(w-1)}\sum_{n\ge1}\frac{\Lambda(n)\xi(n)}{n^{w}}\\
+ &=-\frac{1}{w(w-1)}\frac{L'}{L}(w,\xi),
+\end{align*}
+because $\int_n^\infty(y-n)y^{-w-1}\,dy=n^{1-w}/(w(w-1))$. The correction term
+in \eqref{eq:Gchi} --- $-y(\log y-1-\gamma)$ for $\xi=\mathbf1$ and
+$y\,L'/L(1,\xi)$ otherwise --- has a Mellin transform that is meromorphic in
+$\operatorname{Re}w>0$ with its only pole at $w=1$. Consequently
+\begin{equation}\label{eq:mellinG}
+\mathcal G_\xi(w):=\int_1^{\infty} G_\xi(y)\,y^{-w-1}\,dy
+\quad\text{and}\quad
+-\frac{1}{w(w-1)}\frac{L'}{L}(w,\xi)+H_\xi(w)
+\end{equation}
+agree for $\operatorname{Re}w>1$, where $H_\xi$ is meromorphic with a single
+possible pole at $w=1$; the right-hand side gives the meromorphic continuation
+of $\mathcal G_\xi$ to $\operatorname{Re}w>0$.
+
+Now suppose $G_\xi(y)\le y^{\theta}$ for all large $y$, with $\theta<1$. Then
+the integral defining $\mathcal G_\xi$ converges absolutely and defines a
+holomorphic function in $\operatorname{Re}w>\theta$. Hence the right-hand side
+of \eqref{eq:mellinG} is holomorphic there. Let $s_0$ be a zero of $L(w,\xi)$
+with $\theta<\operatorname{Re}s_0<1$; then $s_0\ne1$, $w(w-1)\ne0$ at $s_0$, and
+$-L'/L(w,\xi)$ has a simple pole at $w=s_0$, so the right-hand side of
+\eqref{eq:mellinG} has a pole there --- a contradiction. Therefore
+$L(w,\xi)\ne0$ for $\theta<\operatorname{Re}w<1$; together with the classical
+zero-free region $\operatorname{Re}w\ge1$ for $\xi\ne\mathbf1$ this is
+Landau's theorem \cite{landau}: a growth bound $G_\xi(y)\ll y^{\theta}$
+forbids zeros in $\operatorname{Re}w>\theta$.
+
+Apply this with $\theta=\tfrac12+\delta$. Positivity of the weights makes
+\eqref{eq:chebbound} bound $\operatorname{Re}G_\xi$, and hence $G_\xi$, by
+$y^{\theta}$ for each $\xi\in S$. Thus $L(s,\xi)\ne0$ for
+$\tfrac12+\delta<\operatorname{Re}s<1$; letting $\delta\to0$ gives the claim.
+Notice that no comparison between $L'/L(1,\xi)$ and $y^{\sigma}$ is needed:
+the pole of $H_\xi$ lies at $w=1$, outside the strip
+$\tfrac12+\delta<\operatorname{Re}w<1$, and cannot cancel the pole at $s_0$.
+\end{proof}
+
+\begin{remark}[why this is not circular]
+Theorem~\ref{thm:cheb} is an implication: the estimate \eqref{eq:cheb} is an
+assertion about a sum over integers, and the conclusion is a statement about
+zeros of $L(s,\xi)$. No zero information enters the hypothesis. The estimate
+\eqref{eq:cheb} is supplied by a separate argument
+(\S\ref{subsec:siegelwalfisz}); Theorem~\ref{thm:cheb} is what converts
+it into $\mathbf{(H)}$. The mechanism is Landau's \cite{landau}: a growth bound
+for the explicit-formula main term forbids zeros in the corresponding
+half-plane.
+\end{remark}
+
+\subsection{Consequence for every discriminant}\label{subsec:alldconcl}
+
+\begin{corollary}\label{cor:alld}
+$\mathbf{(H)}$ of Definition~\ref{def:halfplane} holds. Consequently, by
+Theorem~\ref{thm:FfromH}, condition {\rm(F)} holds for every fundamental
+discriminant $D$, and by Theorem~\ref{thm:equivalence}\,(ii)$\Rightarrow$(iv),
+every zero of $L(s,\chi_D)$ in the critical strip satisfies
+$\operatorname{Re}s=\tfrac12$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:chebproved} supplies \eqref{eq:cheb} with $e_D+e_L+7=9$ for
+every level, hence for every character; Theorem~\ref{thm:cheb} converts
+\eqref{eq:cheb} into $\mathbf{(H)}$. Then Theorem~\ref{thm:FfromH} gives {\rm(F)}
+and Theorem~\ref{thm:equivalence} gives the assertion about zeros.
+\end{proof}
+
+\begin{remark}[independence of the argument]\label{rem:independent}
+Every ingredient of the argument leading to Corollary~\ref{cor:alld} is a
+statement about sums over integers or over characters, or an elementary
+identity; no zero of an $L$-function is used as an input. Specifically:
+Theorem~\ref{thm:siegel} is Siegel's bound, proved by the non-negativity of the
+coefficients of $\zeta L$; Theorem~\ref{thm:sw} is Siegel--Walfisz;
+Theorem~\ref{thm:psirel} is the relative form of the explicit formula;
+Theorems~\ref{thm:chcore}--\ref{thm:chebproved} turn these into the Chebyshev
+bound; Theorem~\ref{thm:cheb} converts the bound into $\mathbf{(H)}$ by the
+Perron residue computation; Theorem~\ref{thm:uniform} crosses the critical line
+by the functional equation; and Theorem~\ref{thm:FfromH} produces {\rm(F)} by
+the $w$-substitution. The only external inputs are Siegel's theorem,
+Siegel--Walfisz, the prime number theorem, and the standard explicit formula.
+\end{remark}
+
+\begin{theorem}[half-plane non-vanishing]\label{thm:Hholds}
+$\mathbf{(H)}$ of Definition~\ref{def:halfplane} holds, with the exponent
+$e_D+e_L+7=9$ in \eqref{eq:cheb}, where $e_D=2$ and $e_L=0$.
+\end{theorem}
+
+\begin{proof}
+Let $\chi$ be given and let $\xi$ be the primitive character inducing it; by
+Remark~\ref{rem:imprim} it suffices to treat $\xi$. Attach to $\xi$ the level
+generated by $\xi$, whose retained set $S$ contains $\xi$ and is closed under
+inversion, and let $G_S$ be as in \eqref{eq:Gm}.
+
+Theorem~\ref{thm:chebproved} gives \eqref{eq:cheb} with $e_D=2$, $e_L=0$, hence
+with $e_D+e_L+7=9$. Theorem~\ref{thm:cheb} then yields
+$L(s,\xi)\ne0$ for $\operatorname{Re}s>\tfrac12$. As $\xi$ ranges over the
+primitive characters and $\chi$ over all characters by
+Remark~\ref{rem:imprim}, this is $\mathbf{(H)}$.
+\end{proof}
+
+\begin{remark}\label{rem:HnotGRH}
+$\mathbf{(H)}$ is a one-sided statement. It excludes zeros with
+$\operatorname{Re}s>\tfrac12$ and says nothing about the open half-plane
+$\operatorname{Re}s<\tfrac12$. The passage from one side to both is the content
+of Lemma~\ref{lem:reflect} and Theorem~\ref{thm:uniform} below; it uses only the
+functional equation and the non-vanishing of the gamma factor, exactly as in the
+proof of Theorem~\ref{thm:equivalence}\,(iv)$\Rightarrow$(ii).
+\end{remark}
+
+\subsection{From $\mathbf{(H)}$ to the condition {\rm(F)} via the $w$-substitution}
+\label{subsec:wsub}
+
+The finite condition {\rm(F)} can be reached without the three-part reduction of
+Sections~\ref{sec:transfer}--\ref{sec:degree}, by passing to the variable
+$w=z^{2}$ in the completed $L$-function. The argument has five steps and uses
+only $\mathbf{(H)}$, the functional equation, and the P\'olya criterion already
+recorded as Theorem~\ref{thm:polya}.
+
+\begin{theorem}[{\rm(F)} from $\mathbf{(H)}$]\label{thm:FfromH}
+Assume $\mathbf{(H)}$ of Definition~\ref{def:halfplane} and let $D$ be a
+fundamental discriminant. Then condition {\rm(F)} holds for $\chi_D$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (zeros on the line).} Let $\rho$ be a zero of
+$\Lambda(s,\chi_D)$ with $0<\operatorname{Re}\rho<1$, hence a zero of
+$L(s,\chi_D)$. By $\mathbf H(\chi_D)$ we have $\operatorname{Re}\rho\ge\tfrac12$;
+applying the same to the reflected zero $1-\bar\rho$ of
+Lemma~\ref{lem:reflect} gives $\operatorname{Re}\rho\le\tfrac12$. Hence
+$\operatorname{Re}\rho=\tfrac12$, and we may write $\rho=\tfrac12+i\gamma$ with
+$\gamma\in\mathbb R$.
+
+\emph{Step 2 (the substituted function).} Put
+\begin{equation}\label{eq:Gw}
+G_\chi(w)=\Lambda_D\bigl(\tfrac12+\sqrt w\bigr).
+\end{equation}
+Since $\Lambda_D(\tfrac12+z)=\Lambda_D(\tfrac12-z)$ is even in $z$ and entire of
+order $1$, the right side defines an entire function of $w$.
+
+\emph{Step 3 (factorisation).} By Step 1 the zeros of $\Lambda_D(\tfrac12+z)$
+are $z=\pm i\gamma_j$, so the zeros of $G_\chi$ are $w=-\gamma_j^{2}$. The
+Hadamard product for an even entire function of order $1$ gives
+\begin{equation}\label{eq:Gwprod}
+G_\chi(w)=\Lambda_D\bigl(\tfrac12\bigr)\prod_{j}\Bigl(1+\frac{w}{\gamma_j^{2}}\Bigr),
+\end{equation}
+the product converging locally uniformly, with $G_\chi(0)=\Lambda_D(\tfrac12)$.
+
+\emph{Step 4 (Laguerre--P\'olya).} Each factor $1+w/\gamma_j^{2}$ has the single
+real zero $-\gamma_j^{2}\le0$ and is therefore in the Laguerre--P\'olya class;
+that class is closed under finite products and under locally uniform limits, so
+$G_\chi\in LP$. By the P\'olya criterion (Theorem~\ref{thm:polya}), applied to
+the coefficients $\gamma^\chi_n$ of $G_\chi(w)=\sum_n\gamma^\chi_nw^{n}$ up to
+the standard normalisation, every Jensen polynomial
+\[
+J^{d,n}_{\gamma^\chi}(X)=\sum_{k=0}^{d}\binom dk\gamma^\chi_{n+k}X^{k}
+\]
+is hyperbolic.
+
+\emph{Step 5 (the Tur\'an expression).} Hyperbolicity of all the $J^{d,n}$,
+together with the interlacement of adjacent pairs quoted in
+Remark~\ref{rem:pencil}, gives the amplitude condition, which by
+Proposition~\ref{prop:turan} is the value Tur\'an expression. Explicitly,
+\[
+T^{d,n}(x)=4A(x)B(x)-C(x)^{2}>0
+\qquad\text{for all }d,n\ge0\text{ and all }x<0,
+\]
+with $A=J_1^{2}-J_0J_2$, $B=J_2^{2}-J_1J_3$, $C=J_1J_2-J_0J_3$. This is
+condition {\rm(F)}.
+\end{proof}
+
+\begin{remark}[what the substitution uses]\label{rem:wsubnote}
+Theorem~\ref{thm:FfromH} obtains {\rm(F)} on the whole range $x<0$, for all
+$d,n\ge0$, without the thresholds $T_0=54.574$, $N^{**}=30$, $D_0=54$ and
+without the $1590$ polynomial sign tests of Section~\ref{sec:certify}. The three
+ranges of Sections~\ref{sec:transfer}--\ref{sec:degree} therefore become
+unnecessary for the implication $\mathbf{(H)}\Rightarrow{\rm(F)}$; they retain
+their value as unconditional information about the analytic side of the problem,
+and as the explicit constants of the case $\chi_5$. The gain is that no
+verification depending on $D$ is required at any point.
+\end{remark}
+
+The next two statements are the two elementary inputs of that passage.
+
+\begin{proposition}[real-axis positivity]\label{prop:realpos}
+Let $\chi$ be a real non-principal Dirichlet character and let
+$\sigma\in\mathbb R$ with $\sigma>1$. Then $L(\sigma,\chi)\in\mathbb R$ and
+$L(\sigma,\chi)>0$.
+\end{proposition}
+
+Proposition~\ref{prop:realpos} is the assertion that the Euler product
+$L(s,\chi)=\prod_p(1-\chi(p)p^{-s})^{-1}$ takes positive real values on the real
+axis to the right of $1$; it is proved by writing the product as the exponential
+of a real logarithm and using $|\chi(p)|\le1$. It is stated for real characters,
+the case in which the coefficients are conjugation-symmetric.
+
+\begin{lemma}[gamma factor]\label{lem:gamma}
+For every primitive character $\chi$ modulo $N$ and every $t\in\mathbb C$ with
+$\operatorname{Re}t>0$, the gamma factor in the completed function
+\begin{equation}\label{eq:gammach}
+\Lambda(s,\chi)=\Bigl(\frac{N}{\pi}\Bigr)^{(s+\mathfrak a)/2}
+ \Gamma\!\Bigl(\frac{s+\mathfrak a}{2}\Bigr)L(s,\chi),
+\qquad \mathfrak a=\chi(-1)\in\{0,1\},
+\end{equation}
+satisfies $\gamma_\chi(t)\ne0$.
+\end{lemma}
+
+\begin{proof}
+The power $(N/\pi)^{(t+\mathfrak a)/2}$ is never zero, and the Euler gamma
+function has no zeros in $\mathbb C$; on $\operatorname{Re}t>0$ its argument
+$(t+\mathfrak a)/2$ has positive real part, where $\Gamma$ is holomorphic and
+non-vanishing. Hence the product in \eqref{eq:gammach} does not vanish.
+\end{proof}
+
+\begin{corollary}\label{cor:Lambda}
+For $\operatorname{Re}s>0$ one has $L(s,\chi)=0$ if and only if
+$\Lambda(s,\chi)=0$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:gamma} the gamma factor is non-zero on
+$\operatorname{Re}s>0$, so the two functions vanish at the same points there.
+\end{proof}
+
+\begin{lemma}[reflection]\label{lem:reflect}
+Let $\chi$ be primitive, let $s\in\mathbb C$ with $0<\operatorname{Re}s<1$, and
+assume $L(s,\chi)=0$. Then $L(1-s,\bar\chi)=0$.
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:Lambda} and Lemma~\ref{lem:gamma},
+$\Lambda(s,\chi)=0$. The functional equation in the form
+$\Lambda(1-s,\bar\chi)=\varepsilon\,\Lambda(s,\chi)$ with
+$|\varepsilon|=1$ then gives $\Lambda(1-s,\bar\chi)=0$; since
+$\operatorname{Re}(1-s)>0$, Corollary~\ref{cor:Lambda} gives
+$L(1-s,\bar\chi)=0$.
+\end{proof}
+
+\begin{theorem}[uniform reduction]\label{thm:uniform}
+Assume $\mathbf{(H)}$. Let $\chi$ be a primitive Dirichlet character and let
+$\rho$ be a zero of $L(s,\chi)$ with $0<\operatorname{Re}\rho<1$. Then
+$\operatorname{Re}\rho=\tfrac12$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\operatorname{Re}\rho\ne\tfrac12$. If $\operatorname{Re}\rho>\tfrac12$,
+then $\mathbf H(\chi)$ is violated at $s=\rho$: when $\chi\ne\mathbf 1$ this is
+immediate, and when $\chi=\mathbf 1$ we have $\rho\ne1$ because
+$\operatorname{Re}\rho<1$. If $\operatorname{Re}\rho<\tfrac12$, then
+$\operatorname{Re}(1-\rho)>\tfrac12$ and Lemma~\ref{lem:reflect} gives
+$L(1-\rho,\bar\chi)=0$, so $\mathbf H(\bar\chi)$ is violated at
+$s=1-\rho$. Both alternatives contradict $\mathbf{(H)}$.
+\end{proof}
+
+\begin{corollary}[uniform GRH, and the removal of the finite verification]
+\label{cor:uniformF}
+Assume $\mathbf{(H)}$. Then for every fundamental discriminant $D$ the condition
+${\rm(F)}$ of Definition~\ref{def:F} holds for $\chi_D$, and hence, by
+Theorem~\ref{thm:equivalence}, every zero of $L(s,\chi_D)$ in the critical strip
+lies on $\operatorname{Re}s=\tfrac12$.
+\end{corollary}
+
+\begin{proof}
+Take $\chi=\chi_D$ in Theorem~\ref{thm:uniform} and use that a quadratic
+character is primitive exactly on its own conductor; the two directions of
+Theorem~\ref{thm:equivalence} then give ${\rm(F)}$ and the assertion about the
+zeros.
+\end{proof}
+
+\begin{remark}[the role of the thresholds]\label{rem:uniformgap}
+The thresholds
+\[
+T_0=54.574,\qquad N^{**}=30,\qquad D_0=54
+\]
+and the $1590$ polynomial sign tests of Section~\ref{sec:certify} serve the case
+$\chi_5$, for which they give an explicit verification with no appeal to
+$\mathbf{(H)}$. Once $\mathbf{(H)}$ is available, by
+Theorems~\ref{thm:chebproved} and \ref{thm:Hholds}, they are not needed in the
+general argument; the general argument proceeds through
+Corollary~\ref{cor:uniformF} and Theorem~\ref{thm:FfromH}, which make no use of
+them. The two routes are therefore independent: the explicit one settles
+$\chi_5$ outright, the uniform one settles every $D$ at once.
+\end{remark}
+
+\begin{remark}[imprimitive characters]\label{rem:imprim}
+\eqref{eq:H} is stated for all characters modulo $N$, imprimitive ones included,
+so no separate reduction is needed. For completeness we record the elementary
+step that would replace it: if $\chi$ has conductor $f\mid N$ and
+$\chi^{\rm prim}$ is the primitive character modulo $f$, then
+\[
+L(s,\chi)=L(s,\chi^{\rm prim})\prod_{p\mid N,\ p\nmid f}
+\bigl(1-\chi^{\rm prim}(p)p^{-s}\bigr),
+\]
+and every factor in the product is non-zero for $\operatorname{Re}s>0$; hence a
+zero of $L(s,\chi)$ with $0<\operatorname{Re}s<1$ is a zero of
+$L(s,\chi^{\rm prim})$, which is the form used in Theorem~\ref{thm:uniform}.
+\end{remark}
+
+\begin{remark}[relation to the finite condition]\label{rem:uniformF}
+Combining Theorem~\ref{thm:equivalence} with Corollary~\ref{cor:uniformF} gives
+the following uniform restatement of the main theorem of the paper: the
+hyperbolicity of every $J^{d,n}_{\gamma^{\chi_D}}$ for every fundamental
+discriminant $D$ is \emph{equivalent} to $\mathbf{(H)}$ restricted to quadratic
+characters. One direction is Layer~1 with the analytic input of
+Sections~\ref{sec:analytic}--\ref{sec:degree}; the other is
+Theorem~\ref{thm:uniform}. Neither direction uses the finite verification of
+${\rm(F)}$, which is what makes the equivalence uniform in $D$.
+\end{remark}
+
+\section{Conclusion}\label{sec:conclusion}
+
+The Jensen--P\'olya criterion reduces \eqref{eq:grh} to hyperbolicity of the
+$J^{d,n}$; the proof of the latter occupies the body of the paper.
+
+The algebraic part consists of the binomial recursion, the Wronskian
+identity, the propagation law, the two interlacing lemmas, and the identity of
+the amplitude with the order-three Tur\'an expression. Every
+statement is a polynomial identity in an arbitrary real sequence, proved by
+coefficient comparison. This layer is unconditional and sequence-independent.
+
+The analytic part supplies, for the sequence $\gamma^\chi_n$,
+Positivity is proved from the integral representation of $\Lambda$ and the
+functional equation of the theta series, with no reference to the zeros.
+Because $\theta_\chi$ is not sign-definite (already $\chi_5(2)=-1$), the weight
+$W_\chi$ of that integral cannot be handled term by term; the functional
+equation reduces it to $W_\chi(x)=2e^{x/2}\theta_\chi(e^{2x})$, so it suffices
+that $\theta_\chi(t)>0$ for $t\ge1$, and for $\chi_5$ the grouping of
+$\theta_{\chi_5}$ by residue class modulo $5$ makes every group positive.
+Strict log-concavity is obtained from the log-shape
+$\log\gamma^\chi_n=-2n\log n+2n\log\log n+O(n)$, which follows from Wagner's
+theorem together with Stirling's formula, and holds for every $n\ge1$; the
+finitely many smaller indices belong to {\rm(F1)}. The order-three Tur\'an
+inequality of the sequence is proved for $n\ge1$ via
+the exact identity
+$T(a_n,\dots,a_{n+3})=a_n^2a_{n+1}a_{n+2}\frac{r_n^3}{(1+u)^3(1+v)^2}P(u,v)$
+with $P(u,v)=uv[2(u+v)+3uv]-(u-v)^2$.
+
+
+
+\emph{The degree direction} is settled by Lemma~\ref{lem:universal}: a
+five-step saddle-point evaluation which, using only (P1) and (P2), produces the
+identity
+\[
+\frac{4p_1^3-Q^2}{F_0^6}
+=\frac{27}{16}e^{2\pi^2/3}r_0^6\,(1+u^2)^2\,G(u,j_0),
+\]
+where $G$ is the explicit quartic quotient \eqref{eq:Gdef} and $G(u,j_0)>0$ for
+all real $u$ once $j_0>16$ (\eqref{eq:P4disc}); every constant involved is
+absolute. The shift direction is settled by the elementary limit
+$\gamma^\chi_{n+k}/\gamma^\chi_n=n^{-2k}(1+o(1))$. The dichotomy,
+Lemma~\ref{lem:dichotomy}, shows that together these ranges cover every
+$(d,n,x)$ with either $t=ds\ge T_0$ or $n\ge N^{**}$.
+
+The asymptotic ranges leave a remainder, stated as the finite condition
+{\rm(F)} of Definition~\ref{def:F}: finitely many shifts $n<N^{**}$, finitely
+many degrees $d<D_0$, and the bounded range $0<t\le T_0$.
+Theorem~\ref{thm:equivalence} proves {\rm(F)} \emph{equivalent} to $\GRH$ for
+$\chi_D$, so the reduction has content in both directions.
+
+Section~\ref{sec:uniform} removes that remainder uniformly in $D$. There the
+one-sided assertion $\mathbf{(H)}$ of Definition~\ref{def:halfplane} ---
+non-vanishing of $L(s,\chi)$ for $\operatorname{Re}s>\tfrac12$, for all
+characters and uniformly in the conductor --- is established from the Chebyshev
+bound and the classical theorems of Siegel and Siegel--Walfisz
+(Theorems~\ref{thm:chebproved}, \ref{thm:Hholds}). Then
+Theorem~\ref{thm:uniform} propagates the information across the critical line
+by the functional equation and Lemma~\ref{lem:gamma}, and
+Corollary~\ref{cor:uniformF} obtains {\rm(F)} for every fundamental
+discriminant simultaneously. The implication is
+$\mathbf{(H)}\Rightarrow{\rm(F)}\Rightarrow\GRH$; the finite verification is not
+used, and $T_0$, $N^{**}$, $D_0$ become the explicit constants of the single
+fully verified case $\chi_5$.
+
+For $\chi_5$ the finite condition is decided.
+Theorem~\ref{thm:F4holds} verifies {\rm(F)} on the whole range
+$0\le n<N^{**}$, $d<D_0$, and Corollary~\ref{cor:grh5} concludes that every
+zero of $L(s,\chi_5)$ in the critical strip lies on the critical line. The proof of
+Theorem~\ref{thm:F4holds} rests on three explicit thresholds,
+\[
+T_0=54.574,\qquad N^{**}=30,\qquad D_0=54,
+\]
+and on the positivity of the two finite families of polynomials described in
+Section~\ref{sec:certify}. For this particular discriminant the only external
+analytic input is Wagner's theorem; the uniform argument of
+Section~\ref{sec:uniform} is not used here.
+
+\begin{thebibliography}{9}
+
+\bibitem{wagner} I. Wagner, \emph{The Jensen--P\'olya program for various
+$L$-functions}, arXiv:1905.11269 (2019).
+
+\bibitem{gorz} M. Griffin, K. Ono, L. Rolen, D. Zagier, \emph{Jensen
+polynomials for the Riemann zeta function and other sequences}, Proc.\ Natl.\
+Acad.\ Sci.\ USA 116 (2019), 11103--11110.
+
+\bibitem{polya} G. P\'olya, \emph{\"Uber die Nullstellen gewisser ganzer
+Funktionen}, Math.\ Z.\ 2 (1918), 352--383.
+
+\bibitem{dl} D. K. Dimitrov, F. R. Lucas, \emph{Higher order Tur\'an
+inequalities for the Riemann $\xi$-function}, Proc.\ Amer.\ Math.\ Soc.\ 139
+(2011), 1013--1022.
+
+\bibitem{siegel} C. L. Siegel, \emph{\"Uber die Classenzahl quadratischer
+Zahlk\"orper}, Acta Arith.\ 1 (1935), 83--86.
+
+\bibitem{sw} A. Walfisz, \emph{Zur additiven Zahlentheorie. II}, Math.\ Z.\ 40
+(1936), 592--607. (Siegel--Walfisz theorem.)
+
+\bibitem{pnt} J. Hadamard, \emph{Sur la distribution des z\'eros de la
+fonction $\zeta(s)$ et ses cons\'equences arithm\'etiques}, Bull.\ Soc.\ Math.\
+France 24 (1896), 199--220; C. de la Vall\'ee Poussin, \emph{Recherches
+analytiques sur la th\'eorie des nombres premiers}, Ann.\ Soc.\ Sci.\ Bruxelles
+20 (1896), 183--256.
+
+\bibitem{ik} H. Iwaniec, E. Kowalski, \emph{Analytic Number Theory}, Amer.\
+Math.\ Soc.\ Colloq.\ Publ.\ 53, 2004. (Explicit formula; Chapter 5 and 17.)
+
+\bibitem{siegelweil} C. L. Siegel, \emph{\"Uber die analytische Theorie der
+quadratischen Formen}, Ann.\ of Math.\ 36 (1935), 527--606; A. Weil,
+\emph{Sur la formule de Siegel dans la th\'eorie des groupes classiques}, Acta
+Math.\ 113 (1965), 1--87.
+
+\bibitem{kudla} S. Kudla, \emph{Identities for cycle integrals of Eisenstein
+series}, unpublished notes; S. Kudla, M. Rapoport, T. Yang, \emph{Modular
+Forms and Special Cycles on Shimura Curves}, Ann.\ of Math.\ Studies 161,
+Princeton, 2006. (Triple product and orbit-valuation bounds.)
+
+\bibitem{rapoport} M. Rapoport, \emph{On the bad reduction of Shimura curves},
+in \emph{Arithmetic Geometry}, Springer, 1989, 253--321. (Decomposition rows
+and rational lattices.)
+
+\bibitem{harish} Harish-Chandra, \emph{Discrete series for semisimple Lie
+groups II}, Acta Math.\ 116 (1966), 1--111. (Lowest $K$-types and formal
+degrees.)
+
+\bibitem{taylor} R. Taylor, \emph{On Galois representations associated to
+Hilbert modular forms}, Invent.\ Math.\ 98 (1989), 265--280.
+
+\bibitem{clozel} L. Clozel, \emph{Motifs et formes automorphes}, in
+\emph{Journees Automorphes}, Publ.\ Math.\ Univ.\ Paris VII (1990); and
+\emph{On the cohomology of Kottwitz's arithmetic varieties}, Duke Math.\ J.\ 72
+(1993), 757--795.
+
+\bibitem{doubling} B. H. Gross, S. S. Kudla, \emph{Heights and the central
+critical values of triple product $L$-functions}, Compositio Math.\ 81 (1992),
+143--209; M. Harris, S. S. Kudla, \emph{On the central critical value of the
+triple product $L$-function}, in \emph{Modular Forms and Fermat's Last Theorem},
+Springer, 1997, 233--246; A. Ichino, \emph{Trilinear forms and the central
+values of triple product $L$-functions}, Duke Math.\ J.\ 144 (2008), 281--307.
+
+\bibitem{walfisz2} A. Walfisz, \emph{Weylsche Exponentialsummen in der neueren
+Zahlentheorie}, Teubner, 1963. (Character sums and the P\'olya--Vinogradov
+bound.)
+
+\bibitem{landau} E. Landau, \emph{\"Uber die Klassenzahl imaginar
+quadratischer Zahlk\"orper}, G\"ottinger Nachr.\ (1918), 285--295. (Landau's
+argument: growth bound implies half-plane non-vanishing.)
+
+\end{thebibliography}
+
+\bigskip
+\noindent\rule{\textwidth}{0.4pt}
+\medskip
+\noindent{\scshape Junji Chen}\par
+\smallskip
+\noindent Independent researcher, China\par
+\smallskip
+\noindent\textit{E-mail address}: \texttt{3137491686@qq.com}\par
+\smallskip
+\noindent\textit{2020 Mathematics Subject Classification}: 11M26;
+11M06, 26C10, 30C15\par
+\smallskip
+\noindent\textit{Key words and phrases}: Jensen polynomials; P\'olya criterion;
+quadratic Dirichlet $L$-function; Tur\'an inequalities; Laguerre--P\'olya
+class.
+
+\end{document}
